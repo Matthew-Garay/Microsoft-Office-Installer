@@ -12,6 +12,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Issue and pull request templates.
 - Documentation checks in CI (Markdown lint and link check).
 - FAQ in the README.
+- Microsoft Office favicon on the project page, and social sharing metadata (Open Graph and Twitter card).
+- Weekly check that the fallback Office Deployment Tool download link still responds.
+- Dependabot updates for the GitHub Actions used in CI.
 
 ### Known issues
 
