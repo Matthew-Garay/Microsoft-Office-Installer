@@ -1,0 +1,26 @@
+name: ODT availability
+
+# Runs weekly to detect when the Office Deployment Tool download links stop
+# working, so the hard-coded fallback URL can be updated before users are affected.
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # Mondays 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  check-odt-urls:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the hard-coded fallback URL
+        run: |
+          url="https://download.microsoft.com/download/2/7/A/27AF1BE6-DD20-4CB4-B154-EBAB8A7D4A7E/officedeploymenttool_18227-20162.exe"
+          code=$(curl -sSL -o /dev/null -w "%{http_code}" --max-time 60 "$url")
+          echo "Fallback ODT URL returned HTTP $code"
+          test "$code" = "200"
+
+      - name: Check the Microsoft download page
+        run: |
+          code=$(curl -sSL -o /dev/null -w "%{http_code}" --max-time 60 "https://www.microsoft.com/en-us/download/details.aspx?id=49117")
+          echo "Download page returned HTTP $code"
+          test "$code" = "200"
