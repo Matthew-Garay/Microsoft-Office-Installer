@@ -1,0 +1,14 @@
+# Logs and temp
+*.log
+*.tmp
+
+# Downloaded ODT artifacts
+OfficeInstaller_ODT*
+configuration.xml
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
