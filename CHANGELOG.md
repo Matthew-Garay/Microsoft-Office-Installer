@@ -55,5 +55,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Multilingual landing page (`index.html`).
 
 [Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/V1.0...v2.0.0
-[1.0.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/releases/tag/V1.0
+[2.0.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v1.0.0...v2.0.0
+[1.0.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/tree/v1.0.0
