@@ -56,6 +56,17 @@ public class OfficeDpiHelper {
 }
 try { [void][OfficeDpiHelper]::SetProcessDpiAwareness(1) } catch { try { [void][OfficeDpiHelper]::SetProcessDPIAware() } catch {} }
 
+if (-not ('OfficeDwmHelper' -as [type])) {
+    Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public class OfficeDwmHelper {
+    [DllImport("dwmapi.dll")]
+    public static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
+}
+"@
+}
+
 # ------------------------------------------------------------------- config --
 $logFile     = Join-Path $env:TEMP 'OfficeInstallerGUI_Install.log'
 $odtTemp     = Join-Path $env:TEMP 'OfficeInstaller_ODT'
@@ -64,7 +75,7 @@ $odtPage     = 'https://www.microsoft.com/en-us/download/details.aspx?id=49117'
 $odtFallback = 'https://download.microsoft.com/download/2/7/A/27AF1BE6-DD20-4CB4-B154-EBAB8A7D4A7E/officedeploymenttool_18227-20162.exe'
 
 # Shared mutable state (event handlers write here instead of to loose variables).
-$state = @{ OdtReady = $false; Lang = 'en-US'; Updating = $false; Busy = $false }
+$state = @{ OdtReady = $false; Lang = 'en-US'; Updating = $false; Busy = $false; Theme = 'Light'; Reopen = $false; Ver = 0 }
 
 # C = channel, P/V/J = product IDs for Office / Visio / Project.
 # Office 2016 has no volume Click-to-Run edition, so the retail C2R product is used.
@@ -107,23 +118,35 @@ $alwaysExcluded = @('Groove', 'OneDrive', 'Teams')
 $rgb = { param([int]$r, [int]$g, [int]$b) [System.Drawing.Color]::FromArgb($r, $g, $b) }
 
 # Same palette as index.html: PowerShell navy header, cool paper, Office orange accent.
-$th = @{
-    Bg       = & $rgb 238 241 245
-    Panel    = & $rgb 255 255 255
-    Head     = & $rgb 1 36 86
-    HeadDim  = & $rgb 160 178 208
-    Text     = & $rgb 27 35 51
-    Dim      = & $rgb 86 97 118
-    Accent   = & $rgb 216 59 1
-    AccentH  = & $rgb 165 45 0
-    Ok       = & $rgb 16 124 16
-    Bad      = & $rgb 196 43 28
-    Warn     = & $rgb 157 93 0
-    Track    = & $rgb 214 221 231
-    Border   = & $rgb 207 214 224
-    CardBd   = & $rgb 207 214 224
-    CardOn   = & $rgb 253 238 231
-    CardOnBd = & $rgb 216 59 1
+$themes = @{
+    Light = @{
+        Bg = & $rgb 238 241 245; Panel = & $rgb 255 255 255; Head = & $rgb 1 36 86; HeadDim = & $rgb 160 178 208; Badge = & $rgb 22 58 112
+        Text = & $rgb 27 35 51; Dim = & $rgb 86 97 118; Accent = & $rgb 216 59 1; AccentH = & $rgb 165 45 0
+        Ok = & $rgb 16 124 16; Bad = & $rgb 196 43 28; Warn = & $rgb 157 93 0
+        Track = & $rgb 214 221 231; Border = & $rgb 207 214 224; CardBd = & $rgb 207 214 224; CardOn = & $rgb 253 238 231; CardOnBd = & $rgb 216 59 1
+    }
+    Dark = @{
+        Bg = & $rgb 24 28 36; Panel = & $rgb 34 39 50; Head = & $rgb 9 22 48; HeadDim = & $rgb 150 166 196; Badge = & $rgb 28 52 92
+        Text = & $rgb 232 236 242; Dim = & $rgb 156 166 184; Accent = & $rgb 216 59 1; AccentH = & $rgb 240 90 40
+        Ok = & $rgb 108 203 95; Bad = & $rgb 255 120 106; Warn = & $rgb 236 186 72
+        Track = & $rgb 52 59 74; Border = & $rgb 66 75 92; CardBd = & $rgb 66 75 92; CardOn = & $rgb 64 38 28; CardOnBd = & $rgb 240 90 40
+    }
+}
+$th = @{}
+function Set-Theme {
+    param([string]$Name)
+    $state.Theme = $Name
+    foreach ($k in $themes[$Name].Keys) { $th[$k] = $themes[$Name][$k] }
+}
+# Follow the Windows app theme (Settings > Personalization > Colors) on start.
+$useLight = Get-ItemPropertyValue -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction SilentlyContinue
+Set-Theme $(if ($useLight -eq 0) { 'Dark' } else { 'Light' })
+
+# Dark title bar on Windows 10 20H1+ / 11 (attribute 20); older builds just ignore it.
+function Set-TitleBarTheme {
+    param($Form)
+    $v = [int]($state.Theme -eq 'Dark')
+    try { [void][OfficeDwmHelper]::DwmSetWindowAttribute($Form.Handle, 20, [ref]$v, 4) } catch {}
 }
 
 # D = front tile, L = back sheet (same colors as assets/icons/*.svg).
@@ -373,6 +396,7 @@ function Show-PrepDialog {
     $pb.Style = 'Marquee'
     $f.Controls.Add($pb)
 
+    Set-TitleBarTheme $f
     $f.Show()
     $setStatus = { param($t) $status.Text = $t; [System.Windows.Forms.Application]::DoEvents() }
 
@@ -432,7 +456,7 @@ function Show-MainForm {
     $f.AutoScaleMode = 'Dpi'
     $f.Text = 'Microsoft Office Installer'
     $f.ClientSize = New-Object System.Drawing.Size($FW, 700)
-    $f.StartPosition = 'CenterScreen'
+    if ($state.Loc) { $f.StartPosition = 'Manual'; $f.Location = $state.Loc } else { $f.StartPosition = 'CenterScreen' }
     $f.FormBorderStyle = 'FixedSingle'
     $f.MaximizeBox = $false
     $f.BackColor = $th.Bg
@@ -453,8 +477,22 @@ function Show-MainForm {
 
     [void](New-Label $hd ($M + 66) 16 560 34 'Microsoft Office Installer' 17 'Bold' ([System.Drawing.Color]::White))
     [void](New-Label $hd ($M + 68) 52 640 20 'Office LTSC and Professional Plus, straight from Microsoft. Installs only; no activation.' 9 'Regular' $th.HeadDim)
-    $badge = New-Label $hd ($FW - $M - 124) 32 124 28 "Windows $arch-bit" 8.5 'Bold' ([System.Drawing.Color]::White)
-    $badge.TextAlign = 'MiddleCenter'; $badge.BackColor = [System.Drawing.Color]::FromArgb(22, 58, 112)
+    $badge = New-Label $hd ($FW - $M - 124) 16 124 26 "Windows $arch-bit" 8.5 'Bold' ([System.Drawing.Color]::White)
+    $badge.TextAlign = 'MiddleCenter'; $badge.BackColor = $th.Badge
+
+    # Theme switch: rebuilds the window in the other palette, keeping every choice.
+    $bt = New-Object System.Windows.Forms.Button
+    $bt.Text = if ($state.Theme -eq 'Dark') { "$([char]0x2600)  Light theme" } else { "$([char]0x263E)  Dark theme" }
+    $bt.Location = New-Object System.Drawing.Point(($FW - $M - 124), 50)
+    $bt.Size = New-Object System.Drawing.Size(124, 26)
+    $bt.Font = New-Object System.Drawing.Font($fnt, 8.5)
+    $bt.FlatStyle = 'Flat'
+    $bt.FlatAppearance.BorderColor = $th.HeadDim
+    $bt.FlatAppearance.MouseOverBackColor = $th.Badge
+    $bt.BackColor = $th.Head
+    $bt.ForeColor = [System.Drawing.Color]::White
+    $bt.Cursor = 'Hand'
+    $hd.Controls.Add($bt)
 
     # Strip of app colors under the header: one segment per app, in list order.
     $bar = New-Object System.Windows.Forms.Panel
@@ -473,7 +511,7 @@ function Show-MainForm {
     # Numbered step header: the three choices really are a sequence.
     function New-StepTitle {
         param([int]$Y, [string]$Num, [string]$Text)
-        $n = New-Label $f $M $Y 22 22 $Num 9 'Bold' ([System.Drawing.Color]::White)
+        $n = New-Label $f $M $Y 22 22 $Num 9 'Bold' $th.Bg
         $n.BackColor = $th.Text; $n.TextAlign = 'MiddleCenter'
         [void](New-Label $f ($M + 30) ($Y + 1) 600 22 $Text 10.5 'Bold' $th.Text)
     }
@@ -493,8 +531,21 @@ function Show-MainForm {
     $cv.DropDownStyle = 'DropDownList'
     $cv.Font = New-Object System.Drawing.Font($fnt, 10)
     $cv.FlatStyle = 'Flat'
+    $cv.BackColor = $th.Panel; $cv.ForeColor = $th.Text
+    # A DropDownList ignores BackColor under visual styles, so items are drawn here to follow the theme.
+    $cv.DrawMode = 'OwnerDrawFixed'
+    $cv.ItemHeight = 22
+    $cv.Add_DrawItem({
+        param($s, $e)
+        if ($e.Index -lt 0) { return }
+        $hot = ($e.State -band [System.Windows.Forms.DrawItemState]::Selected) -and -not ($e.State -band [System.Windows.Forms.DrawItemState]::ComboBoxEdit)
+        $bgc = if ($hot) { $th.Accent } else { $th.Panel }
+        $fgc = if ($hot) { [System.Drawing.Color]::White } else { $th.Text }
+        $br = New-Object System.Drawing.SolidBrush($bgc); $e.Graphics.FillRectangle($br, $e.Bounds); $br.Dispose()
+        [System.Windows.Forms.TextRenderer]::DrawText($e.Graphics, [string]$s.Items[$e.Index], $s.Font, $e.Bounds, $fgc, ([System.Windows.Forms.TextFormatFlags]'VerticalCenter, Left, EndEllipsis'))
+    })
     foreach ($v in $versions) { [void]$cv.Items.Add($v.Label) }
-    $cv.SelectedIndex = 0
+    $cv.SelectedIndex = $state.Ver
     $f.Controls.Add($cv)
     $y += 42
 
@@ -557,6 +608,7 @@ function Show-MainForm {
     $csa.Size = New-Object System.Drawing.Size(200, 20)
     $csa.Font = $fontBold
     $csa.BackColor = [System.Drawing.Color]::Transparent
+    $csa.ForeColor = $th.Text
     $ap.Controls.Add($csa)
 
     $pd = 12; $gap = 10; $cols = 5; $cardH = 62
@@ -603,7 +655,7 @@ function Show-MainForm {
         $c.Tag = $a.I
         $c.Location = New-Object System.Drawing.Point(54, 32)
         $c.Size = New-Object System.Drawing.Size(20, 20)
-        $c.Checked = $a.C
+        $c.Checked = if ($state.ContainsKey('Picked')) { $state.Picked -contains $a.I } else { $a.C }
         $c.BackColor = [System.Drawing.Color]::Transparent
         $card.Controls.Add($c)
         [void]$checks.Add($c)
@@ -635,6 +687,9 @@ function Show-MainForm {
         $state.Updating = $false
         Paint-Cards; Update-Summary
     })
+    $state.Updating = $true
+    $csa.Checked = @($checks | Where-Object { -not $_.Checked }).Count -eq 0
+    $state.Updating = $false
     Paint-Cards
     $y += 174 + 18
 
@@ -740,6 +795,14 @@ function Show-MainForm {
     $f.ClientSize = New-Object System.Drawing.Size($FW, ($y + 80))
 
     $bc.Add_Click({ $f.Close() })
+    $bt.Add_Click({
+        $state.Ver = $cv.SelectedIndex
+        $state.Picked = Get-SelectedTags
+        $state.Loc = $f.Location
+        Set-Theme $(if ($state.Theme -eq 'Dark') { 'Light' } else { 'Dark' })
+        $state.Reopen = $true
+        $f.Close()
+    })
     $f.Add_FormClosing({
         param($s, $e)
         if ($state.Busy) {
@@ -768,7 +831,7 @@ function Show-MainForm {
         }
 
         $state.Busy = $true
-        $bi.Enabled = $false; $bc.Enabled = $false; $cv.Enabled = $false; $langPanel.Enabled = $false; $ap.Enabled = $false
+        $bi.Enabled = $false; $bc.Enabled = $false; $bt.Enabled = $false; $cv.Enabled = $false; $langPanel.Enabled = $false; $ap.Enabled = $false
         try {
             Set-Progress 15 'Generating configuration...'
             $x = New-Object System.Text.StringBuilder
@@ -812,10 +875,11 @@ function Show-MainForm {
             [void][System.Windows.Forms.MessageBox]::Show("$($_.Exception.Message)", 'Microsoft Office Installer - Error', 'OK', 'Error')
         } finally {
             $state.Busy = $false
-            $bi.Enabled = $true; $bc.Enabled = $true; $cv.Enabled = $true; $langPanel.Enabled = $true; $ap.Enabled = $true
+            $bi.Enabled = $true; $bc.Enabled = $true; $bt.Enabled = $true; $cv.Enabled = $true; $langPanel.Enabled = $true; $ap.Enabled = $true
         }
     })
 
+    Set-TitleBarTheme $f
     [void]$f.ShowDialog()
     $f.Dispose()
 }
@@ -824,7 +888,9 @@ function Show-MainForm {
 try {
     Write-Log '=== Microsoft Office Installer (GUI) started ===' 'Cyan'
     Show-PrepDialog
-    if ($state.OdtReady) { Show-MainForm }
+    if ($state.OdtReady) {
+        do { $state.Reopen = $false; Show-MainForm } while ($state.Reopen)
+    }
 } catch {
     Write-Log "Error: $_" 'Red'
     [void][System.Windows.Forms.MessageBox]::Show("$($_.Exception.Message)", 'Microsoft Office Installer - Error', 'OK', 'Error')
