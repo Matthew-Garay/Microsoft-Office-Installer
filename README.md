@@ -159,5 +159,5 @@ It needs a retired version of the Office Deployment Tool and is out of support.
 ---
 
 <div align="center">
-  <sub><b>Microsoft Office Installer</b> &nbsp;·&nbsp; Version 2.0.0 &nbsp;·&nbsp; MIT License</sub>
+  <sub><b>Microsoft Office Installer</b> &nbsp;·&nbsp; Version 2.1.0 &nbsp;·&nbsp; MIT License</sub>
 </div>

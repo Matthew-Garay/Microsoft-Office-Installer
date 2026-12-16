@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-16
+
 ### Added
 
 - Project documentation: architecture, architecture decision records (ADRs), troubleshooting guide, contributing guide, security policy and code of conduct.
@@ -14,7 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - FAQ in the README.
 - Microsoft Office favicon on the project page, and social sharing metadata (Open Graph and Twitter card).
 - Weekly check that the fallback Office Deployment Tool download link still responds.
-- Dependabot updates for the GitHub Actions used in CI.
+- Light and dark themes in the graphical edition: it follows the Windows app theme on start (dark title bar included), and a header button switches theme while keeping the chosen version, language and apps.
 - App logos and project mark as local SVG files in `assets/icons/`, plus an animated terminal (`assets/terminal.svg`) in the README.
 
 ### Changed
@@ -69,6 +71,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Automatic elevation, existing-Office detection and temp-file cleanup.
 - Multilingual landing page (`index.html`).
 
-[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/tree/v1.0.0

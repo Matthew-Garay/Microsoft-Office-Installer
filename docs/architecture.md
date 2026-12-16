@@ -1,6 +1,6 @@
 # Architecture
 
-_Last reviewed: 2026-12-03. Describes the scripts in version 2.0.0._
+_Last reviewed: 2026-12-16. Describes the scripts in version 2.1.0._
 
 ## Context and goals
 
@@ -24,8 +24,9 @@ Installing Office through the Office Deployment Tool (ODT) normally means downlo
 | File | Role |
 | ---- | ---- |
 | `install-cli.ps1` | Console UI: numbered prompts, 4 steps |
-| `install-gui.ps1` | WinForms UI: version combo, language buttons with flags, app cards, summary panel, preparation dialog with progress bar |
+| `install-gui.ps1` | WinForms UI: version combo, language buttons with flags, app cards with drawn logos, summary panel, preparation dialog with progress bar; light and dark themes |
 | `index.html` | Static landing page, no build step, 4 languages |
+| `assets/` | Self-hosted SVG logos and favicon used by the page and the README (no third-party image hosts) |
 
 The two scripts duplicate the same core logic (catalog, ODT download, XML generation). See [ADR 0003](adr/0003-two-standalone-scripts.md).
 
