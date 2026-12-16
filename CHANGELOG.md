@@ -15,6 +15,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Microsoft Office favicon on the project page, and social sharing metadata (Open Graph and Twitter card).
 - Weekly check that the fallback Office Deployment Tool download link still responds.
 - Dependabot updates for the GitHub Actions used in CI.
+- App logos and project mark as local SVG files in `assets/icons/`, plus an animated terminal (`assets/terminal.svg`) in the README.
+
+### Changed
+
+- Project page redesigned: the command now sits in a PowerShell-style window with GUI/CLI tabs, and each app shows its logo and what it is for.
+- Graphical edition restyled: PowerShell-blue header, a strip of app colors, numbered steps, and more detailed two-layer app logos with selected cards outlined in the app's color.
+- README: badges, app table with logos and a "What you get" summary.
+
+### Fixed
+
+- App logos missing in some browsers: they were loaded from `img.icons8.com`, which Brave, Firefox strict mode and ad blockers block. They now ship with the repository.
+- The Copy button on the project page now also works when the page is opened as a local file.
 
 ### Known issues
 

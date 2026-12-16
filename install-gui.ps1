@@ -104,35 +104,40 @@ $apps = @(
 )
 $alwaysExcluded = @('Groove', 'OneDrive', 'Teams')
 
+$rgb = { param([int]$r, [int]$g, [int]$b) [System.Drawing.Color]::FromArgb($r, $g, $b) }
+
+# Same palette as index.html: PowerShell navy header, cool paper, Office orange accent.
 $th = @{
-    Bg       = [System.Drawing.Color]::FromArgb(255, 255, 255)
-    Panel    = [System.Drawing.Color]::FromArgb(248, 250, 252)
-    Text     = [System.Drawing.Color]::FromArgb(15, 23, 42)
-    Dim      = [System.Drawing.Color]::FromArgb(100, 116, 139)
-    Accent   = [System.Drawing.Color]::FromArgb(220, 38, 38)
-    AccentH  = [System.Drawing.Color]::FromArgb(185, 28, 28)
-    Ok       = [System.Drawing.Color]::FromArgb(22, 163, 74)
-    Bad      = [System.Drawing.Color]::FromArgb(220, 38, 38)
-    Warn     = [System.Drawing.Color]::FromArgb(202, 138, 4)
-    Track    = [System.Drawing.Color]::FromArgb(226, 232, 240)
-    Border   = [System.Drawing.Color]::FromArgb(203, 213, 225)
-    CardBd   = [System.Drawing.Color]::FromArgb(203, 213, 225)
-    CardOn   = [System.Drawing.Color]::FromArgb(254, 242, 242)
-    CardOnBd = [System.Drawing.Color]::FromArgb(220, 38, 38)
+    Bg       = & $rgb 238 241 245
+    Panel    = & $rgb 255 255 255
+    Head     = & $rgb 1 36 86
+    HeadDim  = & $rgb 160 178 208
+    Text     = & $rgb 27 35 51
+    Dim      = & $rgb 86 97 118
+    Accent   = & $rgb 216 59 1
+    AccentH  = & $rgb 165 45 0
+    Ok       = & $rgb 16 124 16
+    Bad      = & $rgb 196 43 28
+    Warn     = & $rgb 157 93 0
+    Track    = & $rgb 214 221 231
+    Border   = & $rgb 207 214 224
+    CardBd   = & $rgb 207 214 224
+    CardOn   = & $rgb 253 238 231
+    CardOnBd = & $rgb 216 59 1
 }
 
+# D = front tile, L = back sheet (same colors as assets/icons/*.svg).
 $appColors = @{
-    Office           = [System.Drawing.Color]::FromArgb(220, 62, 21)
-    Word             = [System.Drawing.Color]::FromArgb(43, 87, 151)
-    Excel            = [System.Drawing.Color]::FromArgb(33, 115, 70)
-    PowerPoint       = [System.Drawing.Color]::FromArgb(183, 71, 42)
-    Outlook          = [System.Drawing.Color]::FromArgb(0, 120, 212)
-    Access           = [System.Drawing.Color]::FromArgb(165, 51, 84)
-    Publisher        = [System.Drawing.Color]::FromArgb(0, 122, 128)
-    OneNote          = [System.Drawing.Color]::FromArgb(115, 69, 178)
-    SkypeForBusiness = [System.Drawing.Color]::FromArgb(0, 120, 215)
-    Project          = [System.Drawing.Color]::FromArgb(49, 114, 59)
-    Visio            = [System.Drawing.Color]::FromArgb(65, 84, 178)
+    Word             = @{ D = & $rgb 24 90 189;  L = & $rgb 65 165 238 }
+    Excel            = @{ D = & $rgb 16 124 65;  L = & $rgb 51 196 129 }
+    PowerPoint       = @{ D = & $rgb 196 62 28;  L = & $rgb 255 143 107 }
+    Outlook          = @{ D = & $rgb 10 100 173; L = & $rgb 40 168 234 }
+    Access           = @{ D = & $rgb 164 38 44;  L = & $rgb 232 97 107 }
+    Publisher        = @{ D = & $rgb 7 117 104;  L = & $rgb 55 198 208 }
+    OneNote          = @{ D = & $rgb 119 25 170; L = & $rgb 202 100 234 }
+    SkypeForBusiness = @{ D = & $rgb 0 103 184;  L = & $rgb 0 175 240 }
+    Project          = @{ D = & $rgb 49 117 47;  L = & $rgb 77 176 74 }
+    Visio            = @{ D = & $rgb 57 85 163;  L = & $rgb 95 140 235 }
 }
 
 # ------------------------------------------------------------------ helpers --
@@ -178,17 +183,19 @@ function Get-OdtUrls {
 }
 
 function New-RoundedPath {
-    param([float]$W, [float]$H, [float]$R)
+    param([float]$W, [float]$H, [float]$R, [float]$X = 0, [float]$Y = 0)
     $d = $R * 2
     $path = New-Object System.Drawing.Drawing2D.GraphicsPath
-    $path.AddArc(0, 0, $d, $d, 180, 90)
-    $path.AddArc($W - $d, 0, $d, $d, 270, 90)
-    $path.AddArc($W - $d, $H - $d, $d, $d, 0, 90)
-    $path.AddArc(0, $H - $d, $d, $d, 90, 90)
+    $path.AddArc($X, $Y, $d, $d, 180, 90)
+    $path.AddArc($X + $W - $d, $Y, $d, $d, 270, 90)
+    $path.AddArc($X + $W - $d, $Y + $H - $d, $d, $d, 0, 90)
+    $path.AddArc($X, $Y + $H - $d, $d, $d, 90, 90)
     $path.CloseFigure()
     return $path
 }
 
+# Two-layer app logo: a light "sheet" with an app-specific glyph, and a dark letter tile in front.
+# Drawn on a 48-unit grid and scaled, so it matches assets/icons/*.svg at any size.
 function New-AppLogo {
     param([string]$Tag, [int]$Size = 34)
     $bmp = New-Object System.Drawing.Bitmap($Size, $Size)
@@ -196,19 +203,82 @@ function New-AppLogo {
     try {
         $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
         $g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
-        $bg = $appColors[$Tag]; if (-not $bg) { $bg = $th.Accent }
-        $path = New-RoundedPath $Size $Size ([float]($Size * 0.22))
-        $br = New-Object System.Drawing.SolidBrush($bg)
-        $g.FillPath($br, $path); $br.Dispose(); $path.Dispose()
+        $g.ScaleTransform([float]($Size / 48), [float]($Size / 48))
+        $c = $appColors[$Tag]; if (-not $c) { $c = @{ D = $th.Accent; L = $th.Accent } }
 
+        $fillRound = {
+            param([float]$x, [float]$y, [float]$w, [float]$h, [float]$r, $color)
+            $p = New-RoundedPath $w $h $r $x $y
+            $b = New-Object System.Drawing.SolidBrush($color)
+            $g.FillPath($b, $p); $b.Dispose(); $p.Dispose()
+        }
+        & $fillRound 14 5 30 38 4 $c.L
+
+        $wt = [System.Drawing.Color]::FromArgb(215, 255, 255, 255)
+        $wb = New-Object System.Drawing.SolidBrush($wt)
+        switch ($Tag) {
+            'Word'       { for ($i = 0; $i -lt 6; $i++) { & $fillRound 29 (11 + 5 * $i) (9 + 2 * ($i % 2)) 2.4 1.2 $wt } }
+            'Excel'      { foreach ($gx in 29, 35.5) { for ($i = 0; $i -lt 5; $i++) { & $fillRound $gx (10 + 6 * $i) 5 4 0.8 $wt } } }
+            'PowerPoint' { $g.FillPie($wb, 29, 11, 12, 12, 0, 270); & $fillRound 29 28 12 2.4 1.2 $wt; & $fillRound 29 33 9 2.4 1.2 $wt }
+            'Outlook'    {
+                & $fillRound 28.5 16 13 15 1.5 $wt
+                $pen = New-Object System.Drawing.Pen($c.D, 1.6); $g.DrawLines($pen, [System.Drawing.PointF[]]@((New-Object System.Drawing.PointF(28.5, 17)), (New-Object System.Drawing.PointF(35, 23)), (New-Object System.Drawing.PointF(41.5, 17)))); $pen.Dispose()
+            }
+            'Access'     { $g.FillEllipse($wb, 29, 10.4, 12, 5.2); foreach ($ay in 16.5, 23.5, 30.5) { & $fillRound 29 $ay 12 5 1 $wt } }
+            'Publisher'  { & $fillRound 29 10 12 9 1 $wt; & $fillRound 29 22 5.5 14 1 $wt; & $fillRound 36 22 5 6 1 $wt; & $fillRound 36 30 5 6 1 $wt }
+            'OneNote'    {
+                & $fillRound 38 9 4 7 1 $wt
+                & $fillRound 38 18 4 7 1 ([System.Drawing.Color]::FromArgb(140, 255, 255, 255))
+                & $fillRound 38 27 4 7 1 ([System.Drawing.Color]::FromArgb(90, 255, 255, 255))
+                & $fillRound 29 13 7 2.2 1.1 $wt; & $fillRound 29 18 7 2.2 1.1 $wt
+            }
+            'SkypeForBusiness' {
+                & $fillRound 29 11 13 14 3 $wt
+                $g.FillPolygon($wb, [System.Drawing.PointF[]]@((New-Object System.Drawing.PointF(31, 24)), (New-Object System.Drawing.PointF(35, 24)), (New-Object System.Drawing.PointF(31, 29))))
+                $db = New-Object System.Drawing.SolidBrush($c.D)
+                foreach ($dx in 32.5, 35.5, 38.5) { $g.FillEllipse($db, $dx - 1.2, 16.8, 2.4, 2.4) }
+                $db.Dispose()
+            }
+            'Project'    { & $fillRound 29 11 7 4 1 $wt; & $fillRound 32 18 8 4 1 $wt; & $fillRound 30 25 6 4 1 $wt; & $fillRound 34 32 7.5 4 1 $wt }
+            'Visio'      {
+                & $fillRound 29 10 7 7 1 $wt; $g.FillEllipse($wb, 35, 22, 7, 7)
+                $g.FillPolygon($wb, [System.Drawing.PointF[]]@((New-Object System.Drawing.PointF(30, 36)), (New-Object System.Drawing.PointF(33.5, 30)), (New-Object System.Drawing.PointF(37, 36))))
+                $pen = New-Object System.Drawing.Pen($wt, 1.2); $g.DrawLines($pen, [System.Drawing.PointF[]]@((New-Object System.Drawing.PointF(32.5, 17)), (New-Object System.Drawing.PointF(32.5, 24.5)), (New-Object System.Drawing.PointF(35, 24.5)))); $pen.Dispose()
+            }
+        }
+        $wb.Dispose()
+
+        & $fillRound 4 13 23 22 3 $c.D
         $letter = $Tag.Substring(0, 1)
         if ($Tag -eq 'OneNote') { $letter = 'N' }
-        $font = New-Object System.Drawing.Font('Segoe UI', [float]($Size * 0.5), [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
+        if ($Tag -eq 'Excel') { $letter = 'X' }
+        $font = New-Object System.Drawing.Font('Segoe UI', [float]15, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
         $sf = New-Object System.Drawing.StringFormat
         $sf.Alignment = 'Center'; $sf.LineAlignment = 'Center'
         $tb = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
-        $g.DrawString($letter, $font, $tb, (New-Object System.Drawing.RectangleF(0, 1, $Size, $Size)), $sf)
+        $g.DrawString($letter, $font, $tb, (New-Object System.Drawing.RectangleF(4, 13.5, 23, 22)), $sf)
         $tb.Dispose(); $font.Dispose(); $sf.Dispose()
+    } finally { $g.Dispose() }
+    return $bmp
+}
+
+# Project mark (same as assets/icons/installer.svg): orange tile, arrow landing in a tray.
+function New-InstallerMark {
+    param([int]$Size = 50)
+    $bmp = New-Object System.Drawing.Bitmap($Size, $Size)
+    $g = [System.Drawing.Graphics]::FromImage($bmp)
+    try {
+        $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+        $g.ScaleTransform([float]($Size / 48), [float]($Size / 48))
+        $p = New-RoundedPath 44 44 10 2 2
+        $b = New-Object System.Drawing.SolidBrush($th.Accent); $g.FillPath($b, $p); $b.Dispose(); $p.Dispose()
+        $pen = New-Object System.Drawing.Pen([System.Drawing.Color]::White, 4)
+        $pen.StartCap = 'Round'; $pen.EndCap = 'Round'; $pen.LineJoin = 'Round'
+        $pt = { param([float]$x, [float]$y) New-Object System.Drawing.PointF($x, $y) }
+        $g.DrawLine($pen, (& $pt 24 10), (& $pt 24 27))
+        $g.DrawLines($pen, [System.Drawing.PointF[]]@((& $pt 16.5 19.5), (& $pt 24 27), (& $pt 31.5 19.5)))
+        $g.DrawLines($pen, [System.Drawing.PointF[]]@((& $pt 12 29), (& $pt 12 34), (& $pt 15 37), (& $pt 33 37), (& $pt 36 34), (& $pt 36 29)))
+        $pen.Dispose()
     } finally { $g.Dispose() }
     return $bmp
 }
@@ -371,36 +441,52 @@ function Show-MainForm {
     # Header
     $hd = New-Object System.Windows.Forms.Panel
     $hd.Location = New-Object System.Drawing.Point(0, 0)
-    $hd.Size = New-Object System.Drawing.Size($FW, 85)
-    $hd.BackColor = $th.Panel
+    $hd.Size = New-Object System.Drawing.Size($FW, 92)
+    $hd.BackColor = $th.Head
     $f.Controls.Add($hd)
 
     $logo = New-Object System.Windows.Forms.PictureBox
-    $logo.Image = New-AppLogo 'Office' 50
-    $logo.Location = New-Object System.Drawing.Point($M, 18)
-    $logo.Size = New-Object System.Drawing.Size(50, 50)
+    $logo.Image = New-InstallerMark 52
+    $logo.Location = New-Object System.Drawing.Point($M, 20)
+    $logo.Size = New-Object System.Drawing.Size(52, 52)
     $hd.Controls.Add($logo)
 
-    [void](New-Label $hd ($M + 62) 14 500 30 'Microsoft Office Installer' 15 'Bold')
-    [void](New-Label $hd ($M + 62) 46 600 20 'Install Microsoft Office LTSC & Professional Plus on Windows (no activation)' 9 'Regular' $th.Dim)
-    $badge = New-Label $hd ($FW - 110) 28 86 26 "$arch-bit" 8.5 'Bold' $th.Ok
-    $badge.TextAlign = 'MiddleCenter'; $badge.BackColor = $th.Bg
+    [void](New-Label $hd ($M + 66) 16 560 34 'Microsoft Office Installer' 17 'Bold' ([System.Drawing.Color]::White))
+    [void](New-Label $hd ($M + 68) 52 640 20 'Office LTSC and Professional Plus, straight from Microsoft. Installs only; no activation.' 9 'Regular' $th.HeadDim)
+    $badge = New-Label $hd ($FW - $M - 124) 32 124 28 "Windows $arch-bit" 8.5 'Bold' ([System.Drawing.Color]::White)
+    $badge.TextAlign = 'MiddleCenter'; $badge.BackColor = [System.Drawing.Color]::FromArgb(22, 58, 112)
 
+    # Strip of app colors under the header: one segment per app, in list order.
     $bar = New-Object System.Windows.Forms.Panel
-    $bar.Location = New-Object System.Drawing.Point(0, 85)
-    $bar.Size = New-Object System.Drawing.Size($FW, 3)
-    $bar.BackColor = $th.Accent
+    $bar.Location = New-Object System.Drawing.Point(0, 92)
+    $bar.Size = New-Object System.Drawing.Size($FW, 4)
     $f.Controls.Add($bar)
+    $segW = [Math]::Ceiling($FW / $apps.Count)
+    for ($i = 0; $i -lt $apps.Count; $i++) {
+        $seg = New-Object System.Windows.Forms.Panel
+        $seg.Location = New-Object System.Drawing.Point(($i * $segW), 0)
+        $seg.Size = New-Object System.Drawing.Size($segW, 4)
+        $seg.BackColor = $appColors[$apps[$i].I].D
+        $bar.Controls.Add($seg)
+    }
 
-    $y = 104
+    # Numbered step header: the three choices really are a sequence.
+    function New-StepTitle {
+        param([int]$Y, [string]$Num, [string]$Text)
+        $n = New-Label $f $M $Y 22 22 $Num 9 'Bold' ([System.Drawing.Color]::White)
+        $n.BackColor = $th.Text; $n.TextAlign = 'MiddleCenter'
+        [void](New-Label $f ($M + 30) ($Y + 1) 600 22 $Text 10.5 'Bold' $th.Text)
+    }
+
+    $y = 112
     if ($existing) {
         $warn = New-Label $f $M $y $GW 18 "!  Office is already installed ($($existing.Products)). Installing another version next to it may fail." 9 'Bold' $th.Warn
         $y += 24
     }
 
     # 1. Version
-    [void](New-Label $f $M $y 800 20 '1    VERSION' 9.5 'Bold' $th.Accent)
-    $y += 22
+    New-StepTitle $y '1' 'Choose the version'
+    $y += 28
     $cv = New-Object System.Windows.Forms.ComboBox
     $cv.Location = New-Object System.Drawing.Point($M, $y)
     $cv.Size = New-Object System.Drawing.Size($GW, 28)
@@ -413,8 +499,8 @@ function Show-MainForm {
     $y += 42
 
     # 2. Language
-    [void](New-Label $f $M $y 800 20 '2    LANGUAGE' 9.5 'Bold' $th.Accent)
-    $y += 22
+    New-StepTitle $y '2' 'Choose the language'
+    $y += 28
     $langPanel = New-Object System.Windows.Forms.Panel
     $langPanel.Location = New-Object System.Drawing.Point($M, $y)
     $langPanel.Size = New-Object System.Drawing.Size($GW, 80)
@@ -457,11 +543,11 @@ function Show-MainForm {
     $y += 80 + 20
 
     # 3. Applications
-    [void](New-Label $f $M $y 800 20 '3    APPLICATIONS' 9.5 'Bold' $th.Accent)
-    $y += 22
+    New-StepTitle $y '3' 'Choose the applications'
+    $y += 28
     $ap = New-Object System.Windows.Forms.Panel
     $ap.Location = New-Object System.Drawing.Point($M, $y)
-    $ap.Size = New-Object System.Drawing.Size($GW, 154)
+    $ap.Size = New-Object System.Drawing.Size($GW, 174)
     $ap.BackColor = $th.Panel
     $f.Controls.Add($ap)
 
@@ -473,7 +559,7 @@ function Show-MainForm {
     $csa.BackColor = [System.Drawing.Color]::Transparent
     $ap.Controls.Add($csa)
 
-    $pd = 12; $gap = 10; $cols = 5; $cardH = 54
+    $pd = 12; $gap = 10; $cols = 5; $cardH = 62
     $spc = [Math]::Floor(($GW - 2 * $pd - ($cols - 1) * $gap) / $cols) + $gap
     $bw = $spc - $gap
     $checks = New-Object System.Collections.ArrayList
@@ -483,34 +569,49 @@ function Show-MainForm {
         $a = $apps[$i]; $col = $i % $cols; $row = [Math]::Floor($i / $cols)
         $card = New-Object System.Windows.Forms.Panel
         $card.Tag = $a.I
-        $card.Location = New-Object System.Drawing.Point(($pd + $col * $spc), (34 + $row * ($cardH + 6)))
+        $card.Location = New-Object System.Drawing.Point(($pd + $col * $spc), (34 + $row * ($cardH + 8)))
         $card.Size = New-Object System.Drawing.Size($bw, $cardH)
-        $card.BorderStyle = 'FixedSingle'
         $card.Cursor = 'Hand'
+        # Border in the app's own color when selected, grey otherwise.
+        $card.Add_Paint({
+            param($s, $e)
+            $on = $cards[[string]$s.Tag].Check.Checked
+            $col = if ($on) { $appColors[[string]$s.Tag].D } else { $th.CardBd }
+            $pen = New-Object System.Drawing.Pen($col, $(if ($on) { 2 } else { 1 }))
+            $e.Graphics.DrawRectangle($pen, 0, 0, $s.ClientSize.Width - 1, $s.ClientSize.Height - 1)
+            $pen.Dispose()
+        })
         $ap.Controls.Add($card)
 
+        $strip = New-Object System.Windows.Forms.Panel
+        $strip.Location = New-Object System.Drawing.Point(0, 0)
+        $strip.Size = New-Object System.Drawing.Size(5, $cardH)
+        $strip.BackColor = $appColors[$a.I].D
+        $card.Controls.Add($strip)
+
         $pic = New-Object System.Windows.Forms.PictureBox
-        $pic.Image = New-AppLogo $a.I 34
-        $pic.Location = New-Object System.Drawing.Point(8, 9)
-        $pic.Size = New-Object System.Drawing.Size(34, 34)
+        $pic.Image = New-AppLogo $a.I 38
+        $pic.Location = New-Object System.Drawing.Point(11, 12)
+        $pic.Size = New-Object System.Drawing.Size(38, 38)
         $pic.Tag = $a.I
         $card.Controls.Add($pic)
 
-        $lbl = New-Label $card 48 7 ($bw - 52) 20 $a.D 8.5 'Bold'
+        $lbl = New-Label $card 53 9 ($bw - 55) 20 $a.D 8.5 'Bold'
         $lbl.Tag = $a.I
 
         $c = New-Object System.Windows.Forms.CheckBox
         $c.Tag = $a.I
-        $c.Location = New-Object System.Drawing.Point(48, 27)
+        $c.Location = New-Object System.Drawing.Point(54, 32)
         $c.Size = New-Object System.Drawing.Size(20, 20)
         $c.Checked = $a.C
         $c.BackColor = [System.Drawing.Color]::Transparent
         $card.Controls.Add($c)
         [void]$checks.Add($c)
-        $cards[$a.I] = @{ Check = $c; Card = $card }
+        $cards[$a.I] = @{ Check = $c; Card = $card; Strip = $strip }
 
         $toggle = { $chk = $cards[[string]$this.Tag].Check; $chk.Checked = -not $chk.Checked }
-        $card.Add_Click($toggle); $pic.Add_Click($toggle); $lbl.Add_Click($toggle)
+        $strip.Tag = $a.I; $strip.Cursor = 'Hand'
+        $card.Add_Click($toggle); $pic.Add_Click($toggle); $lbl.Add_Click($toggle); $strip.Add_Click($toggle)
         $c.Add_CheckedChanged({
             if (-not $state.Updating) {
                 $all = $true; foreach ($x in $checks) { if (-not $x.Checked) { $all = $false; break } }
@@ -521,7 +622,10 @@ function Show-MainForm {
     }
     function Paint-Cards {
         foreach ($k in $cards.Keys) {
-            $cards[$k].Card.BackColor = if ($cards[$k].Check.Checked) { $th.CardOn } else { $th.Panel }
+            $on = $cards[$k].Check.Checked
+            $cards[$k].Card.BackColor = if ($on) { $th.Panel } else { $th.Bg }
+            $cards[$k].Strip.Visible = $on
+            $cards[$k].Card.Invalidate()
         }
     }
     $csa.Add_CheckedChanged({
@@ -532,7 +636,7 @@ function Show-MainForm {
         Paint-Cards; Update-Summary
     })
     Paint-Cards
-    $y += 154 + 18
+    $y += 174 + 18
 
     # Summary
     $sum = New-Object System.Windows.Forms.Panel

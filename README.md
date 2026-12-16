@@ -1,40 +1,53 @@
 <div align="center">
 
-<img src="https://img.icons8.com/color/96/microsoft-office-2019.png" alt="Office Logo" class="logo-office" width="80" height="80">
+<img src="assets/icons/installer.svg" alt="Office Installer logo" width="84" height="84">
 
 # Microsoft Office Installer
 
- </div>
+**Install Office LTSC 2024, 2021, 2019 or 2016 on Windows with one PowerShell command.**<br>
+Graphical or console interface, no external dependencies, everything downloaded from Microsoft.
 
-<p align="center">
-  <b>A tool for Windows that allows downloading and deploying Microsoft Office (from LTSC 2024 down to 2016) through a single PowerShell command; it includes both graphical and console interfaces and requires no external dependencies.</b>
-</p>
- 
+![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square)
+![PowerShell 5.1+](https://img.shields.io/badge/PowerShell-5.1%2B-012456?style=flat-square)
+![Office 2016 to 2024](https://img.shields.io/badge/Office-2016%20to%202024-D83B01?style=flat-square)
+![License MIT](https://img.shields.io/badge/License-MIT-555?style=flat-square)
+
+<img src="assets/terminal.svg" alt="PowerShell running the installer command" width="760">
+
+</div>
+
 ## About the Project
 
-**Microsoft Office Installer** is an automated and modern solution developed in PowerShell that completely simplifies the deployment of Microsoft productivity suites for home or professional environments on Windows systems.
+**Microsoft Office Installer** is a PowerShell tool that takes the work out of installing Office. It downloads Microsoft's official **Office Deployment Tool**, checks that it is signed by Microsoft, writes the XML configuration for you and lets Office download straight from Microsoft's servers. No ISO files, no extras, no third-party tools.
 
-<p align="center">
-  <img src="https://img.icons8.com/color/48/microsoft-word-2019.png" alt="Word" title="Microsoft Word" width="40" height="40">
-  &nbsp;&nbsp;
-  <img src="https://img.icons8.com/color/48/microsoft-excel-2019.png" alt="Excel" title="Microsoft Excel" width="40" height="40">
-  &nbsp;&nbsp;
-  <img src="https://img.icons8.com/color/48/microsoft-powerpoint-2019.png" alt="PowerPoint" title="Microsoft PowerPoint" width="40" height="40">
-  &nbsp;&nbsp;
-  <img src="https://img.icons8.com/color/48/microsoft-outlook-2019.png" alt="Outlook" title="Microsoft Outlook" width="40" height="40">
-  &nbsp;&nbsp;
-  <img src="https://img.icons8.com/color/48/microsoft-access-2019.png" alt="Access" title="Microsoft Access" width="40" height="40">
-  &nbsp;&nbsp;
-  <img src="https://img.icons8.com/color/48/microsoft-publisher-2019.png" alt="Publisher" title="Microsoft Publisher" width="40" height="40">
-  &nbsp;&nbsp;
-  <img src="https://img.icons8.com/color/48/microsoft-onenote-2019.png" alt="OneNote" title="Microsoft OneNote" width="40" height="40">
-  &nbsp;&nbsp;
-  <img src="https://img.icons8.com/color/48/skype.png" alt="Skype" title="Skype for Business" width="40" height="40">
-  &nbsp;&nbsp;
-  <img src="https://img.icons8.com/color/48/microsoft-project-2019.png" alt="Project" title="Microsoft Project" width="40" height="40">
-  &nbsp;&nbsp;
-  <img src="https://img.icons8.com/color/48/microsoft-visio-2019.png" alt="Visio" title="Microsoft Visio" width="40" height="40">
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="96"><img src="assets/icons/word.svg" width="44" alt=""><br><sub><b>Word</b></sub></td>
+    <td align="center" width="96"><img src="assets/icons/excel.svg" width="44" alt=""><br><sub><b>Excel</b></sub></td>
+    <td align="center" width="96"><img src="assets/icons/powerpoint.svg" width="44" alt=""><br><sub><b>PowerPoint</b></sub></td>
+    <td align="center" width="96"><img src="assets/icons/outlook.svg" width="44" alt=""><br><sub><b>Outlook</b></sub></td>
+    <td align="center" width="96"><img src="assets/icons/access.svg" width="44" alt=""><br><sub><b>Access</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/icons/publisher.svg" width="44" alt=""><br><sub><b>Publisher</b></sub></td>
+    <td align="center"><img src="assets/icons/onenote.svg" width="44" alt=""><br><sub><b>OneNote</b></sub></td>
+    <td align="center"><img src="assets/icons/skype.svg" width="44" alt=""><br><sub><b>Skype for Business</b></sub></td>
+    <td align="center"><img src="assets/icons/project.svg" width="44" alt=""><br><sub><b>Project</b>*</sub></td>
+    <td align="center"><img src="assets/icons/visio.svg" width="44" alt=""><br><sub><b>Visio</b>*</sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub>* Project and Visio install as separate products next to Office. Publisher is not part of Office LTSC 2024.</sub></p>
+
+### What you get
+
+| | |
+| --- | --- |
+| **Pick your version** | Office LTSC Pro Plus 2024 and 2021, Office Pro Plus 2019 and 2016 |
+| **Pick your language** | English, Spanish, French, German, Portuguese, Italian, Dutch, Polish, Russian, Japanese |
+| **Pick your apps** | Install only what you need; the rest is left out of the configuration |
+| **Safe download** | The Office Deployment Tool is checked for a valid Microsoft signature before it runs |
+| **Clean up** | Temporary files are removed when the installer closes |
 
 ---
 
@@ -103,6 +116,7 @@ Microsoft-Office-Installer/
 ├── install-gui.ps1          Graphical installer (WinForms)
 ├── install-cli.ps1          Console installer (step-by-step prompts)
 ├── index.html               Multilingual project page (GitHub Pages)
+├── assets/                  Logos, favicon and the animated terminal (SVG)
 ├── docs/                    Architecture, decision records (ADR), troubleshooting
 ├── .github/                 Issue and pull request templates, CI workflows
 ├── CHANGELOG.md             Version history
