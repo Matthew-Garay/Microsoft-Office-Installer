@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- Check before installing: Windows version, at least 4 GB free on the system drive, pending restart, Office installed with the MSI installer (blocks, with instructions), Office programs open, and a disabled Click-to-Run service.
+- With your confirmation, the installer closes open Office programs, removes an existing Click-to-Run Office with the Office Deployment Tool before installing, and sets the Click-to-Run service to manual start. Nothing is removed without asking.
+
 ### Fixed
 
 - Preparation failed on every edition with "No existe ningún objeto en la ruta de acceso especificada" when `%TEMP%` pointed to a profile folder that does not exist (typical in elevated sessions). The installers now use the first temp folder that exists and is writable (`TEMP`, `TMP`, `Windows\Temp`, then `ProgramData`).
@@ -14,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - The project page and link previews no longer use the Microsoft Office logo. The favicon and social card now use the project's own mark (`assets/favicon.png`, `assets/social-card.png`).
 - Link previews use a 1200×630 card (`summary_large_image`) instead of the 96 px icon.
+- README: the status badges were removed.
 
 ## [2.1.0] - 2026-12-16
 

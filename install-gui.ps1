@@ -207,7 +207,7 @@ function Get-ExistingOffice {
     $key = 'HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Configuration'
     if (-not (Test-Path $key)) { return $null }
     $p = Get-ItemProperty -Path $key -ErrorAction SilentlyContinue
-    if (-not $p) { return $null }
+    if (-not $p -or [string]::IsNullOrWhiteSpace([string]$p.ProductReleaseIds)) { return $null }
     return @{ Products = [string]$p.ProductReleaseIds; Platform = [string]$p.Platform }
 }
 
@@ -852,6 +852,21 @@ function Show-MainForm {
         $state.Busy = $true
         $bi.Enabled = $false; $bc.Enabled = $false; $bt.Enabled = $false; $cv.Enabled = $false; $langPanel.Enabled = $false; $ap.Enabled = $false
         try {
+            if ($state.CloseOffice) {
+                Set-Progress 10 'Closing Office programs...'
+                Stop-OfficeProcesses
+                $state.CloseOffice = $false
+            }
+            if ($state.RemoveExisting) {
+                Set-Progress 12 'Removing the existing Office (this can take several minutes)...'
+                $rxml = New-RemoveXml
+                $rp = Start-Process -FilePath (Join-Path $odtTemp 'setup.exe') -ArgumentList "/configure `"$rxml`"" -PassThru
+                $null = $rp.Handle
+                Wait-UI { $rp.HasExited }
+                if ($rp.ExitCode -ne 0) { throw "Could not remove the existing Office (exit code $($rp.ExitCode))." }
+                $state.RemoveExisting = $false
+                Write-Log 'Existing Office removed'
+            }
             Set-Progress 15 'Generating configuration...'
             $x = New-Object System.Text.StringBuilder
             [void]$x.AppendLine('<Configuration>')
@@ -903,9 +918,125 @@ function Show-MainForm {
     $f.Dispose()
 }
 
+# ------------------------------------------------------------- preflight --
+# Checks this PC before anything is downloaded or changed. Get-Preflight only
+# reports. Closing Office, removing an older Office and changing the
+# Click-to-Run service happen after the user agrees.
+$officeProcessNames = @('WINWORD', 'EXCEL', 'POWERPNT', 'OUTLOOK', 'MSACCESS', 'MSPUB', 'ONENOTE', 'ONENOTEM', 'lync', 'VISIO', 'WINPROJ', 'OfficeC2RClient', 'integratedoffice')
+$minFreeGB = 4
+
+function Get-MsiOffice {
+    # Office installed with the old Windows Installer (MSI) engine. Click-to-Run
+    # cannot install over it, and it must be removed from Settings > Apps.
+    $found = @()
+    foreach ($key in 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*') {
+        foreach ($item in @(Get-ItemProperty -Path $key -ErrorAction SilentlyContinue)) {
+            if ($item.DisplayName -match '^Microsoft Office (Professional|Standard|Home|Enterprise|Proofing)' -and ([string]$item.UninstallString) -match 'MsiExec') {
+                $found += $item.DisplayName
+            }
+        }
+    }
+    return @($found | Select-Object -Unique)
+}
+
+function Test-RebootPending {
+    if (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending') { return $true }
+    if (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired') { return $true }
+    $session = Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager' -Name PendingFileRenameOperations -ErrorAction SilentlyContinue
+    return [bool]$session
+}
+
+# Returns objects with Level (block | warn), Text and Fix (close | remove | service, or none).
+function Get-Preflight {
+    $items = New-Object System.Collections.ArrayList
+    $add = { param($Level, $Text, $Fix) [void]$items.Add([pscustomobject]@{ Level = $Level; Text = $Text; Fix = $Fix }) }
+
+    if ([Environment]::OSVersion.Version.Major -lt 10) {
+        & $add 'block' 'Windows 10 or 11 is required.' $null
+    }
+
+    $drive = Split-Path -Qualifier $env:SystemRoot
+    $freeGB = [math]::Round((New-Object System.IO.DriveInfo -ArgumentList ($drive + '\')).AvailableFreeSpace / 1GB, 1)
+    if ($freeGB -lt $minFreeGB) {
+        & $add 'block' "Only $freeGB GB free on $drive. At least $minFreeGB GB are needed. Free some space and run the installer again." $null
+    }
+
+    if (Test-RebootPending) {
+        & $add 'block' 'Windows is waiting for a restart. Restart the PC and run the installer again.' $null
+    }
+
+    $msi = @(Get-MsiOffice)
+    if ($msi.Count -gt 0) {
+        & $add 'block' ("An older Office was installed with the MSI installer: {0}. Uninstall it from Settings > Apps, then run the installer again." -f ($msi -join ', ')) $null
+    }
+
+    $existing = Get-ExistingOffice
+    if ($existing) {
+        & $add 'warn' "Office is already installed ($($existing.Products)). It will be removed first so the new version installs cleanly." 'remove'
+    }
+
+    $running = @(Get-Process -Name $officeProcessNames -ErrorAction SilentlyContinue)
+    if ($running.Count -gt 0) {
+        $names = ($running | Select-Object -ExpandProperty ProcessName -Unique) -join ', '
+        & $add 'warn' "Office programs are open ($names). They will be closed. Save your work first." 'close'
+    }
+
+    $svc = Get-Service -Name 'ClickToRunSvc' -ErrorAction SilentlyContinue
+    if ($svc -and $svc.StartType -eq 'Disabled') {
+        & $add 'warn' 'The Click-to-Run service is disabled. It will be set to manual start.' 'service'
+    }
+
+    return @($items)
+}
+
+function Stop-OfficeProcesses {
+    Get-Process -Name $officeProcessNames -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+    Write-Log 'Office programs closed'
+    Start-Sleep -Milliseconds 800
+}
+
+# Writes the ODT configuration that removes every Click-to-Run Office product.
+function New-RemoveXml {
+    $path = Join-Path $odtTemp 'remove.xml'
+    $xml = "<Configuration>`r`n  <Remove All=`"TRUE`" />`r`n  <Display Level=`"None`" AcceptEULA=`"TRUE`" />`r`n</Configuration>"
+    Set-Content -Path $path -Value $xml -Encoding UTF8
+    return $path
+}
+
+
+# Shows the preflight result. Returns $false when the installation must not continue.
+function Show-Preflight {
+    $items = @(Get-Preflight)
+    foreach ($i in $items) { Write-Log ("Preflight [{0}] {1}" -f $i.Level, $i.Text) }
+
+    $blocks = @($items | Where-Object { $_.Level -eq 'block' })
+    if ($blocks.Count -gt 0) {
+        $msg = "This PC cannot install Office yet. Nothing was changed.`n`n" + (($blocks | ForEach-Object { "  - $($_.Text)" }) -join "`n")
+        [void][System.Windows.Forms.MessageBox]::Show($msg, 'Microsoft Office Installer - Check', 'OK', 'Warning')
+        return $false
+    }
+
+    $fixes = @($items | Where-Object { $_.Fix })
+    if ($fixes.Count -eq 0) { return $true }
+
+    $msg = "Before installing, the installer will:`n`n" + (($fixes | ForEach-Object { "  - $($_.Text)" }) -join "`n") + "`n`nContinue?"
+    if ([System.Windows.Forms.MessageBox]::Show($msg, 'Microsoft Office Installer - Check', 'YesNo', 'Question') -ne 'Yes') {
+        return $false
+    }
+
+    $keys = @($fixes | ForEach-Object { $_.Fix })
+    $state.CloseOffice    = $keys -contains 'close'
+    $state.RemoveExisting = $keys -contains 'remove'
+    if ($keys -contains 'service') {
+        try { Set-Service -Name ClickToRunSvc -StartupType Manual } catch { Write-Log "Could not change the Click-to-Run service: $_" 'DarkYellow' }
+    }
+    return $true
+}
+
 # --------------------------------------------------------------------- main --
 try {
     Write-Log '=== Microsoft Office Installer (GUI) started ===' 'Cyan'
+    if (-not (Show-Preflight)) { Write-Log 'Stopped before any change'; return }
     Show-PrepDialog
     if ($state.OdtReady) {
         do { $state.Reopen = $false; Show-MainForm } while ($state.Reopen)
