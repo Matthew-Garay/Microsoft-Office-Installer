@@ -7,11 +7,6 @@
 **Install Office LTSC 2024, 2021, 2019 or 2016 on Windows with one PowerShell command.**<br>
 Graphical or console interface, no external dependencies, everything downloaded from Microsoft.
 
-![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square)
-![PowerShell 5.1+](https://img.shields.io/badge/PowerShell-5.1%2B-012456?style=flat-square)
-![Office 2016 to 2024](https://img.shields.io/badge/Office-2016%20to%202024-D83B01?style=flat-square)
-![License MIT](https://img.shields.io/badge/License-MIT-555?style=flat-square)
-
 <img src="assets/terminal.svg" alt="PowerShell running the installer command" width="760">
 
 </div>
