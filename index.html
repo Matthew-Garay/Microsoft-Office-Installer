@@ -140,6 +140,47 @@ h2 { font: 600 24px/1.25 var(--display); margin-bottom: 18px; }
   .app-item { transition: none; }
   .app-item:hover { transform: none; }
 }
+
+/* Installer window preview */
+.win { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px -24px rgba(27, 35, 51, .4); }
+.win-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--ps-bar); color: var(--ps-text); font: 600 13px var(--text); }
+.win-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ps-dim); }
+.win-dot:first-child { background: var(--office); }
+.win-title { margin-left: 6px; }
+.win-body { padding: 20px 22px 22px; display: grid; gap: 14px; }
+.win-row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; font-size: 14px; }
+.win-label { color: var(--ink-soft); font-weight: 600; }
+.win-field { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; background: var(--paper); min-width: 0; }
+.win-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.win-app { position: relative; display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.win-app img { width: 30px; height: 30px; flex: none; opacity: .4; filter: grayscale(.7); }
+.win-app.on { color: var(--ink); border-color: var(--office); background: var(--office-tint); }
+.win-app.on img { opacity: 1; filter: none; }
+.win-app.on::after { content: "\2713"; position: absolute; right: 9px; top: 5px; font-size: 12px; font-weight: 700; color: var(--office-deep); }
+.win-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.win-status { color: var(--ink-soft); font-size: 14px; }
+.win-btn { background: var(--office); color: #fff; font: 600 14px var(--text); padding: 9px 22px; border-radius: 6px; }
+
+/* App accent colour */
+.app-item { border-left: 4px solid var(--c, var(--line)); }
+
+/* Checks */
+.grid-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+.check-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+.check-card b { display: block; font-size: 16px; margin-bottom: 6px; }
+.check-card span { color: var(--ink-soft); font-size: 15px; display: block; }
+.check-card .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--ps); background: #e8eef8; border-radius: 4px; padding: 1px 8px; margin-bottom: 10px; }
+
+/* FAQ */
+.faq { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; padding: 16px 20px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--office); font: 700 22px/1 var(--display); }
+.faq[open] summary::after { content: "\2013"; }
+.faq p { padding: 0 20px 16px; color: var(--ink-soft); font-size: 15px; }
+
+.footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+@media (max-width: 560px) { .win-row { grid-template-columns: 1fr; gap: 4px; } }
 </style>
 </head>
 <body>
@@ -157,7 +198,7 @@ h2 { font: 600 24px/1.25 var(--display); margin-bottom: 18px; }
     <h1>Microsoft Office Installer</h1>
     <div class="badge-row">
       <span class="badge badge-so" id="badge-so">Windows</span>
-      <span class="badge">PowerShell 5.0+</span>
+      <span class="badge">PowerShell 5.1+</span>
       <span class="badge" id="t-deps">Zero dependencies</span>
     </div>
     <p class="subtitle" id="t-sub">Install Office LTSC 2024, 2021, 2019 or 2016 on Windows with one PowerShell command. Pick the window or the console; everything downloads from Microsoft's own servers.</p>
@@ -177,6 +218,29 @@ h2 { font: 600 24px/1.25 var(--display); margin-bottom: 18px; }
       </div>
     </div>
     <p class="console-note" id="t-note">Paste it into PowerShell as Administrator and press Enter.</p>
+  </section>
+
+  <section class="section" aria-labelledby="t-prev">
+    <h2 id="t-prev">What the window looks like</h2>
+    <div class="win">
+      <div class="win-bar"><span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span><span class="win-title">Microsoft Office Installer</span></div>
+      <div class="win-body">
+        <div class="win-row"><span class="win-label" id="p-ed">Edition</span><span class="win-field">Office LTSC Professional Plus 2024</span></div>
+        <div class="win-row"><span class="win-label" id="p-lang">Language</span><span class="win-field" id="p-lang-val">English (en-US)</span></div>
+        <div class="win-row"><span class="win-label" id="p-apps">Apps</span><div class="win-apps">
+          <div class="win-app on"><img src="assets/icons/word.svg" alt="">Word</div>
+          <div class="win-app on"><img src="assets/icons/excel.svg" alt="">Excel</div>
+          <div class="win-app on"><img src="assets/icons/powerpoint.svg" alt="">PowerPoint</div>
+          <div class="win-app on"><img src="assets/icons/outlook.svg" alt="">Outlook</div>
+          <div class="win-app"><img src="assets/icons/access.svg" alt="">Access</div>
+          <div class="win-app"><img src="assets/icons/onenote.svg" alt="">OneNote</div>
+          <div class="win-app on"><img src="assets/icons/project.svg" alt="">Project</div>
+          <div class="win-app on"><img src="assets/icons/visio.svg" alt="">Visio</div>
+        </div></div>
+        <div class="win-foot"><span class="win-status" id="p-status">Ready to install. Office is installed without activation.</span><span class="win-btn" id="p-btn">Install</span></div>
+      </div>
+    </div>
+    <p class="apps-note" id="t-prev-note">Illustration. The real window follows the light or dark theme of Windows.</p>
   </section>
 
   <section class="section">
@@ -211,18 +275,30 @@ h2 { font: 600 24px/1.25 var(--display); margin-bottom: 18px; }
   <section class="section">
     <h2 id="t-pkg">Apps you can install</h2>
     <div class="grid-apps">
-      <div class="app-item"><img src="assets/icons/word.svg" alt="" width="40" height="40"><span>Word <small id="a-word">Documents</small></span></div>
-      <div class="app-item"><img src="assets/icons/excel.svg" alt="" width="40" height="40"><span>Excel <small id="a-excel">Spreadsheets</small></span></div>
-      <div class="app-item"><img src="assets/icons/powerpoint.svg" alt="" width="40" height="40"><span>PowerPoint <small id="a-ppt">Presentations</small></span></div>
-      <div class="app-item"><img src="assets/icons/outlook.svg" alt="" width="40" height="40"><span>Outlook <small id="a-outlook">Email and calendar</small></span></div>
-      <div class="app-item"><img src="assets/icons/access.svg" alt="" width="40" height="40"><span>Access <small id="a-access">Databases</small></span></div>
-      <div class="app-item"><img src="assets/icons/publisher.svg" alt="" width="40" height="40"><span>Publisher <small id="a-pub">Layouts (up to 2021)</small></span></div>
-      <div class="app-item"><img src="assets/icons/onenote.svg" alt="" width="40" height="40"><span>OneNote <small id="a-onenote">Notes</small></span></div>
-      <div class="app-item"><img src="assets/icons/skype.svg" alt="" width="40" height="40"><span>Skype for Business <small id="a-skype">Meetings</small></span></div>
-      <div class="app-item"><img src="assets/icons/project.svg" alt="" width="40" height="40"><span>Project <small id="a-project">Add-on · Planning</small></span></div>
-      <div class="app-item"><img src="assets/icons/visio.svg" alt="" width="40" height="40"><span>Visio <small id="a-visio">Add-on · Diagrams</small></span></div>
+      <div class="app-item" style="--c:#185ABD"><img src="assets/icons/word.svg" alt="" width="40" height="40"><span>Word <small id="a-word">Documents</small></span></div>
+      <div class="app-item" style="--c:#107C41"><img src="assets/icons/excel.svg" alt="" width="40" height="40"><span>Excel <small id="a-excel">Spreadsheets</small></span></div>
+      <div class="app-item" style="--c:#C43E1C"><img src="assets/icons/powerpoint.svg" alt="" width="40" height="40"><span>PowerPoint <small id="a-ppt">Presentations</small></span></div>
+      <div class="app-item" style="--c:#0078D4"><img src="assets/icons/outlook.svg" alt="" width="40" height="40"><span>Outlook <small id="a-outlook">Email and calendar</small></span></div>
+      <div class="app-item" style="--c:#A4373A"><img src="assets/icons/access.svg" alt="" width="40" height="40"><span>Access <small id="a-access">Databases</small></span></div>
+      <div class="app-item" style="--c:#077568"><img src="assets/icons/publisher.svg" alt="" width="40" height="40"><span>Publisher <small id="a-pub">Layouts (up to 2021)</small></span></div>
+      <div class="app-item" style="--c:#7719AA"><img src="assets/icons/onenote.svg" alt="" width="40" height="40"><span>OneNote <small id="a-onenote">Notes</small></span></div>
+      <div class="app-item" style="--c:#00AFF0"><img src="assets/icons/skype.svg" alt="" width="40" height="40"><span>Skype for Business <small id="a-skype">Meetings</small></span></div>
+      <div class="app-item" style="--c:#31752F"><img src="assets/icons/project.svg" alt="" width="40" height="40"><span>Project <small id="a-project">Add-on · Planning</small></span></div>
+      <div class="app-item" style="--c:#3955A3"><img src="assets/icons/visio.svg" alt="" width="40" height="40"><span>Visio <small id="a-visio">Add-on · Diagrams</small></span></div>
     </div>
     <p class="apps-note" id="t-apps-note">Project and Visio install as separate products next to Office.</p>
+  </section>
+
+  <section class="section" aria-labelledby="t-chk">
+    <h2 id="t-chk">Before it installs</h2>
+    <div class="grid-checks">
+      <div class="check-card"><span class="tag">1</span><b id="c1-t">Windows and disk space</b><span id="c1-d">Checks for Windows 10 or 11 and at least 4 GB free on the system drive.</span></div>
+      <div class="check-card"><span class="tag">2</span><b id="c2-t">Pending restart</b><span id="c2-d">If Windows is waiting for a restart, the installer stops and asks you to restart first.</span></div>
+      <div class="check-card"><span class="tag">3</span><b id="c3-t">Older Office (MSI)</b><span id="c3-d">Office installed with the old MSI installer must be uninstalled from Settings &gt; Apps first. The installer tells you which one.</span></div>
+      <div class="check-card"><span class="tag">4</span><b id="c4-t">Office already installed</b><span id="c4-d">It asks before closing open Office programs or removing the current version. Nothing is removed without your confirmation.</span></div>
+      <div class="check-card"><span class="tag">5</span><b id="c5-t">Click-to-Run service</b><span id="c5-d">If the service is disabled, it is set to manual start so Office can install and update.</span></div>
+      <div class="check-card"><span class="tag">6</span><b id="c6-t">Log file</b><span id="c6-d">Every step is written to a log in your temp folder. If something fails, the file shows where.</span></div>
+    </div>
   </section>
 
   <section class="section">
@@ -238,11 +314,19 @@ h2 { font: 600 24px/1.25 var(--display); margin-bottom: 18px; }
       </div>
     </div>
   </section>
+
+  <section class="section" aria-labelledby="t-faq">
+    <h2 id="t-faq">Questions</h2>
+    <details class="faq" open><summary id="q1-t">Is Office activated?</summary><p id="q1-d">No. The installer only installs Office. Activate it with your own license key.</p></details>
+    <details class="faq"><summary id="q2-t">Why does it ask for Administrator?</summary><p id="q2-d">Office setup needs administrator rights. Windows asks for them once with the UAC prompt.</p></details>
+    <details class="faq"><summary id="q3-t">Is it safe?</summary><p id="q3-d">The Office Deployment Tool is downloaded from Microsoft and its digital signature is checked before it runs. If the signature is not Microsoft's, the installer stops.</p></details>
+    <details class="faq"><summary id="q4-t">Which versions are not offered?</summary><p id="q4-d">Office 2013 is not offered: it needs the retired 2013 tool and is out of support.</p></details>
+  </section>
 </main>
 
 <footer class="footer-note">
   <span>Microsoft Office Installer, 2026. <span id="t-by">Made by</span> <a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">Matthew Garay</a></span>
-  <a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer" id="t-foot" target="_blank" rel="noopener">Source code on GitHub</a>
+  <span class="footer-links"><a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer" id="t-foot" target="_blank" rel="noopener">Source code on GitHub</a><a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer/blob/main/docs/troubleshooting.md" id="t-trouble" target="_blank" rel="noopener">Troubleshooting</a><a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer/blob/main/LICENSE" id="t-lic" target="_blank" rel="noopener">MIT license</a></span>
 </footer>
 
 <script>
@@ -269,6 +353,38 @@ const d = {
     "tc1-t": "Official Office Deployment Tool", "tc1-d": "The script downloads Microsoft's Office Deployment Tool (ODT, version 18227), checks its digital signature and builds the XML configuration for you.",
     "tc2-t": "Nothing from third parties", "tc2-d": "Office comes straight from Microsoft's servers: no ISO files, no bundled extras, no other tools. It installs Office only and does not activate it.",
     "t-by": "Made by", "t-foot": "Source code on GitHub",
+    "t-prev": "What the window looks like",
+    "p-ed": "Edition",
+    "p-lang": "Language",
+    "p-apps": "Apps",
+    "p-lang-val": "English (en-US)",
+    "p-status": "Ready to install. Office is installed without activation.",
+    "p-btn": "Install",
+    "t-prev-note": "Illustration. The real window follows the light or dark theme of Windows.",
+    "t-chk": "Before it installs",
+    "c1-t": "Windows and disk space",
+    "c1-d": "Checks for Windows 10 or 11 and at least 4 GB free on the system drive.",
+    "c2-t": "Pending restart",
+    "c2-d": "If Windows is waiting for a restart, the installer stops and asks you to restart first.",
+    "c3-t": "Older Office (MSI)",
+    "c3-d": "Office installed with the old MSI installer must be uninstalled from Settings > Apps first. The installer tells you which one.",
+    "c4-t": "Office already installed",
+    "c4-d": "It asks before closing open Office programs or removing the current version. Nothing is removed without your confirmation.",
+    "c5-t": "Click-to-Run service",
+    "c5-d": "If the service is disabled, it is set to manual start so Office can install and update.",
+    "c6-t": "Log file",
+    "c6-d": "Every step is written to a log in your temp folder. If something fails, the file shows where.",
+    "t-faq": "Questions",
+    "q1-t": "Is Office activated?",
+    "q1-d": "No. The installer only installs Office. Activate it with your own license key.",
+    "q2-t": "Why does it ask for Administrator?",
+    "q2-d": "Office setup needs administrator rights. Windows asks for them once with the UAC prompt.",
+    "q3-t": "Is it safe?",
+    "q3-d": "The Office Deployment Tool is downloaded from Microsoft and its digital signature is checked before it runs. If the signature is not Microsoft's, the installer stops.",
+    "q4-t": "Which versions are not offered?",
+    "q4-d": "Office 2013 is not offered: it needs the retired 2013 tool and is out of support.",
+    "t-trouble": "Troubleshooting",
+    "t-lic": "MIT license",
     copy: "Copy", copied: "Copied", flag: "flag-us"
   },
   es: {
@@ -287,6 +403,38 @@ const d = {
     "tc1-t": "Office Deployment Tool oficial", "tc1-d": "El script descarga la Office Deployment Tool de Microsoft (ODT, versión 18227), comprueba su firma digital y arma la configuración XML por ti.",
     "tc2-t": "Nada de terceros", "tc2-d": "Office llega directo de los servidores de Microsoft: sin ISO, sin extras, sin otras herramientas. Solo instala Office; no lo activa.",
     "t-by": "Hecho por", "t-foot": "Código fuente en GitHub",
+    "t-prev": "Así se ve la ventana",
+    "p-ed": "Edición",
+    "p-lang": "Idioma",
+    "p-apps": "Aplicaciones",
+    "p-lang-val": "Español (es-MX)",
+    "p-status": "Listo para instalar. Office se instala sin activar.",
+    "p-btn": "Instalar",
+    "t-prev-note": "Ilustración. La ventana real sigue el tema claro u oscuro de Windows.",
+    "t-chk": "Antes de instalar",
+    "c1-t": "Windows y espacio en disco",
+    "c1-d": "Revisa Windows 10 u 11 y al menos 4 GB libres en la unidad del sistema.",
+    "c2-t": "Reinicio pendiente",
+    "c2-d": "Si Windows espera un reinicio, el instalador se detiene y te pide reiniciar primero.",
+    "c3-t": "Office anterior (MSI)",
+    "c3-d": "El Office instalado con el instalador MSI antiguo debe desinstalarse antes desde Configuración > Aplicaciones. El instalador te dice cuál.",
+    "c4-t": "Office ya instalado",
+    "c4-d": "Pregunta antes de cerrar programas de Office abiertos o quitar la versión actual. No se quita nada sin tu confirmación.",
+    "c5-t": "Servicio Click-to-Run",
+    "c5-d": "Si el servicio está deshabilitado, pasa a inicio manual para que Office se pueda instalar y actualizar.",
+    "c6-t": "Archivo de registro",
+    "c6-d": "Cada paso se guarda en un registro en tu carpeta temporal. Si algo falla, el archivo muestra dónde.",
+    "t-faq": "Preguntas frecuentes",
+    "q1-t": "¿Office viene activado?",
+    "q1-d": "No. El instalador solo instala Office. Actívalo con tu propia clave de licencia.",
+    "q2-t": "¿Por qué pide ser Administrador?",
+    "q2-d": "La instalación de Office necesita derechos de administrador. Windows los pide una vez con la ventana UAC.",
+    "q3-t": "¿Es seguro?",
+    "q3-d": "La herramienta se descarga de Microsoft y su firma digital se comprueba antes de ejecutarla. Si la firma no es de Microsoft, el instalador se detiene.",
+    "q4-t": "¿Qué versiones no se ofrecen?",
+    "q4-d": "Office 2013 no se ofrece: necesita la herramienta de 2013, ya retirada, y no tiene soporte.",
+    "t-trouble": "Solución de problemas",
+    "t-lic": "Licencia MIT",
     copy: "Copiar", copied: "Copiado", flag: "flag-mx"
   },
   fr: {
@@ -305,6 +453,38 @@ const d = {
     "tc1-t": "Office Deployment Tool officiel", "tc1-d": "Le script télécharge l'Office Deployment Tool de Microsoft (ODT, version 18227), vérifie sa signature numérique et prépare la configuration XML.",
     "tc2-t": "Rien de tiers", "tc2-d": "Office vient directement des serveurs de Microsoft : pas d'ISO, pas d'extras, pas d'autres outils. Il installe Office sans l'activer.",
     "t-by": "Créé par", "t-foot": "Code source sur GitHub",
+    "t-prev": "À quoi ressemble la fenêtre",
+    "p-ed": "Édition",
+    "p-lang": "Langue",
+    "p-apps": "Applications",
+    "p-lang-val": "Français (fr-FR)",
+    "p-status": "Prêt à installer. Office s'installe sans activation.",
+    "p-btn": "Installer",
+    "t-prev-note": "Illustration. La vraie fenêtre suit le thème clair ou sombre de Windows.",
+    "t-chk": "Avant l'installation",
+    "c1-t": "Windows et espace disque",
+    "c1-d": "Vérifie Windows 10 ou 11 et au moins 4 Go libres sur le lecteur système.",
+    "c2-t": "Redémarrage en attente",
+    "c2-d": "Si Windows attend un redémarrage, l'installateur s'arrête et vous demande de redémarrer d'abord.",
+    "c3-t": "Ancien Office (MSI)",
+    "c3-d": "Office installé avec l'ancien installateur MSI doit d'abord être désinstallé dans Paramètres > Applications. L'installateur indique lequel.",
+    "c4-t": "Office déjà installé",
+    "c4-d": "Il demande avant de fermer les programmes Office ouverts ou de supprimer la version actuelle. Rien n'est supprimé sans votre accord.",
+    "c5-t": "Service Click-to-Run",
+    "c5-d": "Si le service est désactivé, il passe en démarrage manuel pour qu'Office puisse s'installer et se mettre à jour.",
+    "c6-t": "Fichier journal",
+    "c6-d": "Chaque étape est enregistrée dans un journal dans votre dossier temporaire. En cas d'erreur, le fichier indique où.",
+    "t-faq": "Questions fréquentes",
+    "q1-t": "Office est-il activé ?",
+    "q1-d": "Non. L'installateur installe seulement Office. Activez-le avec votre propre clé de licence.",
+    "q2-t": "Pourquoi demande-t-il les droits administrateur ?",
+    "q2-d": "L'installation d'Office nécessite des droits administrateur. Windows les demande une fois avec la fenêtre UAC.",
+    "q3-t": "Est-ce sûr ?",
+    "q3-d": "L'outil est téléchargé depuis Microsoft et sa signature numérique est vérifiée avant exécution. Si elle n'est pas de Microsoft, l'installateur s'arrête.",
+    "q4-t": "Quelles versions ne sont pas proposées ?",
+    "q4-d": "Office 2013 n'est pas proposé : il nécessite l'ancien outil 2013, retiré, et n'est plus pris en charge.",
+    "t-trouble": "Dépannage",
+    "t-lic": "Licence MIT",
     copy: "Copier", copied: "Copié", flag: "flag-fr"
   },
   de: {
@@ -323,6 +503,38 @@ const d = {
     "tc1-t": "Offizielles Office Deployment Tool", "tc1-d": "Das Skript lädt das Office Deployment Tool von Microsoft (ODT, Version 18227), prüft die digitale Signatur und erstellt die XML-Konfiguration.",
     "tc2-t": "Nichts von Drittanbietern", "tc2-d": "Office kommt direkt von den Microsoft-Servern: keine ISO-Dateien, keine Extras, keine anderen Tools. Office wird nur installiert, nicht aktiviert.",
     "t-by": "Erstellt von", "t-foot": "Quellcode auf GitHub",
+    "t-prev": "So sieht das Fenster aus",
+    "p-ed": "Edition",
+    "p-lang": "Sprache",
+    "p-apps": "Anwendungen",
+    "p-lang-val": "Deutsch (de-DE)",
+    "p-status": "Bereit zur Installation. Office wird ohne Aktivierung installiert.",
+    "p-btn": "Installieren",
+    "t-prev-note": "Illustration. Das echte Fenster folgt dem hellen oder dunklen Design von Windows.",
+    "t-chk": "Vor der Installation",
+    "c1-t": "Windows und Speicherplatz",
+    "c1-d": "Prüft Windows 10 oder 11 und mindestens 4 GB freien Speicher auf dem Systemlaufwerk.",
+    "c2-t": "Ausstehender Neustart",
+    "c2-d": "Wartet Windows auf einen Neustart, stoppt der Installer und bittet zuerst um einen Neustart.",
+    "c3-t": "Älteres Office (MSI)",
+    "c3-d": "Office, das mit dem alten MSI-Installer installiert wurde, muss zuerst unter Einstellungen > Apps deinstalliert werden. Der Installer nennt die Version.",
+    "c4-t": "Office bereits installiert",
+    "c4-d": "Es fragt nach, bevor offene Office-Programme geschlossen oder die aktuelle Version entfernt wird. Ohne Ihre Bestätigung wird nichts entfernt.",
+    "c5-t": "Click-to-Run-Dienst",
+    "c5-d": "Ist der Dienst deaktiviert, wird er auf manuellen Start gesetzt, damit Office installiert und aktualisiert werden kann.",
+    "c6-t": "Protokolldatei",
+    "c6-d": "Jeder Schritt wird in einem Protokoll im Temp-Ordner gespeichert. Bei einem Fehler zeigt die Datei, wo.",
+    "t-faq": "Häufige Fragen",
+    "q1-t": "Ist Office aktiviert?",
+    "q1-d": "Nein. Der Installer installiert nur Office. Aktivieren Sie es mit Ihrem eigenen Lizenzschlüssel.",
+    "q2-t": "Warum wird Administrator verlangt?",
+    "q2-d": "Die Office-Installation braucht Administratorrechte. Windows fragt einmal per UAC-Dialog danach.",
+    "q3-t": "Ist das sicher?",
+    "q3-d": "Das Tool wird von Microsoft heruntergeladen, und seine digitale Signatur wird vor dem Start geprüft. Ist sie nicht von Microsoft, stoppt der Installer.",
+    "q4-t": "Welche Versionen werden nicht angeboten?",
+    "q4-d": "Office 2013 wird nicht angeboten: Es braucht das zurückgezogene Tool von 2013 und wird nicht mehr unterstützt.",
+    "t-trouble": "Fehlerbehebung",
+    "t-lic": "MIT-Lizenz",
     copy: "Kopieren", copied: "Kopiert", flag: "flag-de"
   }
 };

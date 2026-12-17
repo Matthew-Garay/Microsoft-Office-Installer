@@ -17,6 +17,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
+- Project page: a preview of the installer window with the app logos, a "Before it installs" section, questions and answers, and links to troubleshooting and the license. The layout, colours and PowerShell command block are unchanged.
+- Project page: each app card has its own accent colour, and the requirement is shown as PowerShell 5.1+ (the minimum the installer needs).
 - The project page and link previews no longer use the Microsoft Office logo. The favicon and social card now use the project's own mark (`assets/favicon.png`, `assets/social-card.png`).
 - Link previews use a 1200×630 card (`summary_large_image`) instead of the 96 px icon.
 - README: the status badges were removed.
