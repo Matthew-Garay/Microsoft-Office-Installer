@@ -36,9 +36,28 @@ if (-not $isAdmin) {
 }
 
 # ------------------------------------------------------------------- config --
-$logFile    = Join-Path $env:TEMP 'OfficeInstallerCLI_Install.log'
-$odtTemp    = Join-Path $env:TEMP 'OfficeInstaller_ODT'
-$odtExe     = Join-Path $env:TEMP 'OfficeInstaller_ODT.exe'
+# $env:TEMP can point to a profile folder that does not exist (for example, an
+# elevated session that inherits a broken profile path such as C:\Users\ST01~1).
+# Use the first temp folder that exists and is writable.
+function Get-WorkRoot {
+    $candidates = @($env:TEMP, $env:TMP, [System.IO.Path]::GetTempPath(), (Join-Path $env:SystemRoot 'Temp'), (Join-Path $env:ProgramData 'OfficeInstaller'))
+    foreach ($c in $candidates) {
+        if ([string]::IsNullOrWhiteSpace($c)) { continue }
+        try {
+            if (-not (Test-Path -LiteralPath $c)) { New-Item -ItemType Directory -Path $c -Force -ErrorAction Stop | Out-Null }
+            $probe = Join-Path $c ([System.IO.Path]::GetRandomFileName())
+            [System.IO.File]::WriteAllText($probe, 'x')
+            Remove-Item -LiteralPath $probe -Force
+            return $c
+        } catch { }
+    }
+    throw 'No usable temporary folder was found (tried TEMP, TMP, Windows\Temp and ProgramData).'
+}
+
+$tempRoot   = Get-WorkRoot
+$logFile    = Join-Path $tempRoot 'OfficeInstallerCLI_Install.log'
+$odtTemp    = Join-Path $tempRoot 'OfficeInstaller_ODT'
+$odtExe     = Join-Path $tempRoot 'OfficeInstaller_ODT.exe'
 $odtPage    = 'https://www.microsoft.com/en-us/download/details.aspx?id=49117'
 $odtFallback = 'https://download.microsoft.com/download/2/7/A/27AF1BE6-DD20-4CB4-B154-EBAB8A7D4A7E/officedeploymenttool_18227-20162.exe'
 
@@ -336,7 +355,7 @@ try {
     $proc = Start-Process -FilePath (Join-Path $odtTemp 'setup.exe') -ArgumentList "/configure `"$configPath`"" -Wait -PassThru
     if ($proc.ExitCode -ne 0) {
         Fail "Installation failed (exit code $($proc.ExitCode))."
-        Dim "Office setup logs: $env:TEMP (files named <PC name>-<date>.log)"
+        Dim "Office setup logs: $tempRoot (files named <PC name>-<date>.log)"
         Write-Log "setup.exe failed with exit code $($proc.ExitCode)"
     } else {
         Ok 'Office installed successfully.'
