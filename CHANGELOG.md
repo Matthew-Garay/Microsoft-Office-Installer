@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
+- Preparation failed on every edition with "No existe ningún objeto en la ruta de acceso especificada" when `%TEMP%` pointed to a profile folder that does not exist (typical in elevated sessions). The installers now use the first temp folder that exists and is writable (`TEMP`, `TMP`, `Windows\Temp`, then `ProgramData`).
+
+### Changed
+
+- The project page and link previews no longer use the Microsoft Office logo. The favicon and social card now use the project's own mark (`assets/favicon.png`, `assets/social-card.png`).
+- Link previews use a 1200×630 card (`summary_large_image`) instead of the 96 px icon.
+
 ## [2.1.0] - 2026-12-16
 
 ### Added
