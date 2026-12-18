@@ -530,8 +530,8 @@ function Show-MainForm {
     # Numbered step header: the three choices really are a sequence.
     function New-StepTitle {
         param([int]$Y, [string]$Num, [string]$Text)
-        $n = New-Label $f $M $Y 22 22 $Num 9 'Bold' $th.Bg
-        $n.BackColor = $th.Text; $n.TextAlign = 'MiddleCenter'
+        $n = New-Label $f $M $Y 22 22 $Num 9 'Bold' ([System.Drawing.Color]::White)
+        $n.BackColor = $th.Accent; $n.TextAlign = 'MiddleCenter'
         [void](New-Label $f ($M + 30) ($Y + 1) 600 22 $Text 10.5 'Bold' $th.Text)
     }
 
@@ -544,29 +544,41 @@ function Show-MainForm {
     # 1. Version
     New-StepTitle $y '1' 'Choose the version'
     $y += 28
-    $cv = New-Object System.Windows.Forms.ComboBox
-    $cv.Location = New-Object System.Drawing.Point($M, $y)
-    $cv.Size = New-Object System.Drawing.Size($GW, 28)
-    $cv.DropDownStyle = 'DropDownList'
-    $cv.Font = New-Object System.Drawing.Font($fnt, 10)
-    $cv.FlatStyle = 'Flat'
-    $cv.BackColor = $th.Panel; $cv.ForeColor = $th.Text
-    # A DropDownList ignores BackColor under visual styles, so items are drawn here to follow the theme.
-    $cv.DrawMode = 'OwnerDrawFixed'
-    $cv.ItemHeight = 22
-    $cv.Add_DrawItem({
-        param($s, $e)
-        if ($e.Index -lt 0) { return }
-        $hot = ($e.State -band [System.Windows.Forms.DrawItemState]::Selected) -and -not ($e.State -band [System.Windows.Forms.DrawItemState]::ComboBoxEdit)
-        $bgc = if ($hot) { $th.Accent } else { $th.Panel }
-        $fgc = if ($hot) { [System.Drawing.Color]::White } else { $th.Text }
-        $br = New-Object System.Drawing.SolidBrush($bgc); $e.Graphics.FillRectangle($br, $e.Bounds); $br.Dispose()
-        [System.Windows.Forms.TextRenderer]::DrawText($e.Graphics, [string]$s.Items[$e.Index], $s.Font, $e.Bounds, $fgc, ([System.Windows.Forms.TextFormatFlags]'VerticalCenter, Left, EndEllipsis'))
-    })
-    foreach ($v in $versions) { [void]$cv.Items.Add($v.Label) }
-    $cv.SelectedIndex = $state.Ver
-    $f.Controls.Add($cv)
-    $y += 42
+    # One button per version (a themed DropDownList keeps the system border and arrow in dark mode).
+    $vp = New-Object System.Windows.Forms.Panel
+    $vp.Location = New-Object System.Drawing.Point($M, $y)
+    $vp.Size = New-Object System.Drawing.Size($GW, 60)
+    $vp.BackColor = $th.Panel
+    $f.Controls.Add($vp)
+    $vCols = $versions.Count; $vGap = 10; $vPad = 12
+    $vBw = [Math]::Floor(($GW - 2 * $vPad - ($vCols - 1) * $vGap) / $vCols)
+    $verButtons = New-Object System.Collections.ArrayList
+    for ($i = 0; $i -lt $vCols; $i++) {
+        $b = New-Object System.Windows.Forms.Button
+        $b.Tag = $i
+        $b.Text = "$($versions[$i].Label -replace 'Professional Plus ', '')`nProfessional Plus"
+        $b.Location = New-Object System.Drawing.Point(($vPad + $i * ($vBw + $vGap)), 8)
+        $b.Size = New-Object System.Drawing.Size($vBw, 44)
+        $b.FlatStyle = 'Flat'
+        $b.FlatAppearance.BorderSize = 1
+        $b.Cursor = 'Hand'
+        $b.Add_Click({ $state.Ver = [int]$this.Tag; Paint-VerButtons; Update-Summary })
+        $vp.Controls.Add($b)
+        [void]$verButtons.Add($b)
+    }
+    $vFont   = New-Object System.Drawing.Font($fnt, 9)
+    $vFontOn = New-Object System.Drawing.Font($fnt, 9, [System.Drawing.FontStyle]::Bold)
+    function Paint-VerButtons {
+        foreach ($b in $verButtons) {
+            $on = ([int]$b.Tag -eq $state.Ver)
+            $b.BackColor = if ($on) { $th.CardOn } else { $th.Panel }
+            $b.ForeColor = if ($on) { $th.Text } else { $th.Dim }
+            $b.FlatAppearance.BorderColor = if ($on) { $th.CardOnBd } else { $th.CardBd }
+            $b.Font = if ($on) { $vFontOn } else { $vFont }
+        }
+    }
+    Paint-VerButtons
+    $y += 60 + 20
 
     # 2. Language
     New-StepTitle $y '2' 'Choose the language'
@@ -717,7 +729,12 @@ function Show-MainForm {
     $sum.Location = New-Object System.Drawing.Point($M, $y)
     $sum.Size = New-Object System.Drawing.Size($GW, 76)
     $sum.BackColor = $th.Panel
-    $sum.BorderStyle = 'FixedSingle'
+    $sum.Add_Paint({
+        param($s, $e)
+        $pen = New-Object System.Drawing.Pen($th.Border)
+        $e.Graphics.DrawRectangle($pen, 0, 0, $s.ClientSize.Width - 1, $s.ClientSize.Height - 1)
+        $pen.Dispose()
+    })
     $f.Controls.Add($sum)
     function Add-SummaryField {
         param([int]$X, [int]$Y, [string]$Caption)
@@ -764,7 +781,7 @@ function Show-MainForm {
     function Get-SelectedTags { @($checks | Where-Object { $_.Checked } | ForEach-Object { [string]$_.Tag }) }
 
     function Update-Summary {
-        $sumEd.Text = [string]$cv.SelectedItem
+        $sumEd.Text = $versions[$state.Ver].Label
         $sumLang.Text = "$(($langs | Where-Object { $_.Code -eq $state.Lang }).Name) ($($state.Lang))"
         $sumArch.Text = "$arch-bit"
         $picked = Get-SelectedTags
@@ -776,7 +793,6 @@ function Show-MainForm {
             $sumApps.ForeColor = $th.Text
         }
     }
-    $cv.Add_SelectedIndexChanged({ Update-Summary })
     Update-Summary
     $y += 24
 
@@ -815,7 +831,6 @@ function Show-MainForm {
 
     $bc.Add_Click({ $f.Close() })
     $bt.Add_Click({
-        $state.Ver = $cv.SelectedIndex
         $state.Picked = Get-SelectedTags
         $state.Loc = $f.Location
         Set-Theme $(if ($state.Theme -eq 'Dark') { 'Light' } else { 'Dark' })
@@ -831,7 +846,7 @@ function Show-MainForm {
     })
 
     $bi.Add_Click({
-        $ver = $versions[$cv.SelectedIndex]
+        $ver = $versions[$state.Ver]
         $lang = $state.Lang
         $sel = Get-SelectedTags
 
@@ -850,7 +865,7 @@ function Show-MainForm {
         }
 
         $state.Busy = $true
-        $bi.Enabled = $false; $bc.Enabled = $false; $bt.Enabled = $false; $cv.Enabled = $false; $langPanel.Enabled = $false; $ap.Enabled = $false
+        $bi.Enabled = $false; $bc.Enabled = $false; $bt.Enabled = $false; $vp.Enabled = $false; $langPanel.Enabled = $false; $ap.Enabled = $false
         try {
             if ($state.FixService) {
                 try { Set-Service -Name ClickToRunSvc -StartupType Manual; Write-Log 'Click-to-Run service set to manual start' } catch { Write-Log "Could not change the Click-to-Run service: $_" 'DarkYellow' }
@@ -913,7 +928,7 @@ function Show-MainForm {
             [void][System.Windows.Forms.MessageBox]::Show("$($_.Exception.Message)", 'Microsoft Office Installer - Error', 'OK', 'Error')
         } finally {
             $state.Busy = $false
-            $bi.Enabled = $true; $bc.Enabled = $true; $bt.Enabled = $true; $cv.Enabled = $true; $langPanel.Enabled = $true; $ap.Enabled = $true
+            $bi.Enabled = $true; $bc.Enabled = $true; $bt.Enabled = $true; $vp.Enabled = $true; $langPanel.Enabled = $true; $ap.Enabled = $true
         }
     })
 
