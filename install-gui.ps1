@@ -537,7 +537,7 @@ function Show-MainForm {
 
     $y = 112
     if ($existing) {
-        $warn = New-Label $f $M $y $GW 18 "!  Office is already installed ($($existing.Products)). Installing another version next to it may fail." 9 'Bold' $th.Warn
+        $warn = New-Label $f $M $y $GW 18 $(if ($state.RemoveExisting) { "!  Office is installed ($($existing.Products)). It will be removed when you click Install Office." } else { "!  Office is already installed ($($existing.Products))." }) 9 'Bold' $th.Warn
         $y += 24
     }
 
@@ -852,6 +852,10 @@ function Show-MainForm {
         $state.Busy = $true
         $bi.Enabled = $false; $bc.Enabled = $false; $bt.Enabled = $false; $cv.Enabled = $false; $langPanel.Enabled = $false; $ap.Enabled = $false
         try {
+            if ($state.FixService) {
+                try { Set-Service -Name ClickToRunSvc -StartupType Manual; Write-Log 'Click-to-Run service set to manual start' } catch { Write-Log "Could not change the Click-to-Run service: $_" 'DarkYellow' }
+                $state.FixService = $false
+            }
             if ($state.CloseOffice) {
                 Set-Progress 10 'Closing Office programs...'
                 Stop-OfficeProcesses
@@ -928,11 +932,14 @@ $minFreeGB = 4
 function Get-MsiOffice {
     # Office installed with the old Windows Installer (MSI) engine. Click-to-Run
     # cannot install over it, and it must be removed from Settings > Apps.
+    # Each key is read on its own: Get-ItemProperty on Uninstall\* throws a terminating
+    # InvalidCastException when any program left a malformed value there.
     $found = @()
-    foreach ($key in 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*') {
-        foreach ($item in @(Get-ItemProperty -Path $key -ErrorAction SilentlyContinue)) {
-            if ($item.DisplayName -match '^Microsoft Office (Professional|Standard|Home|Enterprise|Proofing)' -and ([string]$item.UninstallString) -match 'MsiExec') {
-                $found += $item.DisplayName
+    foreach ($root in 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall') {
+        foreach ($k in @(Get-ChildItem -Path $root -ErrorAction SilentlyContinue)) {
+            try { $name = [string]$k.GetValue('DisplayName'); $un = [string]$k.GetValue('UninstallString') } catch { continue }
+            if ($name -match '^Microsoft Office (Professional|Standard|Home|Enterprise|Proofing)' -and $un -match 'MsiExec') {
+                $found += $name
             }
         }
     }
@@ -1027,9 +1034,8 @@ function Show-Preflight {
     $keys = @($fixes | ForEach-Object { $_.Fix })
     $state.CloseOffice    = $keys -contains 'close'
     $state.RemoveExisting = $keys -contains 'remove'
-    if ($keys -contains 'service') {
-        try { Set-Service -Name ClickToRunSvc -StartupType Manual } catch { Write-Log "Could not change the Click-to-Run service: $_" 'DarkYellow' }
-    }
+    # Applied when the user clicks Install Office, so cancelling later changes nothing.
+    $state.FixService     = $keys -contains 'service'
     return $true
 }
 

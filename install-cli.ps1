@@ -302,11 +302,14 @@ $minFreeGB = 4
 function Get-MsiOffice {
     # Office installed with the old Windows Installer (MSI) engine. Click-to-Run
     # cannot install over it, and it must be removed from Settings > Apps.
+    # Each key is read on its own: Get-ItemProperty on Uninstall\* throws a terminating
+    # InvalidCastException when any program left a malformed value there.
     $found = @()
-    foreach ($key in 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*') {
-        foreach ($item in @(Get-ItemProperty -Path $key -ErrorAction SilentlyContinue)) {
-            if ($item.DisplayName -match '^Microsoft Office (Professional|Standard|Home|Enterprise|Proofing)' -and ([string]$item.UninstallString) -match 'MsiExec') {
-                $found += $item.DisplayName
+    foreach ($root in 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall') {
+        foreach ($k in @(Get-ChildItem -Path $root -ErrorAction SilentlyContinue)) {
+            try { $name = [string]$k.GetValue('DisplayName'); $un = [string]$k.GetValue('UninstallString') } catch { continue }
+            if ($name -match '^Microsoft Office (Professional|Standard|Home|Enterprise|Proofing)' -and $un -match 'MsiExec') {
+                $found += $name
             }
         }
     }
@@ -407,13 +410,11 @@ try {
             Info 'Cancelled. Nothing was changed.'
             Wait-Exit
             return
-    }
+        }
     }
     $doClose = $fixKeys -contains 'close'
     $doRemove = $fixKeys -contains 'remove'
-    if ($fixKeys -contains 'service') {
-        try { Set-Service -Name ClickToRunSvc -StartupType Manual } catch { Write-Log "Could not change the Click-to-Run service: $_" }
-    }
+    $doService = $fixKeys -contains 'service'
     if ($existing) { Dim "Using $arch-bit to match the installed Office."; Write-Host '' }
 
     Show-Step 1 4 'Select the Office version'
@@ -453,6 +454,10 @@ try {
     Initialize-Odt
     Ok 'Office Deployment Tool ready'
 
+    # Fixes run only now, after the final confirmation, so cancelling earlier changes nothing.
+    if ($doService) {
+        try { Set-Service -Name ClickToRunSvc -StartupType Manual; Ok 'Click-to-Run service set to manual start' } catch { Warn "Could not change the Click-to-Run service: $_"; Write-Log "Could not change the Click-to-Run service: $_" }
+    }
     if ($doClose) { Info 'Closing Office programs...'; Stop-OfficeProcesses; Ok 'Office programs closed' }
     if ($doRemove) {
         Info 'Removing the existing Office (this can take several minutes)...'
