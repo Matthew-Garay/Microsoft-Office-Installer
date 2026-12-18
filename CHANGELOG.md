@@ -22,6 +22,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
+- Graphical edition: the version is chosen with four buttons, like the language, instead of a drop-down list that kept the system border and arrow in dark mode. Step numbers use the accent colour in both themes and the summary border follows the theme.
 - Project page: a preview of the installer window with the app logos, a "Before it installs" section, questions and answers, and links to troubleshooting and the license. The layout, colours and PowerShell command block are unchanged.
 - Project page: each app card has its own accent colour, and the requirement is shown as PowerShell 5.1+ (the minimum the installer needs).
 - The project page and link previews no longer use the Microsoft Office logo. The favicon and social card now use the project's own mark (`assets/favicon.png`, `assets/social-card.png`).
