@@ -144,9 +144,9 @@ h2 { font: 600 24px/1.25 var(--display); margin-bottom: 18px; }
 /* Installer window preview */
 .win { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px -24px rgba(27, 35, 51, .4); }
 .win-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--ps-bar); color: var(--ps-text); font: 600 13px var(--text); }
-.win-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ps-dim); }
-.win-dot:first-child { background: var(--office); }
-.win-title { margin-left: 6px; }
+.win-bar img { width: 18px; height: 18px; }
+.win-title { flex: 1; }
+.win-ctl { color: var(--ps-dim); letter-spacing: 14px; font-weight: 400; }
 .win-body { padding: 20px 22px 22px; display: grid; gap: 14px; }
 .win-row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; font-size: 14px; }
 .win-label { color: var(--ink-soft); font-weight: 600; }
@@ -223,7 +223,7 @@ h2 { font: 600 24px/1.25 var(--display); margin-bottom: 18px; }
   <section class="section" aria-labelledby="t-prev">
     <h2 id="t-prev">What the window looks like</h2>
     <div class="win">
-      <div class="win-bar"><span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span><span class="win-title">Microsoft Office Installer</span></div>
+      <div class="win-bar"><img src="assets/icons/installer.svg" alt=""><span class="win-title">Microsoft Office Installer</span><span class="win-ctl" aria-hidden="true">&#x2014;&#x2610;&#x2715;</span></div>
       <div class="win-body">
         <div class="win-row"><span class="win-label" id="p-ed">Edition</span><span class="win-field">Office LTSC Professional Plus 2024</span></div>
         <div class="win-row"><span class="win-label" id="p-lang">Language</span><span class="win-field" id="p-lang-val">English (en-US)</span></div>
@@ -278,11 +278,11 @@ h2 { font: 600 24px/1.25 var(--display); margin-bottom: 18px; }
       <div class="app-item" style="--c:#185ABD"><img src="assets/icons/word.svg" alt="" width="40" height="40"><span>Word <small id="a-word">Documents</small></span></div>
       <div class="app-item" style="--c:#107C41"><img src="assets/icons/excel.svg" alt="" width="40" height="40"><span>Excel <small id="a-excel">Spreadsheets</small></span></div>
       <div class="app-item" style="--c:#C43E1C"><img src="assets/icons/powerpoint.svg" alt="" width="40" height="40"><span>PowerPoint <small id="a-ppt">Presentations</small></span></div>
-      <div class="app-item" style="--c:#0078D4"><img src="assets/icons/outlook.svg" alt="" width="40" height="40"><span>Outlook <small id="a-outlook">Email and calendar</small></span></div>
-      <div class="app-item" style="--c:#A4373A"><img src="assets/icons/access.svg" alt="" width="40" height="40"><span>Access <small id="a-access">Databases</small></span></div>
+      <div class="app-item" style="--c:#0A64AD"><img src="assets/icons/outlook.svg" alt="" width="40" height="40"><span>Outlook <small id="a-outlook">Email and calendar</small></span></div>
+      <div class="app-item" style="--c:#A4262C"><img src="assets/icons/access.svg" alt="" width="40" height="40"><span>Access <small id="a-access">Databases</small></span></div>
       <div class="app-item" style="--c:#077568"><img src="assets/icons/publisher.svg" alt="" width="40" height="40"><span>Publisher <small id="a-pub">Layouts (up to 2021)</small></span></div>
       <div class="app-item" style="--c:#7719AA"><img src="assets/icons/onenote.svg" alt="" width="40" height="40"><span>OneNote <small id="a-onenote">Notes</small></span></div>
-      <div class="app-item" style="--c:#00AFF0"><img src="assets/icons/skype.svg" alt="" width="40" height="40"><span>Skype for Business <small id="a-skype">Meetings</small></span></div>
+      <div class="app-item" style="--c:#0067B8"><img src="assets/icons/skype.svg" alt="" width="40" height="40"><span>Skype for Business <small id="a-skype">Meetings</small></span></div>
       <div class="app-item" style="--c:#31752F"><img src="assets/icons/project.svg" alt="" width="40" height="40"><span>Project <small id="a-project">Add-on · Planning</small></span></div>
       <div class="app-item" style="--c:#3955A3"><img src="assets/icons/visio.svg" alt="" width="40" height="40"><span>Visio <small id="a-visio">Add-on · Diagrams</small></span></div>
     </div>
@@ -407,7 +407,7 @@ const d = {
     "p-ed": "Edición",
     "p-lang": "Idioma",
     "p-apps": "Aplicaciones",
-    "p-lang-val": "Español (es-MX)",
+    "p-lang-val": "Español (es-ES)",
     "p-status": "Listo para instalar. Office se instala sin activar.",
     "p-btn": "Instalar",
     "t-prev-note": "Ilustración. La ventana real sigue el tema claro u oscuro de Windows.",
