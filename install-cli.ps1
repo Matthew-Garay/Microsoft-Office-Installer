@@ -316,11 +316,15 @@ function Get-MsiOffice {
     return @($found | Select-Object -Unique)
 }
 
+# 'required' when Windows itself asks for a restart (servicing or Windows Update).
+# 'files' when programs only queued file moves for the next restart: Office's own
+# background updates do this often, so it is a notice, not a reason to stop.
 function Test-RebootPending {
-    if (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending') { return $true }
-    if (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired') { return $true }
+    if (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending') { return 'required' }
+    if (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired') { return 'required' }
     $session = Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager' -Name PendingFileRenameOperations -ErrorAction SilentlyContinue
-    return [bool]$session
+    if ($session -and @($session.PendingFileRenameOperations | Where-Object { $_ }).Count -gt 0) { return 'files' }
+    return $null
 }
 
 # Returns objects with Level (block | warn), Text and Fix (close | remove | service, or none).
@@ -338,8 +342,11 @@ function Get-Preflight {
         & $add 'block' "Only $freeGB GB free on $drive. At least $minFreeGB GB are needed. Free some space and run the installer again." $null
     }
 
-    if (Test-RebootPending) {
+    $reboot = Test-RebootPending
+    if ($reboot -eq 'required') {
         & $add 'block' 'Windows is waiting for a restart. Restart the PC and run the installer again.' $null
+    } elseif ($reboot -eq 'files') {
+        & $add 'warn' 'Some files are waiting for the next restart (often from an Office update). The installation can continue; restart afterwards.' $null
     }
 
     $msi = @(Get-MsiOffice)

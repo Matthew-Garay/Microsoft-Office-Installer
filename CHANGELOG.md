@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Fixed
 
+- The installer refused to run with "Windows is waiting for a restart" right after Office updated itself in the background. Only Windows' own restart signals (servicing and Windows Update) stop the installation now; files that programs queued for the next restart show a notice instead.
 - The check before installing stopped both editions with "La conversión especificada no es válida" (`InvalidCastException`) when any program had left a malformed entry under the Windows uninstall keys. Each entry is now read on its own and broken ones are skipped.
 - The Click-to-Run service is now changed only after you confirm the installation, so cancelling earlier really leaves the PC unchanged.
 - The graphical edition no longer says that installing next to the existing Office "may fail" after you agreed to remove it; it says it will be removed when you click Install Office.
