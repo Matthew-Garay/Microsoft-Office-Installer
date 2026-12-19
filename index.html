@@ -59,7 +59,7 @@ img { display: block; }
 .flag-br { background: #009c3b; }
 .flag-br::after { content: ""; position: absolute; inset: 2px 3px; background: #ffdf00; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 
-.content { flex: 1; width: 100%; max-width: 920px; margin: 0 auto; padding: 8px 32px 88px; }
+.content { flex: 1; width: 100%; max-width: 920px; margin: 0 auto; padding: 0 32px; }
 
 /* Hero: left-aligned, the Office mark beside the name */
 .cabecera { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-items: center; margin-bottom: 36px; }
@@ -92,37 +92,44 @@ h1 { font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02e
 .cursor { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; background: var(--ps-text); animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
-/* Versions: one ruled strip, the year carries it */
-.versions { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); margin-top: 16px; }
-.versions div { padding: 14px 18px; border-left: 1px solid var(--border-soft); }
-.versions div:first-child { border-left: 0; }
-.versions b { display: block; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
-.versions span { display: block; font-size: 12px; color: var(--text-dim); }
-.sup { display: flex; align-items: center; gap: 6px; font-style: normal; font-size: 12px; margin-top: 8px; color: var(--text-dim); }
+/* Bands: sections alternate grey and white across the full width; Technology is navy */
+.section { padding: 72px 0; position: relative; }
+.band-w { border-image: conic-gradient(var(--bg-elev) 0 0) fill 0 / / 0 100vmax; }
+.band-dark { border-image: conic-gradient(#011a3f 0 0) fill 0 / / 0 100vmax; color: #fff; }
+.sec-head { margin-bottom: 28px; }
+h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+.lead { color: var(--text-dim); font-size: 16px; margin-top: 6px; max-width: 620px; }
+.note { margin-top: 14px; font-size: 13px; color: var(--text-dim); }
+
+/* Versions: four cards; the one still supported is marked */
+.versions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.versions div { position: relative; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 20px 18px 18px; }
+.versions b { display: block; font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+.versions span { display: block; font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+.versions .rec { border: 2px solid var(--office); padding: 19px 17px 17px; box-shadow: 0 14px 30px -20px rgba(216, 59, 1, .55); }
+.versions .rec b { color: var(--office); }
+.tag { position: absolute; top: -11px; left: 16px; background: var(--office); color: #fff; font: 700 11px var(--font); padding: 3px 10px; border-radius: 100px; letter-spacing: .01em; }
+.sup { display: flex; align-items: center; gap: 6px; font-style: normal; font-size: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-soft); color: var(--text-dim); }
 .sup::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #afb8c1; flex: none; }
 .sup.on { color: var(--success); font-weight: 600; }
-.sup.on::before { background: var(--success); }
+.sup.on::before { background: var(--success); box-shadow: 0 0 0 3px var(--success-dim); }
 
-.section { margin-top: 64px; }
-h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 18px; }
-.note { margin-top: 12px; font-size: 13px; color: var(--text-dim); }
-
-/* How to install: a real sequence, so numbered steps on a line */
-.steps { list-style: none; counter-reset: step; }
-.steps li { counter-increment: step; position: relative; padding: 0 0 26px 52px; }
-.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--office); color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
-.steps li::after { content: ""; position: absolute; left: 15px; top: 36px; bottom: 4px; width: 2px; background: var(--border); }
-.steps li:last-child { padding-bottom: 0; }
+/* How to install: three steps side by side, joined by a line */
+.steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.steps li { counter-increment: step; position: relative; background: var(--bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 66px 20px 20px; }
+.steps li::before { content: counter(step); position: absolute; left: 20px; top: 18px; width: 34px; height: 34px; border-radius: 50%; background: var(--office); color: #fff; font-weight: 700; font-size: 15px; display: grid; place-items: center; box-shadow: 0 0 0 5px var(--bg); }
+.steps li::after { content: ""; position: absolute; left: 62px; right: -21px; top: 35px; height: 2px; background: repeating-linear-gradient(90deg, var(--border-hover) 0 6px, transparent 6px 11px); }
 .steps li:last-child::after { display: none; }
-.steps b { display: block; font-size: 15px; padding-top: 4px; }
-.steps span { display: block; color: var(--text-dim); font-size: 14px; max-width: 640px; }
-.steps code { display: inline-block; margin-top: 8px; background: var(--bg-elev); padding: 8px 12px; border-radius: 6px; font: 13px var(--mono); border: 1px solid var(--border); overflow-wrap: anywhere; }
+.steps b { display: block; font-size: 16px; margin-bottom: 4px; }
+.steps span { display: block; color: var(--text-dim); font-size: 14px; }
+.steps code { display: block; margin-top: 12px; background: var(--ps); color: var(--ps-yellow); padding: 10px 12px; border-radius: 6px; font: 12px/1.6 var(--mono); overflow-wrap: anywhere; }
 
-/* Apps: one panel, logos in a row */
-.apps { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
-.app { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px 14px; font-size: 14px; font-weight: 600; text-align: center; }
-.app img { width: 44px; height: 44px; object-fit: contain; }
-.app small { display: block; font-size: 12px; font-weight: 400; color: var(--text-dim); margin-top: -6px; }
+/* Apps: each logo on a square tinted with the app's colour */
+.apps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.app { display: flex; flex-direction: column; align-items: center; gap: 12px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 22px 8px 18px; font-size: 14px; font-weight: 600; text-align: center; transition: border-color .15s, transform .15s; }
+.app:hover { border-color: var(--c); transform: translateY(-2px); }
+.app-ic { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 11%, #fff); }
+.app img { width: 40px; height: 40px; object-fit: contain; }
 
 /* Installer window preview: same layout as the real window */
 .win { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--bg-elev); box-shadow: 0 24px 48px -28px rgba(1, 36, 86, .45); }
@@ -163,31 +170,38 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 
 .win-btns span { border: 1px solid var(--border); padding: 6px 14px; font-size: 12px; color: var(--text); }
 .win-btns .go { background: var(--office); border-color: var(--office); color: #fff; font-weight: 700; padding: 6px 20px; }
 
-/* Checks: a two-column list, not cards */
-.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
-.check { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--border); }
-.check svg { width: 22px; height: 22px; margin-top: 1px; }
-.check b { display: block; font-size: 15px; }
-.check span { color: var(--text-dim); font-size: 14px; }
+/* Checks: one icon per check */
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.check { display: grid; grid-template-columns: 44px 1fr; gap: 16px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+.check-ic { width: 44px; height: 44px; border-radius: 12px; background: #e8eef8; color: var(--ps); display: grid; place-items: center; }
+.check-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.check-ic img { width: 26px; height: 26px; }
+.check b { display: block; font-size: 15px; margin-bottom: 2px; }
+.check span { color: var(--text-dim); font-size: 14px; line-height: 1.55; }
 
-/* Technology: label and text rows */
-.spec { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); }
-.spec div { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 16px 20px; border-top: 1px solid var(--border-soft); font-size: 14px; }
+/* Technology on the navy band */
+.band-dark h2 { color: #fff; }
+.spec { border: 1px solid rgba(255,255,255,.14); border-radius: 10px; background: rgba(255,255,255,.04); }
+.spec div { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 20px 24px; border-top: 1px solid rgba(255,255,255,.1); font-size: 15px; }
 .spec div:first-child { border-top: 0; }
-.spec b { font-size: 14px; }
-.spec span { color: var(--text-dim); }
+.spec b { color: #fff; }
+.spec span { color: #b8c5dc; }
 
-/* FAQ: one panel with rows */
-.faqs { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); }
+/* FAQ: one panel with rows; the open one gets an orange edge */
+.faqs { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
 .faq + .faq { border-top: 1px solid var(--border-soft); }
-.faq summary { cursor: pointer; padding: 15px 20px; font-size: 15px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary { cursor: pointer; padding: 18px 22px; font-size: 15px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.faq summary:hover { background: var(--bg); }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--office); font-weight: 700; font-size: 18px; line-height: 1; }
-.faq[open] summary::after { content: "\2013"; }
-.faq p { padding: 0 20px 16px; color: var(--text-dim); font-size: 14px; max-width: 700px; }
+.faq summary::after { content: "+"; flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--office-soft); color: var(--office); font-weight: 700; font-size: 17px; line-height: 1; }
+.faq[open] { box-shadow: inset 3px 0 0 var(--office); }
+.faq[open] summary::after { content: "\2013"; background: var(--office); color: #fff; }
+.faq p { padding: 0 22px 18px; color: var(--text-dim); font-size: 14px; max-width: 720px; }
 
 /* Contact: three buttons */
-.contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.sec-contact { text-align: center; }
+.sec-contact .lead { margin-left: auto; margin-right: auto; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .contact { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: var(--radius); padding: 11px 20px; color: var(--text); font-size: 14px; font-weight: 600; background: var(--bg-elev); }
 .contact:hover { border-color: var(--ps); text-decoration: none; background: var(--bg-elev-hover); }
 .contact svg { width: 20px; height: 20px; flex: none; }
@@ -205,6 +219,9 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 
   .win-lang:nth-child(n+4) { display: none; }
   .apps { grid-template-columns: repeat(3, 1fr); }
   .checks { grid-template-columns: 1fr; }
+  .versions { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .steps { grid-template-columns: 1fr; }
+  .steps li::after { display: none; }
   .spec div { grid-template-columns: 1fr; gap: 4px; }
 }
 @media (max-width: 560px) {
@@ -214,17 +231,19 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 
   .nav { padding: 12px 16px; }
   .top-in { padding: 36px 16px 48px; }
   .marca small { display: none; }
-  .content { padding: 0 16px 64px; }
+  .content { padding: 0 16px; }
+  .section { padding: 52px 0; }
   .console-bar { flex-wrap: wrap; }
   .copy-btn { flex: 1 0 100%; margin: 6px 0 8px; }
   .console-body { padding: 18px 16px; font-size: 13px; }
-  .versions { grid-template-columns: 1fr 1fr; }
-  .versions div:nth-child(3) { border-left: 0; }
-  .versions div:nth-child(n+3) { border-top: 1px solid var(--border-soft); }
-  .apps { grid-template-columns: repeat(2, 1fr); }
+  .apps { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .app { padding: 14px 4px 12px; font-size: 12px; gap: 8px; }
+  .app-ic { width: 52px; height: 52px; border-radius: 13px; }
+  .app img { width: 32px; height: 32px; }
+  h2 { font-size: 23px; }
   .win-vers { grid-template-columns: 1fr 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .app { transition: none; } .app:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -269,17 +288,17 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 
 
 <main class="content">
   <section class="section" aria-labelledby="t-vrs">
-    <h2 id="t-vrs"></h2>
+    <div class="sec-head"><h2 id="t-vrs"></h2><p class="lead" id="d-vrs"></p></div>
     <div class="versions">
-      <div><b>2024</b><span>Office LTSC Professional Plus</span><em class="sup on" id="v-24"></em></div>
+      <div class="rec"><i class="tag" id="v-rec"></i><b>2024</b><span>Office LTSC Professional Plus</span><em class="sup on" id="v-24"></em></div>
       <div><b>2021</b><span>Office LTSC Professional Plus</span><em class="sup" id="v-21"></em></div>
       <div><b>2019</b><span>Office Professional Plus</span><em class="sup" id="v-19"></em></div>
       <div><b>2016</b><span>Office Professional Plus</span><em class="sup" id="v-16"></em></div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="t-inst">
-    <h2 id="t-inst"></h2>
+  <section class="section band-w" aria-labelledby="t-inst">
+    <div class="sec-head"><h2 id="t-inst"></h2><p class="lead" id="d-inst"></p></div>
     <ol class="steps">
       <li><b id="i1-t"></b><span id="i1-d"></span></li>
       <li><b id="i2-t"></b><span id="i2-d"></span><code>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass</code></li>
@@ -288,24 +307,24 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 
   </section>
 
   <section class="section" aria-labelledby="t-pkg">
-    <h2 id="t-pkg"></h2>
+    <div class="sec-head"><h2 id="t-pkg"></h2><p class="lead" id="d-pkg"></p></div>
     <div class="apps">
-      <div class="app"><img src="assets/logos/word.png" alt="">Word</div>
-      <div class="app"><img src="assets/logos/excel.png" alt="">Excel</div>
-      <div class="app"><img src="assets/logos/powerpoint.png" alt="">PowerPoint</div>
-      <div class="app"><img src="assets/logos/outlook.png" alt="">Outlook</div>
-      <div class="app"><img src="assets/logos/access.png" alt="">Access</div>
-      <div class="app"><img src="assets/logos/publisher.png" alt="">Publisher</div>
-      <div class="app"><img src="assets/logos/onenote.png" alt="">OneNote</div>
-      <div class="app"><img src="assets/logos/skype.png" alt="">Skype for Business</div>
-      <div class="app"><img src="assets/logos/project.png" alt="">Project*</div>
-      <div class="app"><img src="assets/logos/visio.png" alt="">Visio*</div>
+      <div class="app" style="--c:#185abd"><span class="app-ic"><img src="assets/logos/word.png" alt=""></span>Word</div>
+      <div class="app" style="--c:#107c41"><span class="app-ic"><img src="assets/logos/excel.png" alt=""></span>Excel</div>
+      <div class="app" style="--c:#c43e1c"><span class="app-ic"><img src="assets/logos/powerpoint.png" alt=""></span>PowerPoint</div>
+      <div class="app" style="--c:#0a64ad"><span class="app-ic"><img src="assets/logos/outlook.png" alt=""></span>Outlook</div>
+      <div class="app" style="--c:#a4262c"><span class="app-ic"><img src="assets/logos/access.png" alt=""></span>Access</div>
+      <div class="app" style="--c:#077568"><span class="app-ic"><img src="assets/logos/publisher.png" alt=""></span>Publisher</div>
+      <div class="app" style="--c:#7719aa"><span class="app-ic"><img src="assets/logos/onenote.png" alt=""></span>OneNote</div>
+      <div class="app" style="--c:#0078d4"><span class="app-ic"><img src="assets/logos/skype.png" alt=""></span>Skype for Business</div>
+      <div class="app" style="--c:#31752f"><span class="app-ic"><img src="assets/logos/project.png" alt=""></span>Project*</div>
+      <div class="app" style="--c:#3955a3"><span class="app-ic"><img src="assets/logos/visio.png" alt=""></span>Visio*</div>
     </div>
     <p class="note">* <span id="t-addon"></span></p>
   </section>
 
-  <section class="section" aria-labelledby="t-prev">
-    <h2 id="t-prev"></h2>
+  <section class="section band-w" aria-labelledby="t-prev">
+    <div class="sec-head"><h2 id="t-prev"></h2></div>
     <div class="win" role="img" aria-label="Microsoft Office Installer window">
       <div class="win-bar"><img src="assets/logos/office.png" alt=""><span class="win-title">Microsoft Office Installer</span><span class="win-ctl" aria-hidden="true">&#x2014;&#x2610;&#x2715;</span></div>
       <div class="win-main">
@@ -357,27 +376,27 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 
   </section>
 
   <section class="section" aria-labelledby="t-chk">
-    <h2 id="t-chk"></h2>
+    <div class="sec-head"><h2 id="t-chk"></h2><p class="lead" id="d-chk"></p></div>
     <div class="checks">
-      <div class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#dafbe1"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#1a7f37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b id="c1-t"></b><span id="c1-d"></span></div></div>
-      <div class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#dafbe1"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#1a7f37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b id="c2-t"></b><span id="c2-d"></span></div></div>
-      <div class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#dafbe1"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#1a7f37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b id="c3-t"></b><span id="c3-d"></span></div></div>
-      <div class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#dafbe1"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#1a7f37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b id="c4-t"></b><span id="c4-d"></span></div></div>
-      <div class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#dafbe1"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#1a7f37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b id="c5-t"></b><span id="c5-d"></span></div></div>
-      <div class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#dafbe1"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#1a7f37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b id="c6-t"></b><span id="c6-d"></span></div></div>
+      <div class="check"><span class="check-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 5.2l7.5-1v7.3H3zM12 4l9-1.2v8.7h-9zM3 13h7.5v7.3L3 19.3zM12 13h9v8.7L12 20.5z"/></svg></span><div><b id="c1-t"></b><span id="c1-d"></span></div></div>
+      <div class="check"><span class="check-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></span><div><b id="c2-t"></b><span id="c2-d"></span></div></div>
+      <div class="check"><span class="check-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5l9-4.5 9 4.5-9 4.5zM3 7.5v9l9 4.5 9-4.5v-9M12 12v9"/></svg></span><div><b id="c3-t"></b><span id="c3-d"></span></div></div>
+      <div class="check"><span class="check-ic"><img src="assets/logos/office.png" alt=""></span><div><b id="c4-t"></b><span id="c4-d"></span></div></div>
+      <div class="check"><span class="check-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span><div><b id="c5-t"></b><span id="c5-d"></span></div></div>
+      <div class="check"><span class="check-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5l4.5 4.5v14.5H6zM14 2.5V7.5h5M9 12.5h7M9 16.5h7"/></svg></span><div><b id="c6-t"></b><span id="c6-d"></span></div></div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="t-tech">
-    <h2 id="t-tech"></h2>
+  <section class="section band-dark" aria-labelledby="t-tech">
+    <div class="sec-head"><h2 id="t-tech"></h2></div>
     <div class="spec">
       <div><b id="tc1-t"></b><span id="tc1-d"></span></div>
       <div><b id="tc2-t"></b><span id="tc2-d"></span></div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="t-faq">
-    <h2 id="t-faq"></h2>
+  <section class="section band-w" aria-labelledby="t-faq">
+    <div class="sec-head"><h2 id="t-faq"></h2></div>
     <div class="faqs">
       <details class="faq" open><summary id="q1-t"></summary><p id="q1-d"></p></details>
       <details class="faq"><summary id="q2-t"></summary><p id="q2-d"></p></details>
@@ -386,8 +405,8 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 
     </div>
   </section>
 
-  <section class="section" aria-labelledby="t-contact">
-    <h2 id="t-contact"></h2>
+  <section class="section sec-contact" aria-labelledby="t-contact">
+    <div class="sec-head"><h2 id="t-contact"></h2><p class="lead" id="d-contact"></p></div>
     <div class="contact-links">
           <a class="contact mail" href="mailto:1911.garay.perez@gmail.com?subject=Microsoft%20Office%20Installer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg><span id="t-mail"></span></a>
           <a class="contact" href="https://github.com/Matthew-Garay" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#1f2328" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
@@ -467,7 +486,13 @@ const d = {
     "v-24": "Supported until October 2029",
     "v-21": "Support ended October 2026",
     "v-19": "Support ended October 2025",
-    "v-16": "Support ended October 2025"
+    "v-16": "Support ended October 2025",
+    "d-vrs": "All four are installed from Microsoft's own servers. Pick one in the installer.",
+    "d-inst": "Three steps. The installer does the rest.",
+    "d-pkg": "Choose any of them in the installer. Teams and OneDrive are left out.",
+    "d-chk": "The installer checks your PC first and asks before it changes anything.",
+    "d-contact": "Found a bug or have an idea? Write to me.",
+    "v-rec": "Recommended"
   },
   "es": {
     "t-sub": "Instalador de Microsoft Office (LTSC 2024, 2021, 2019 y 2016) para Windows mediante un único comando de PowerShell. Incluye interfaces GUI y CLI. Sin dependencias externas.",
@@ -527,7 +552,13 @@ const d = {
     "v-24": "Con soporte hasta octubre de 2029",
     "v-21": "Sin soporte desde octubre de 2026",
     "v-19": "Sin soporte desde octubre de 2025",
-    "v-16": "Sin soporte desde octubre de 2025"
+    "v-16": "Sin soporte desde octubre de 2025",
+    "d-vrs": "Las cuatro se instalan desde los servidores de Microsoft. Eliges una en el instalador.",
+    "d-inst": "Tres pasos. El instalador hace el resto.",
+    "d-pkg": "Elige las que quieras en el instalador. Teams y OneDrive no se instalan.",
+    "d-chk": "El instalador revisa tu PC primero y pregunta antes de cambiar algo.",
+    "d-contact": "¿Encontraste un error o tienes una idea? Escríbeme.",
+    "v-rec": "Recomendada"
   },
   "fr": {
     "t-sub": "Installateur Microsoft Office (LTSC 2024, 2021, 2019 et 2016) pour Windows via une seule commande PowerShell. Comprend des interfaces GUI et CLI. Zéro dépendance externe.",
@@ -587,7 +618,13 @@ const d = {
     "v-24": "Pris en charge jusqu'en octobre 2029",
     "v-21": "Plus pris en charge depuis octobre 2026",
     "v-19": "Plus pris en charge depuis octobre 2025",
-    "v-16": "Plus pris en charge depuis octobre 2025"
+    "v-16": "Plus pris en charge depuis octobre 2025",
+    "d-vrs": "Les quatre s'installent depuis les serveurs de Microsoft. Choisissez-en une dans l'installateur.",
+    "d-inst": "Trois étapes. L'installateur fait le reste.",
+    "d-pkg": "Choisissez celles que vous voulez dans l'installateur. Teams et OneDrive ne sont pas installés.",
+    "d-chk": "L'installateur vérifie d'abord votre PC et demande avant de modifier quoi que ce soit.",
+    "d-contact": "Un bug ou une idée ? Écrivez-moi.",
+    "v-rec": "Recommandée"
   },
   "de": {
     "t-sub": "Microsoft Office Installer (LTSC 2024, 2021, 2019 und 2016) für Windows über einen einzigen PowerShell-Befehl. Enthält GUI- und CLI-Schnittstellen. Keine externen Abhängigkeiten.",
@@ -647,7 +684,13 @@ const d = {
     "v-24": "Unterstützt bis Oktober 2029",
     "v-21": "Kein Support mehr seit Oktober 2026",
     "v-19": "Kein Support mehr seit Oktober 2025",
-    "v-16": "Kein Support mehr seit Oktober 2025"
+    "v-16": "Kein Support mehr seit Oktober 2025",
+    "d-vrs": "Alle vier werden von Microsofts eigenen Servern installiert. Wählen Sie eine im Installer.",
+    "d-inst": "Drei Schritte. Den Rest erledigt der Installer.",
+    "d-pkg": "Wählen Sie im Installer die gewünschten aus. Teams und OneDrive werden nicht installiert.",
+    "d-chk": "Der Installer prüft zuerst Ihren PC und fragt, bevor er etwas ändert.",
+    "d-contact": "Einen Fehler gefunden oder eine Idee? Schreiben Sie mir.",
+    "v-rec": "Empfohlen"
   }
 };
 
