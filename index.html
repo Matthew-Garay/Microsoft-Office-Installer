@@ -122,7 +122,8 @@ h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; line-height: 1
 .steps li:last-child::after { display: none; }
 .steps b { display: block; font-size: 16px; margin-bottom: 4px; }
 .steps span { display: block; color: var(--text-dim); font-size: 14px; }
-.steps code { display: block; margin-top: 12px; background: var(--ps); color: var(--ps-yellow); padding: 10px 12px; border-radius: 6px; font: 12px/1.6 var(--mono); overflow-wrap: anywhere; }
+.steps code { display: block; margin-top: 12px; background: var(--ps); color: var(--ps-yellow); padding: 10px 12px; border-radius: 6px; font: 12px/1.6 var(--mono); white-space: pre-wrap; word-break: keep-all; overflow-wrap: normal; }
+.steps code span { display: inline; color: inherit; font-size: inherit; white-space: nowrap; }
 
 /* Apps: each logo on a square tinted with the app's colour */
 .apps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
@@ -207,7 +208,7 @@ h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; line-height: 1
 .contact:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -12px rgba(1, 26, 63, .6); }
 
 .footer-note { text-align: center; padding: 34px 32px; color: var(--ps-dim); font-size: 13px; background: #011a3f; }
-.footer-note a { color: #cfe0ff; }
+.footer-note a { color: #cfe0ff; white-space: nowrap; }
 
 @media (max-width: 760px) {
   .win-main { grid-template-columns: 1fr; }
@@ -233,10 +234,16 @@ h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; line-height: 1
   .console-bar { flex-wrap: wrap; }
   .copy-btn { flex: 1 0 100%; margin: 6px 0 8px; }
   .console-body { padding: 18px 16px; font-size: 13px; }
-  .apps { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .app { padding: 14px 4px 12px; font-size: 12px; gap: 8px; }
-  .app-ic { width: 52px; height: 52px; border-radius: 13px; }
-  .app img { width: 32px; height: 32px; }
+  .apps { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .app { flex-direction: row; justify-content: flex-start; text-align: left; padding: 10px; font-size: 13px; gap: 10px; line-height: 1.25; }
+  .app-ic { width: 44px; height: 44px; border-radius: 11px; flex: none; }
+  .app img { width: 28px; height: 28px; }
+  .win-apps { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .win-app { font-size: 9px; padding: 8px 1px 6px; }
+  .win-app.on { padding: 7px 0 5px; }
+  .win-app img { width: 22px; height: 22px; margin-bottom: 4px; }
+  .win-app small { display: none; }
+  .win-app::after { width: 8px; height: 8px; top: 3px; right: 3px; }
   h2 { font-size: 23px; }
   .win-vers { grid-template-columns: 1fr 1fr; }
 }
@@ -298,7 +305,7 @@ h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; line-height: 1
     <div class="sec-head"><h2 id="t-inst"></h2><p class="lead" id="d-inst"></p></div>
     <ol class="steps">
       <li><b id="i1-t"></b><span id="i1-d"></span></li>
-      <li><b id="i2-t"></b><span id="i2-d"></span><code>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass</code></li>
+      <li><b id="i2-t"></b><span id="i2-d"></span><code><span>Set-ExecutionPolicy</span> <span>-Scope</span> <span>CurrentUser</span> <span>-ExecutionPolicy</span> <span>Bypass</span></code></li>
       <li><b id="i3-t"></b><span id="i3-d"></span></li>
     </ol>
   </section>
