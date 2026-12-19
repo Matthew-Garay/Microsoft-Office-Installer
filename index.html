@@ -198,19 +198,16 @@ h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; line-height: 1
 .faq[open] summary::after { content: "\2013"; background: var(--office); color: #fff; }
 .faq p { padding: 0 22px 18px; color: var(--text-dim); font-size: 14px; max-width: 720px; }
 
-/* Contact: three buttons */
+/* Contact: the three logos */
 .sec-contact { text-align: center; }
 .sec-contact .lead { margin-left: auto; margin-right: auto; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-.contact { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: var(--radius); padding: 11px 20px; color: var(--text); font-size: 14px; font-weight: 600; background: var(--bg-elev); }
-.contact:hover { border-color: var(--ps); text-decoration: none; background: var(--bg-elev-hover); }
-.contact svg { width: 20px; height: 20px; flex: none; }
-.contact.mail { background: var(--office); border-color: var(--office); color: #fff; }
-.contact.mail:hover { background: var(--office-deep); border-color: var(--office-deep); }
+.contact-links { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.contact { display: block; border-radius: 14px; transition: transform .15s, box-shadow .15s; }
+.contact img { width: 56px; height: 56px; }
+.contact:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -12px rgba(1, 26, 63, .6); }
 
 .footer-note { text-align: center; padding: 34px 32px; color: var(--ps-dim); font-size: 13px; background: #011a3f; }
 .footer-note a { color: #cfe0ff; }
-.footer-note .credit { display: block; margin-top: 6px; font-size: 12px; }
 
 @media (max-width: 760px) {
   .win-main { grid-template-columns: 1fr; }
@@ -243,7 +240,7 @@ h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; line-height: 1
   h2 { font-size: 23px; }
   .win-vers { grid-template-columns: 1fr 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .app { transition: none; } .app:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .app, .contact { transition: none; } .app:hover, .contact:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -408,16 +405,15 @@ h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; line-height: 1
   <section class="section sec-contact" aria-labelledby="t-contact">
     <div class="sec-head"><h2 id="t-contact"></h2><p class="lead" id="d-contact"></p></div>
     <div class="contact-links">
-          <a class="contact mail" href="mailto:1911.garay.perez@gmail.com?subject=Microsoft%20Office%20Installer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg><span id="t-mail"></span></a>
-          <a class="contact" href="https://github.com/Matthew-Garay" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#1f2328" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
-          <a class="contact" href="https://www.linkedin.com/in/matthewgarayperez/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path fill="#fff" d="M7.1 9.5H4.6V19h2.5V9.5zM5.85 5.3a1.45 1.45 0 100 2.9 1.45 1.45 0 000-2.9zM19.4 13.6c0-2.55-1.36-3.74-3.18-3.74-1.47 0-2.13.81-2.5 1.38V9.5h-2.5c.03.7 0 9.5 0 9.5h2.5v-5.3c0-.28.02-.57.1-.77.23-.57.75-1.16 1.62-1.16 1.14 0 1.6.87 1.6 2.15V19h2.5l-.14-5.4z"/></svg> LinkedIn</a>
-        </div>
+      <a class="contact" href="mailto:1911.garay.perez@gmail.com?subject=Microsoft%20Office%20Installer" aria-label="Gmail" title="Gmail"><img src="assets/contact/gmail.svg" alt="" width="56" height="56"></a>
+      <a class="contact" href="https://github.com/Matthew-Garay" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><img src="assets/contact/github.svg" alt="" width="56" height="56"></a>
+      <a class="contact" href="https://www.linkedin.com/in/matthewgarayperez/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img src="assets/contact/linkedin.svg" alt="" width="56" height="56"></a>
+    </div>
   </section>
 </main>
 
 <footer class="footer-note">
-  Microsoft Office Installer · 2026 · <span id="t-by"></span> <a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">Matthew Garay</a> · <a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer" id="t-foot" target="_blank" rel="noopener"></a> · <a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer/blob/main/docs/troubleshooting.md" id="t-trouble" target="_blank" rel="noopener"></a> · <a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer/blob/main/LICENSE" id="t-lic" target="_blank" rel="noopener"></a>
-  <span class="credit"><span id="t-credit"></span> <a href="https://icons8.com" target="_blank" rel="noopener">Icons8</a></span>
+  Microsoft Office Installer · 2026 · <span id="t-by"></span> <a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">Matthew Garay</a>
 </footer>
 
 <script>
@@ -448,7 +444,6 @@ const d = {
     "tc1-d": "Powered by Microsoft Office Deployment Tool (ODT) Version 18227. Uses native XML configuration streams.",
     "tc2-t": "Why it was used",
     "tc2-d": "To allow clean, direct downloads and installations straight from official Microsoft servers without requiring third-party ISO files, bloatware, or external tools.",
-    "t-foot": "Source Code on GitHub",
     "flag": "flag-us",
     "t-deps": "Zero dependencies",
     "t-note": "Paste it into PowerShell as Administrator and press Enter.",
@@ -477,12 +472,8 @@ const d = {
     "q3-d": "The Office Deployment Tool is downloaded from Microsoft and its digital signature is checked before it runs. If the signature is not Microsoft's, the installer stops.",
     "q4-t": "Which versions are not offered?",
     "q4-d": "Office 2013 is not offered: it needs the retired 2013 tool and is out of support.",
-    "t-trouble": "Troubleshooting",
-    "t-lic": "MIT license",
     "t-contact": "Contact",
-    "t-credit": "App icons by",
     "t-addon": "Project and Visio are separate products. They are installed on their own, next to Office.",
-    "t-mail": "Email me",
     "v-24": "Supported until October 2029",
     "v-21": "Support ended October 2026",
     "v-19": "Support ended October 2025",
@@ -514,7 +505,6 @@ const d = {
     "tc1-d": "Basado en Microsoft Office Deployment Tool (ODT) Versión 18227. Utiliza flujos de configuración XML nativos.",
     "tc2-t": "Por qué se usó",
     "tc2-d": "Para permitir descargas e instalaciones limpias y directas desde los servidores oficiales de Microsoft, sin necesidad de archivos ISO de terceros, software basura o herramientas externas.",
-    "t-foot": "Código fuente en GitHub",
     "flag": "flag-mx",
     "t-deps": "Sin dependencias",
     "t-note": "Pégalo en PowerShell como Administrador y presiona Enter.",
@@ -543,12 +533,8 @@ const d = {
     "q3-d": "La herramienta se descarga de Microsoft y su firma digital se comprueba antes de ejecutarla. Si la firma no es de Microsoft, el instalador se detiene.",
     "q4-t": "¿Qué versiones no se ofrecen?",
     "q4-d": "Office 2013 no se ofrece: necesita la herramienta de 2013, ya retirada, y no tiene soporte.",
-    "t-trouble": "Solución de problemas",
-    "t-lic": "Licencia MIT",
     "t-contact": "Contacto",
-    "t-credit": "Iconos de las aplicaciones por",
     "t-addon": "Project y Visio son productos aparte. Se instalan por separado, junto a Office.",
-    "t-mail": "Escríbeme",
     "v-24": "Con soporte hasta octubre de 2029",
     "v-21": "Sin soporte desde octubre de 2026",
     "v-19": "Sin soporte desde octubre de 2025",
@@ -580,7 +566,6 @@ const d = {
     "tc1-d": "Propulsé par Microsoft Office Deployment Tool (ODT) Version 18227.",
     "tc2-t": "Pourquoi il a été utilisé",
     "tc2-d": "Pour permettre des téléchargements et installations propres directement depuis les serveurs officiels Microsoft.",
-    "t-foot": "Code source sur GitHub",
     "flag": "flag-fr",
     "t-deps": "Aucune dépendance",
     "t-note": "Collez-la dans PowerShell en administrateur et appuyez sur Entrée.",
@@ -609,12 +594,8 @@ const d = {
     "q3-d": "L'outil est téléchargé depuis Microsoft et sa signature numérique est vérifiée avant exécution. Si elle n'est pas de Microsoft, l'installateur s'arrête.",
     "q4-t": "Quelles versions ne sont pas proposées ?",
     "q4-d": "Office 2013 n'est pas proposé : il nécessite l'ancien outil 2013, retiré, et n'est plus pris en charge.",
-    "t-trouble": "Dépannage",
-    "t-lic": "Licence MIT",
     "t-contact": "Contact",
-    "t-credit": "Icônes des applications par",
     "t-addon": "Project et Visio sont des produits séparés. Ils s'installent à part, à côté d'Office.",
-    "t-mail": "Écrivez-moi",
     "v-24": "Pris en charge jusqu'en octobre 2029",
     "v-21": "Plus pris en charge depuis octobre 2026",
     "v-19": "Plus pris en charge depuis octobre 2025",
@@ -646,7 +627,6 @@ const d = {
     "tc1-d": "Basierend auf dem Microsoft Office Deployment Tool (ODT) Version 18227.",
     "tc2-t": "Warum es verwendet wurde",
     "tc2-d": "Um saubere, direkte Downloads und Installationen von offiziellen Microsoft-Servern zu ermöglichen.",
-    "t-foot": "Quellcode auf GitHub",
     "flag": "flag-de",
     "t-deps": "Keine Abhängigkeiten",
     "t-note": "In PowerShell als Administrator einfügen und Enter drücken.",
@@ -675,12 +655,8 @@ const d = {
     "q3-d": "Das Tool wird von Microsoft heruntergeladen, und seine digitale Signatur wird vor dem Start geprüft. Ist sie nicht von Microsoft, stoppt der Installer.",
     "q4-t": "Welche Versionen werden nicht angeboten?",
     "q4-d": "Office 2013 wird nicht angeboten: Es braucht das zurückgezogene Tool von 2013 und wird nicht mehr unterstützt.",
-    "t-trouble": "Fehlerbehebung",
-    "t-lic": "MIT-Lizenz",
     "t-contact": "Kontakt",
-    "t-credit": "App-Symbole von",
     "t-addon": "Project und Visio sind eigene Produkte. Sie werden separat neben Office installiert.",
-    "t-mail": "Schreiben Sie mir",
     "v-24": "Unterstützt bis Oktober 2029",
     "v-21": "Kein Support mehr seit Oktober 2026",
     "v-19": "Kein Support mehr seit Oktober 2025",

@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- Project page: contact shows the Gmail, GitHub and LinkedIn logos (stored in `assets/contact/`) instead of text buttons. The footer keeps only the project name, year and author; the source, troubleshooting, license and icon credit links were removed from the page (the README still has them).
+
 ## [2.2.1] - 2026-12-18
 
 ### Changed
