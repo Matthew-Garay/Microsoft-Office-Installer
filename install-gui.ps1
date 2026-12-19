@@ -497,7 +497,7 @@ function Show-MainForm {
     $bt.ForeColor = $white
     $bt.Cursor = 'Hand'
     $sd.Controls.Add($bt)
-    $sdFoot = New-Label $sd 24 0 216 36 "Version 2.1 by Matthew Garay`ngithub.com/Matthew-Garay" 8 'Regular' $th.HeadDim
+    $sdFoot = New-Label $sd 24 0 216 36 "Version 2.2 by Matthew Garay`ngithub.com/Matthew-Garay" 8 'Regular' $th.HeadDim
 
     # ---- choices
     function New-Section {

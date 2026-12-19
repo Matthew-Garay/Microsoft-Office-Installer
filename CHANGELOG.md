@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-18
+
 ### Added
 
 - Check before installing: Windows version, at least 4 GB free on the system drive, pending restart, Office installed with the MSI installer (blocks, with instructions), Office programs open, and a disabled Click-to-Run service.
@@ -100,7 +102,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Automatic elevation, existing-Office detection and temp-file cleanup.
 - Multilingual landing page (`index.html`).
 
-[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/tree/v1.0.0

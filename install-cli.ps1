@@ -141,7 +141,7 @@ function Show-Banner {
     $text = @(
         @('', 'White'),
         @('Microsoft Office Installer', 'White'),
-        @('Command line edition, version 2.1', 'Gray'),
+        @('Command line edition, version 2.2', 'Gray'),
         @('by Matthew Garay', 'DarkGray'),
         @('', 'White')
     )
