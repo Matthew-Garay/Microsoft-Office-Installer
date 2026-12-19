@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- Project page, below the command: sections alternate grey and white bands across the full width, with Technology on a navy band; each section has a one-line introduction; versions are cards with Office LTSC 2024 marked as recommended; the installation steps sit side by side joined by a line; each app logo sits on a square tinted with the app's colour; every check has its own icon; the open question is marked in orange; contact is centred.
+
 ## [2.2.0] - 2026-12-18
 
 ### Added
