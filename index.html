@@ -35,12 +35,17 @@ a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 img { display: block; }
 
-.nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; border-bottom: 1px solid var(--border); background: var(--bg-elev); }
-.marca { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+/* Top band: PowerShell navy, with the ten app colours along its lower edge */
+.top { background: linear-gradient(180deg, #011a3f 0%, #0a2a5c 100%); color: #fff; position: relative; }
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #185abd 0 10%, #107c41 10% 20%, #c43e1c 20% 30%, #0a64ad 30% 40%, #a4262c 40% 50%, #077568 50% 60%, #7719aa 60% 70%, #0078d4 70% 80%, #31752f 80% 90%, #3955a3 90%); }
+.top-in { max-width: 920px; margin: 0 auto; padding: 52px 32px 68px; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.marca { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #fff; }
 .marca img { width: 22px; height: 22px; }
-.marca small { color: var(--text-dim); font-weight: 400; font-size: 14px; }
-.lang-btn { background: transparent; border: 1px solid var(--border); color: var(--text); font: 600 12px var(--font); padding: 6px 12px; border-radius: var(--radius); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-.lang-btn:hover { border-color: var(--border-hover); background: var(--bg-elev-hover); }
+.marca small { color: var(--ps-dim); font-weight: 400; font-size: 14px; }
+.lang-btn { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); color: #fff; font: 600 12px var(--font); padding: 6px 12px; border-radius: var(--radius); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.lang-btn:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
+.lang-btn:focus-visible, .top .tab:focus-visible, .top .copy-btn:focus-visible { outline-color: #fff; }
 
 /* CSS flags */
 .mini-flag { display: inline-block; width: 22px; height: 15px; border-radius: 2px; vertical-align: -2px; border: 1px solid rgba(0,0,0,0.2); position: relative; overflow: hidden; background-repeat: no-repeat; flex: none; }
@@ -54,20 +59,21 @@ img { display: block; }
 .flag-br { background: #009c3b; }
 .flag-br::after { content: ""; position: absolute; inset: 2px 3px; background: #ffdf00; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 
-.content { flex: 1; width: 100%; max-width: 920px; margin: 0 auto; padding: 56px 32px 88px; }
+.content { flex: 1; width: 100%; max-width: 920px; margin: 0 auto; padding: 8px 32px 88px; }
 
 /* Hero: left-aligned, the Office mark beside the name */
-.cabecera { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-items: center; margin-bottom: 32px; }
+.cabecera { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-items: center; margin-bottom: 36px; }
+.logo-office { filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
 .logo-office { width: 76px; height: 76px; grid-row: span 2; }
 h1 { font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
-.subtitle { color: var(--text-dim); font-size: 16px; max-width: 620px; line-height: 1.5; }
+.subtitle { color: #b8c5dc; font-size: 16px; max-width: 620px; line-height: 1.5; }
 .badge-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 100px; border: 1px solid var(--border); color: var(--text-dim); background: var(--bg-elev); }
-.badge-so { border-color: transparent; background: var(--success-dim); color: var(--success); }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 100px; border: 1px solid rgba(255,255,255,.16); color: #dbe4f3; background: rgba(255,255,255,.06); }
+.badge-so { border-color: rgba(143,214,148,.35); background: rgba(143,214,148,.12); color: #a8e4ad; }
 
 /* PowerShell console: the command lives in a PowerShell window */
-.console { background: var(--ps); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 0 #00163a, 0 24px 48px -24px rgba(1, 36, 86, .6); }
-.console-bar { display: flex; align-items: flex-end; gap: 2px; padding: 8px 8px 0; background: var(--ps-bar); }
+.console { background: var(--ps); border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
+.console-bar { display: flex; align-items: flex-end; gap: 2px; padding: 8px 8px 0; background: #071733; }
 .tabs { display: flex; gap: 2px; flex: 1; min-width: 0; }
 .tab { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 0; color: var(--ps-dim); font: 600 13px var(--font); padding: 9px 16px; border-radius: 7px 7px 0 0; cursor: pointer; white-space: nowrap; }
 .tab::before { content: ">_"; font: 700 11px var(--mono); color: inherit; }
@@ -91,7 +97,11 @@ h1 { font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02e
 .versions div { padding: 14px 18px; border-left: 1px solid var(--border-soft); }
 .versions div:first-child { border-left: 0; }
 .versions b { display: block; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
-.versions span { font-size: 12px; color: var(--text-dim); }
+.versions span { display: block; font-size: 12px; color: var(--text-dim); }
+.sup { display: flex; align-items: center; gap: 6px; font-style: normal; font-size: 12px; margin-top: 8px; color: var(--text-dim); }
+.sup::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #afb8c1; flex: none; }
+.sup.on { color: var(--success); font-weight: 600; }
+.sup.on::before { background: var(--success); }
 
 .section { margin-top: 64px; }
 h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 18px; }
@@ -172,23 +182,20 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 
 .faq + .faq { border-top: 1px solid var(--border-soft); }
 .faq summary { cursor: pointer; padding: 15px 20px; font-size: 15px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--accent); font-weight: 700; font-size: 18px; line-height: 1; }
+.faq summary::after { content: "+"; color: var(--office); font-weight: 700; font-size: 18px; line-height: 1; }
 .faq[open] summary::after { content: "\2013"; }
 .faq p { padding: 0 20px 16px; color: var(--text-dim); font-size: 14px; max-width: 700px; }
 
-/* Contact: who made it and how to reach him */
-.contact-card { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-.avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(160deg, var(--ps), var(--ps-2)); color: #fff; font-size: 26px; font-weight: 700; letter-spacing: .02em; display: grid; place-items: center; box-shadow: inset 0 -4px 0 var(--office); }
-.contact-card h3 { font-size: 19px; }
-.contact-card p { color: var(--text-dim); font-size: 14px; margin: 2px 0 14px; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.contact { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 6px; padding: 7px 14px; color: var(--text); font-size: 13px; font-weight: 600; background: var(--bg-elev); }
-.contact:hover { border-color: var(--accent); text-decoration: none; }
-.contact svg { width: 18px; height: 18px; flex: none; }
+/* Contact: three buttons */
+.contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: var(--radius); padding: 11px 20px; color: var(--text); font-size: 14px; font-weight: 600; background: var(--bg-elev); }
+.contact:hover { border-color: var(--ps); text-decoration: none; background: var(--bg-elev-hover); }
+.contact svg { width: 20px; height: 20px; flex: none; }
 .contact.mail { background: var(--office); border-color: var(--office); color: #fff; }
 .contact.mail:hover { background: var(--office-deep); border-color: var(--office-deep); }
 
-.footer-note { text-align: center; padding: 32px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 13px; background: var(--bg-elev); }
+.footer-note { text-align: center; padding: 34px 32px; color: var(--ps-dim); font-size: 13px; background: #011a3f; }
+.footer-note a { color: #cfe0ff; }
 .footer-note .credit { display: block; margin-top: 6px; font-size: 12px; }
 
 @media (max-width: 760px) {
@@ -205,8 +212,9 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 
   .cabecera { grid-template-columns: 1fr; }
   .logo-office { grid-row: auto; width: 60px; height: 60px; }
   .nav { padding: 12px 16px; }
+  .top-in { padding: 36px 16px 48px; }
   .marca small { display: none; }
-  .content { padding: 36px 16px 64px; }
+  .content { padding: 0 16px 64px; }
   .console-bar { flex-wrap: wrap; }
   .copy-btn { flex: 1 0 100%; margin: 6px 0 8px; }
   .console-body { padding: 18px 16px; font-size: 13px; }
@@ -215,12 +223,12 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 
   .versions div:nth-child(n+3) { border-top: 1px solid var(--border-soft); }
   .apps { grid-template-columns: repeat(2, 1fr); }
   .win-vers { grid-template-columns: 1fr 1fr; }
-  .contact-card { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
 </style>
 </head>
 <body>
+<div class="top">
 <nav class="nav">
   <div class="marca">
     <img src="assets/logos/office.png" alt="">
@@ -228,8 +236,8 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 
   </div>
   <button class="lang-btn" id="btn-lang" onclick="toggleLanguage()" aria-label="Change language"><span class="mini-flag flag-us" id="flag-icon"></span> <span id="lbl-lang">EN</span></button>
 </nav>
+<div class="top-in">
 
-<main class="content">
   <header class="cabecera">
     <img src="assets/logos/office.png" alt="Office logo" class="logo-office">
     <h1>Microsoft Office Installer</h1>
@@ -256,14 +264,17 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 
       </div>
     </div>
   </section>
+</div>
+</div>
 
+<main class="content">
   <section class="section" aria-labelledby="t-vrs">
     <h2 id="t-vrs"></h2>
     <div class="versions">
-      <div><b>2024</b><span>Office LTSC Professional Plus</span></div>
-      <div><b>2021</b><span>Office LTSC Professional Plus</span></div>
-      <div><b>2019</b><span>Office Professional Plus</span></div>
-      <div><b>2016</b><span>Office Professional Plus</span></div>
+      <div><b>2024</b><span>Office LTSC Professional Plus</span><em class="sup on" id="v-24"></em></div>
+      <div><b>2021</b><span>Office LTSC Professional Plus</span><em class="sup" id="v-21"></em></div>
+      <div><b>2019</b><span>Office Professional Plus</span><em class="sup" id="v-19"></em></div>
+      <div><b>2016</b><span>Office Professional Plus</span><em class="sup" id="v-16"></em></div>
     </div>
   </section>
 
@@ -377,18 +388,11 @@ h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 
 
   <section class="section" aria-labelledby="t-contact">
     <h2 id="t-contact"></h2>
-    <div class="contact-card">
-      <span class="avatar" aria-hidden="true">MG</span>
-      <div>
-        <h3>Matthew Garay</h3>
-        <p id="t-contact-d"></p>
-        <div class="contact-links">
+    <div class="contact-links">
           <a class="contact mail" href="mailto:1911.garay.perez@gmail.com?subject=Microsoft%20Office%20Installer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg><span id="t-mail"></span></a>
           <a class="contact" href="https://github.com/Matthew-Garay" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#1f2328" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
           <a class="contact" href="https://www.linkedin.com/in/matthewgarayperez/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path fill="#fff" d="M7.1 9.5H4.6V19h2.5V9.5zM5.85 5.3a1.45 1.45 0 100 2.9 1.45 1.45 0 000-2.9zM19.4 13.6c0-2.55-1.36-3.74-3.18-3.74-1.47 0-2.13.81-2.5 1.38V9.5h-2.5c.03.7 0 9.5 0 9.5h2.5v-5.3c0-.28.02-.57.1-.77.23-.57.75-1.16 1.62-1.16 1.14 0 1.6.87 1.6 2.15V19h2.5l-.14-5.4z"/></svg> LinkedIn</a>
         </div>
-      </div>
-    </div>
   </section>
 </main>
 
@@ -459,8 +463,11 @@ const d = {
     "t-contact": "Contact",
     "t-credit": "App icons by",
     "t-addon": "Project and Visio are separate products. They are installed on their own, next to Office.",
-    "t-contact-d": "I made this installer. Questions, bugs or ideas are welcome.",
-    "t-mail": "Email me"
+    "t-mail": "Email me",
+    "v-24": "Supported until October 2029",
+    "v-21": "Support ended October 2026",
+    "v-19": "Support ended October 2025",
+    "v-16": "Support ended October 2025"
   },
   "es": {
     "t-sub": "Instalador de Microsoft Office (LTSC 2024, 2021, 2019 y 2016) para Windows mediante un único comando de PowerShell. Incluye interfaces GUI y CLI. Sin dependencias externas.",
@@ -516,8 +523,11 @@ const d = {
     "t-contact": "Contacto",
     "t-credit": "Iconos de las aplicaciones por",
     "t-addon": "Project y Visio son productos aparte. Se instalan por separado, junto a Office.",
-    "t-contact-d": "Hice este instalador. Escríbeme con dudas, errores o ideas.",
-    "t-mail": "Escríbeme"
+    "t-mail": "Escríbeme",
+    "v-24": "Con soporte hasta octubre de 2029",
+    "v-21": "Sin soporte desde octubre de 2026",
+    "v-19": "Sin soporte desde octubre de 2025",
+    "v-16": "Sin soporte desde octubre de 2025"
   },
   "fr": {
     "t-sub": "Installateur Microsoft Office (LTSC 2024, 2021, 2019 et 2016) pour Windows via une seule commande PowerShell. Comprend des interfaces GUI et CLI. Zéro dépendance externe.",
@@ -573,8 +583,11 @@ const d = {
     "t-contact": "Contact",
     "t-credit": "Icônes des applications par",
     "t-addon": "Project et Visio sont des produits séparés. Ils s'installent à part, à côté d'Office.",
-    "t-contact-d": "J'ai créé cet installateur. Questions, bugs ou idées sont les bienvenus.",
-    "t-mail": "Écrivez-moi"
+    "t-mail": "Écrivez-moi",
+    "v-24": "Pris en charge jusqu'en octobre 2029",
+    "v-21": "Plus pris en charge depuis octobre 2026",
+    "v-19": "Plus pris en charge depuis octobre 2025",
+    "v-16": "Plus pris en charge depuis octobre 2025"
   },
   "de": {
     "t-sub": "Microsoft Office Installer (LTSC 2024, 2021, 2019 und 2016) für Windows über einen einzigen PowerShell-Befehl. Enthält GUI- und CLI-Schnittstellen. Keine externen Abhängigkeiten.",
@@ -630,8 +643,11 @@ const d = {
     "t-contact": "Kontakt",
     "t-credit": "App-Symbole von",
     "t-addon": "Project und Visio sind eigene Produkte. Sie werden separat neben Office installiert.",
-    "t-contact-d": "Ich habe diesen Installer gebaut. Fragen, Fehler oder Ideen sind willkommen.",
-    "t-mail": "Schreiben Sie mir"
+    "t-mail": "Schreiben Sie mir",
+    "v-24": "Unterstützt bis Oktober 2029",
+    "v-21": "Kein Support mehr seit Oktober 2026",
+    "v-19": "Kein Support mehr seit Oktober 2025",
+    "v-16": "Kein Support mehr seit Oktober 2025"
   }
 };
 
