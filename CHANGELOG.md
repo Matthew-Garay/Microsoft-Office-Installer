@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
+- Project page on phones: the execution policy command broke after a hyphen, so `-ExecutionPolicy` looked split in two; it now wraps only between words. The apps sit in two columns of rows instead of leaving Visio alone on the last row, the window preview shows its apps in one row of five, and the author's name in the footer no longer splits across lines.
+
 ## [2.2.3] - 2026-12-18
 
 ### Fixed
