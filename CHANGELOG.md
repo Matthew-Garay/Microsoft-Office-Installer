@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-18
+
 ### Changed
 
 - Project page, below the command: sections alternate grey and white bands across the full width, with Technology on a navy band; each section has a one-line introduction; versions are cards with Office LTSC 2024 marked as recommended; the installation steps sit side by side joined by a line; each app logo sits on a square tinted with the app's colour; every check has its own icon; the open question is marked in orange; contact is centred.
@@ -106,7 +108,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Automatic elevation, existing-Office detection and temp-file cleanup.
 - Multilingual landing page (`index.html`).
 
-[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.1...HEAD
+[2.2.1]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v1.0.0...v2.0.0
