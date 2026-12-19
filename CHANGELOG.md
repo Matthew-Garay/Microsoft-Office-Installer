@@ -22,12 +22,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
+- Project page back to its original look (light grey, blue accent, Office logo and the original app logos), keeping the PowerShell-style command block, the window preview, the checks, the questions, and a new contact section.
+- README back to its previous layout, with the original logos, updated questions and a link to the project page.
+- Graphical edition: the Office logo in the header and the preparation dialog, the original app logos, version cards with the year in large type, app cards that show what each app is for with a selection badge in the app's colour, and a gradient header.
+- The Office and app logos (from Icons8) are now stored in `assets/logos/` and embedded in the graphical edition, so they show in every browser and the window needs no extra download. The Office logo is the favicon again.
 - Graphical edition: the version is chosen with four buttons, like the language, instead of a drop-down list that kept the system border and arrow in dark mode. Step numbers use the accent colour in both themes and the summary border follows the theme.
 - Project page: a preview of the installer window with the app logos, a "Before it installs" section, questions and answers, and links to troubleshooting and the license. The layout, colours and PowerShell command block are unchanged.
 - Project page: each app card has its own accent colour, and the requirement is shown as PowerShell 5.1+ (the minimum the installer needs).
-- The project page and link previews no longer use the Microsoft Office logo. The favicon and social card now use the project's own mark (`assets/favicon.png`, `assets/social-card.png`).
-- Link previews use a 1200×630 card (`summary_large_image`) instead of the 96 px icon.
-- README: the status badges were removed.
 
 ## [2.1.0] - 2026-12-16
 

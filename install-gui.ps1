@@ -121,16 +121,16 @@ $langs = @(
 
 # I = tag, D = display name, X = official ODT ExcludeApp ID, C = checked by default.
 $apps = @(
-    @{ I = 'Word';             D = 'Word';           X = 'Word';       C = $true;  Addon = $false }
-    @{ I = 'Excel';            D = 'Excel';          X = 'Excel';      C = $true;  Addon = $false }
-    @{ I = 'PowerPoint';       D = 'PowerPoint';     X = 'PowerPoint'; C = $true;  Addon = $false }
-    @{ I = 'Outlook';          D = 'Outlook';        X = 'Outlook';    C = $false; Addon = $false }
-    @{ I = 'Access';           D = 'Access';         X = 'Access';     C = $false; Addon = $false }
-    @{ I = 'Publisher';        D = 'Publisher';      X = 'Publisher';  C = $false; Addon = $false }
-    @{ I = 'OneNote';          D = 'OneNote';        X = 'OneNote';    C = $false; Addon = $false }
-    @{ I = 'SkypeForBusiness'; D = 'Skype for Bus.'; X = 'Lync';       C = $false; Addon = $false }
-    @{ I = 'Project';          D = 'Project';        X = $null;        C = $false; Addon = $true }
-    @{ I = 'Visio';            D = 'Visio';          X = $null;        C = $false; Addon = $true }
+    @{ I = 'Word';             D = 'Word';           S = 'Documents';     X = 'Word';       C = $true;  Addon = $false }
+    @{ I = 'Excel';            D = 'Excel';          S = 'Spreadsheets'; X = 'Excel';      C = $true;  Addon = $false }
+    @{ I = 'PowerPoint';       D = 'PowerPoint';     S = 'Presentations'; X = 'PowerPoint'; C = $true;  Addon = $false }
+    @{ I = 'Outlook';          D = 'Outlook';        S = 'Email'; X = 'Outlook';    C = $false; Addon = $false }
+    @{ I = 'Access';           D = 'Access';         S = 'Databases'; X = 'Access';     C = $false; Addon = $false }
+    @{ I = 'Publisher';        D = 'Publisher';      S = 'Layouts'; X = 'Publisher';  C = $false; Addon = $false }
+    @{ I = 'OneNote';          D = 'OneNote';        S = 'Notes'; X = 'OneNote';    C = $false; Addon = $false }
+    @{ I = 'SkypeForBusiness'; D = 'Skype for Bus.'; S = 'Meetings'; X = 'Lync';       C = $false; Addon = $false }
+    @{ I = 'Project';          D = 'Project';        S = 'Planning'; X = $null;        C = $false; Addon = $true }
+    @{ I = 'Visio';            D = 'Visio';          S = 'Diagrams'; X = $null;        C = $false; Addon = $true }
 )
 $alwaysExcluded = @('Groove', 'OneDrive', 'Teams')
 
@@ -139,13 +139,13 @@ $rgb = { param([int]$r, [int]$g, [int]$b) [System.Drawing.Color]::FromArgb($r, $
 # Same palette as index.html: PowerShell navy header, cool paper, Office orange accent.
 $themes = @{
     Light = @{
-        Bg = & $rgb 238 241 245; Panel = & $rgb 255 255 255; Head = & $rgb 1 36 86; HeadDim = & $rgb 160 178 208; Badge = & $rgb 22 58 112
+        Bg = & $rgb 238 241 245; Panel = & $rgb 255 255 255; Head = & $rgb 1 36 86; Head2 = & $rgb 18 62 128; HeadDim = & $rgb 160 178 208; Badge = & $rgb 22 58 112
         Text = & $rgb 27 35 51; Dim = & $rgb 86 97 118; Accent = & $rgb 216 59 1; AccentH = & $rgb 165 45 0
         Ok = & $rgb 16 124 16; Bad = & $rgb 196 43 28; Warn = & $rgb 157 93 0
         Track = & $rgb 214 221 231; Border = & $rgb 207 214 224; CardBd = & $rgb 207 214 224; CardOn = & $rgb 253 238 231; CardOnBd = & $rgb 216 59 1
     }
     Dark = @{
-        Bg = & $rgb 24 28 36; Panel = & $rgb 34 39 50; Head = & $rgb 9 22 48; HeadDim = & $rgb 150 166 196; Badge = & $rgb 28 52 92
+        Bg = & $rgb 24 28 36; Panel = & $rgb 34 39 50; Head = & $rgb 9 22 48; Head2 = & $rgb 22 44 86; HeadDim = & $rgb 150 166 196; Badge = & $rgb 28 52 92
         Text = & $rgb 232 236 242; Dim = & $rgb 156 166 184; Accent = & $rgb 216 59 1; AccentH = & $rgb 240 90 40
         Ok = & $rgb 108 203 95; Bad = & $rgb 255 120 106; Warn = & $rgb 236 186 72
         Track = & $rgb 52 59 74; Border = & $rgb 66 75 92; CardBd = & $rgb 66 75 92; CardOn = & $rgb 64 38 28; CardOnBd = & $rgb 240 90 40
@@ -168,18 +168,12 @@ function Set-TitleBarTheme {
     try { [void][OfficeDwmHelper]::DwmSetWindowAttribute($Form.Handle, 20, [ref]$v, 4) } catch {}
 }
 
-# D = front tile, L = back sheet (same colors as assets/icons/*.svg).
+# Accent colour per app (from its logo), used for the selected card's border and badge.
 $appColors = @{
-    Word             = @{ D = & $rgb 24 90 189;  L = & $rgb 65 165 238 }
-    Excel            = @{ D = & $rgb 16 124 65;  L = & $rgb 51 196 129 }
-    PowerPoint       = @{ D = & $rgb 196 62 28;  L = & $rgb 255 143 107 }
-    Outlook          = @{ D = & $rgb 10 100 173; L = & $rgb 40 168 234 }
-    Access           = @{ D = & $rgb 164 38 44;  L = & $rgb 232 97 107 }
-    Publisher        = @{ D = & $rgb 7 117 104;  L = & $rgb 55 198 208 }
-    OneNote          = @{ D = & $rgb 119 25 170; L = & $rgb 202 100 234 }
-    SkypeForBusiness = @{ D = & $rgb 0 103 184;  L = & $rgb 0 175 240 }
-    Project          = @{ D = & $rgb 49 117 47;  L = & $rgb 77 176 74 }
-    Visio            = @{ D = & $rgb 57 85 163;  L = & $rgb 95 140 235 }
+    Word = @{ D = & $rgb 24 90 189 };   Excel = @{ D = & $rgb 16 124 65 };    PowerPoint = @{ D = & $rgb 196 62 28 }
+    Outlook = @{ D = & $rgb 10 100 173 }; Access = @{ D = & $rgb 164 38 44 }; Publisher = @{ D = & $rgb 7 117 104 }
+    OneNote = @{ D = & $rgb 119 25 170 }; SkypeForBusiness = @{ D = & $rgb 0 120 212 }
+    Project = @{ D = & $rgb 49 117 47 }; Visio = @{ D = & $rgb 57 85 163 }
 }
 
 # ------------------------------------------------------------------ helpers --
@@ -236,92 +230,45 @@ function New-RoundedPath {
     return $path
 }
 
-# Two-layer app logo: a light "sheet" with an app-specific glyph, and a dark letter tile in front.
-# Drawn on a 48-unit grid and scaled, so it matches assets/icons/*.svg at any size.
-function New-AppLogo {
-    param([string]$Tag, [int]$Size = 34)
-    $bmp = New-Object System.Drawing.Bitmap($Size, $Size)
-    $g = [System.Drawing.Graphics]::FromImage($bmp)
-    try {
-        $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
-        $g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
-        $g.ScaleTransform([float]($Size / 48), [float]($Size / 48))
-        $c = $appColors[$Tag]; if (-not $c) { $c = @{ D = $th.Accent; L = $th.Accent } }
-
-        $fillRound = {
-            param([float]$x, [float]$y, [float]$w, [float]$h, [float]$r, $color)
-            $p = New-RoundedPath $w $h $r $x $y
-            $b = New-Object System.Drawing.SolidBrush($color)
-            $g.FillPath($b, $p); $b.Dispose(); $p.Dispose()
-        }
-        & $fillRound 14 5 30 38 4 $c.L
-
-        $wt = [System.Drawing.Color]::FromArgb(215, 255, 255, 255)
-        $wb = New-Object System.Drawing.SolidBrush($wt)
-        switch ($Tag) {
-            'Word'       { for ($i = 0; $i -lt 6; $i++) { & $fillRound 29 (11 + 5 * $i) (9 + 2 * ($i % 2)) 2.4 1.2 $wt } }
-            'Excel'      { foreach ($gx in 29, 35.5) { for ($i = 0; $i -lt 5; $i++) { & $fillRound $gx (10 + 6 * $i) 5 4 0.8 $wt } } }
-            'PowerPoint' { $g.FillPie($wb, 29, 11, 12, 12, 0, 270); & $fillRound 29 28 12 2.4 1.2 $wt; & $fillRound 29 33 9 2.4 1.2 $wt }
-            'Outlook'    {
-                & $fillRound 28.5 16 13 15 1.5 $wt
-                $pen = New-Object System.Drawing.Pen($c.D, 1.6); $g.DrawLines($pen, [System.Drawing.PointF[]]@((New-Object System.Drawing.PointF(28.5, 17)), (New-Object System.Drawing.PointF(35, 23)), (New-Object System.Drawing.PointF(41.5, 17)))); $pen.Dispose()
-            }
-            'Access'     { $g.FillEllipse($wb, 29, 10.4, 12, 5.2); foreach ($ay in 16.5, 23.5, 30.5) { & $fillRound 29 $ay 12 5 1 $wt } }
-            'Publisher'  { & $fillRound 29 10 12 9 1 $wt; & $fillRound 29 22 5.5 14 1 $wt; & $fillRound 36 22 5 6 1 $wt; & $fillRound 36 30 5 6 1 $wt }
-            'OneNote'    {
-                & $fillRound 38 9 4 7 1 $wt
-                & $fillRound 38 18 4 7 1 ([System.Drawing.Color]::FromArgb(140, 255, 255, 255))
-                & $fillRound 38 27 4 7 1 ([System.Drawing.Color]::FromArgb(90, 255, 255, 255))
-                & $fillRound 29 13 7 2.2 1.1 $wt; & $fillRound 29 18 7 2.2 1.1 $wt
-            }
-            'SkypeForBusiness' {
-                & $fillRound 29 11 13 14 3 $wt
-                $g.FillPolygon($wb, [System.Drawing.PointF[]]@((New-Object System.Drawing.PointF(31, 24)), (New-Object System.Drawing.PointF(35, 24)), (New-Object System.Drawing.PointF(31, 29))))
-                $db = New-Object System.Drawing.SolidBrush($c.D)
-                foreach ($dx in 32.5, 35.5, 38.5) { $g.FillEllipse($db, $dx - 1.2, 16.8, 2.4, 2.4) }
-                $db.Dispose()
-            }
-            'Project'    { & $fillRound 29 11 7 4 1 $wt; & $fillRound 32 18 8 4 1 $wt; & $fillRound 30 25 6 4 1 $wt; & $fillRound 34 32 7.5 4 1 $wt }
-            'Visio'      {
-                & $fillRound 29 10 7 7 1 $wt; $g.FillEllipse($wb, 35, 22, 7, 7)
-                $g.FillPolygon($wb, [System.Drawing.PointF[]]@((New-Object System.Drawing.PointF(30, 36)), (New-Object System.Drawing.PointF(33.5, 30)), (New-Object System.Drawing.PointF(37, 36))))
-                $pen = New-Object System.Drawing.Pen($wt, 1.2); $g.DrawLines($pen, [System.Drawing.PointF[]]@((New-Object System.Drawing.PointF(32.5, 17)), (New-Object System.Drawing.PointF(32.5, 24.5)), (New-Object System.Drawing.PointF(35, 24.5)))); $pen.Dispose()
-            }
-        }
-        $wb.Dispose()
-
-        & $fillRound 4 13 23 22 3 $c.D
-        $letter = $Tag.Substring(0, 1)
-        if ($Tag -eq 'OneNote') { $letter = 'N' }
-        if ($Tag -eq 'Excel') { $letter = 'X' }
-        $font = New-Object System.Drawing.Font('Segoe UI', [float]15, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
-        $sf = New-Object System.Drawing.StringFormat
-        $sf.Alignment = 'Center'; $sf.LineAlignment = 'Center'
-        $tb = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
-        $g.DrawString($letter, $font, $tb, (New-Object System.Drawing.RectangleF(4, 13.5, 23, 22)), $sf)
-        $tb.Dispose(); $font.Dispose(); $sf.Dispose()
-    } finally { $g.Dispose() }
-    return $bmp
+# Office and app logos (96 px PNG from Icons8, https://icons8.com), embedded so the
+# window needs no extra download. Same files as assets/logos/ in the repository.
+$logoData = @{
+    Office = 'iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAAsTAAALEwEAmpwYAAAFK0lEQVR4nO2dW2gcZRTHT0qtEiM2CU2zc85kxRahQa2lfdDaEsSIWkwyU6n4JIgSEQRFBF+sgiAU3+qDtweFokXy0lqz37ebKoFYmtQbpRctrXd3JvbmhVhpIHXkSxOzrU12s5lvvpnZ84Pzfub/+3Zuu/sdAIZhGIZhGIZhmIQgiDoE0Q6JeFQi/ikQz0rbGhle3TR04q4l3UEHLDbdYyrJEd0iEAckUTBbFdowOHhnw7jnwke+A70/dYNluu/EU1i+vEUQvSmJJuYKv7Q+X7s08F0IPAcu+C584TuwzXNgQwBQZ/p4EkNfe/sSifi0QPyj0uBL68jGaycllJbnwCnPgR2jLmz5bQtcb/oYY0kAUCct6yGB+H01wf93Ospi8Ev3ov9JKJEx4Tuwz3Phed+BtaaPOxbkbHudQBxaSPCldWh9w6wCriDkO9+Ft4o90HX8Prgaaom8ZdkS8T1B9E9Y4asaWtVSsYDLZIz5LuzyXHi86EAzpJXBZcsaBOLLkuhcmMFP10DWqkrAJeXAuO/C26MutEBaeAlgUZ7oUYHo6Qh+uvI2LVzAjIii/yCsg6QjEG+XRMM6gy+t0ARcrDNFB26CJJInWimJ+qIKXuoRoGp/op4ndmWzSyXRNol4PurwpR4Bgb8ZNkHcGQRYLBB7BdFJE8FLnQJc2AlxRlpWp0Q8ZDJ4qVGA58IPEEeEba+QiAXTocupEogHNH0CzkPcyNv2PYJoLAahH5FEL6iLvupLk4AA4oQ62GpfmskwQif6WRBtF7a94fLeUi9g8uUZ0VeRB484qkKXlnXHXLeFqRcgie6NMPTf1bdhwrK61F1WJf2lXwDiB5pPL38JxJ3StrvVdwTz7a8WBBzVEPyEINqbQ3xkd3PzdQvpL/UC1AoNbbUjHhZEj/W3tTWG1V/qBYQU/gVp289Wel6fDyygspX/jK7+WED5O5vPdPbHAsrf5Tyssz8WUE6Aba/Q2R8LKFODGi68pbCAMgWaYQEsQC8swDAswDAswDAswDAswDAswDAswDAswDAswDAswDAswDAswDAswDAswDAswDAswDAswDAswDAswDAswDAswDALCV8gntXdHwuYSwDRft39sYA5Kk/0lO7+WMDsq/+Y2q5Gd3+pF1DVJkuIxQLRzVH0l34BiL/OI/hx9S/H/my2Nar+akHAOxWcbs4IolcGbDvyfTz9tAtQoQpEf5bgv5GIT+zJZOpN9eenXYBCIJJAfF/9kXpq/7ecQNwUh42N/FoQEGd8FmAWnwXMoO5+JOLraneThb5DqrRYwBSyrS0jEb+NKnjJAi5FEL0RdfiSBcygnn5TI8CBvyFphLmphzQtwIUTkDQk0b60CPBceBeSRo7ISY2AHtgISUQQPTefUSQyhgI8B3KQZIRlrRFEX0YRvhrqE3L4P6ZiMFCfmg9DtFX3ftKfrGwNM/zDJx3QurFI5PS3tq6SiJ/qEjB8a1MY4Z/2XdjqPQDG3uhqH+YgbPtJNZQtbAFfd9RXF7oDx30HXvMduD/ohaugFhAXX2l/GFb4H9+YCTynrtLQz/kO7J2cqNQN7VDLCMvqCuOpudzqn5ya5MD24mborLmpSeVQ21aqrzqrnao0clvjlQIfmx5xWOwBu2wTDKhPw93zfYM6srpp8tRTOsZQrfKaOZeHzZ5Mpl4gvqp+UTFX8AM3WMHB9Q1qlfepVX7KhYzp3tN3kSZ6Uf2cURKdVqGrHwMUstbQgTWNu491XsPDOhmGYRiGYRiGgTjzL1GxHm5hFSnGAAAAAElFTkSuQmCC'
+    Word = 'iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAAsTAAALEwEAmpwYAAAE3ElEQVR4nO2bX2xTVRzHj5rojD6ZqE/grhp94e7BmGjEB/VlG7HrWCSKcYsBH3wQmWBcNPFPHCEqdK6dY27IMEK2VkB0A80kEsgw6ShzQG8IDDEz4e+Cm8qEdX96zK96z3ra23Vbteew+/0k32Q953d/d/1+T8+9t0kZAwAAAAAAAAAAAADgf8RssMpMvxVZ5LfGzIDF55eiMTNgHS7yRz1MR+gfU2+SlRctqj++lOmGGbCOqDbGzJf8VoTpxr8fUe4ORWNMN9SbYuVVTDdUG2IiAPWmmAjAPWK6odoQEwGoN8VEAO4R0w3VhpgIQL0pJgJwj5huqDbERADqTTGvuwCKN1SyEl+UFW+cYCU+rlI3lPp4wbIWvqBmn0sCKPVVqTadZdD1EELuAdDK18Bs5qCCimZuvh+N66zcA9Bg22HTbEdmraW1/otPANdZpgYmI4BafYUAahEAAsgJDUxmCEBfmW4OoPnbYzwZz7u7HeseXrWdp/Jywz7H2rL3vpbq6BwIIIOqNnwnmVXbFnase635QFoA23444Vi7rj0s1dE5EEAG3fviZ5JZXb0DjnW7DvWnBTBw6Q/H2u97B6Q6OgcCmEbnLl8RZg2PjPIbS+vSai4MjXAnFlS2pD3ZDl25JuapN64BWQwIHTwlmfrgS63S/AMrW6X5a7Fx8ffzH+6VaunYZKg3AshiwKtN+yXTKlP27JUfd4m5i0N/8c7wGfG6sfPotNcU6o0Ashjw0CvbJNMavumT5lu7LDFH14K3Pj8kXh/7ZVCq/aSjT+pFvRFAFgNuWlLH/7waE6b1nLwgzZ8+NyzmXt98kD9Z86V4PRmP8zuWNYraSP9FMUc9qTcCyGIAie5+bGLjE/wWT31i/O7lTdKKXrymnd9WHuDjE5NibMnbXyVq6ZjRsYmsd1QIwEHvfPGjZPQjq9sS48+s6xRjY+OT/NYyf2K878ygGF8f7EmMPVrdJvWgnghghgE8VbNDMm/Vpn8unvW7ex23pk17jorxbuus48Wces7k3EWrw5M6Ky8B0LZCKzz1Kbf39CUxRmHY9XSnZDM6NsELyvx8+/4T0qeFes4ogOoerZWXAEi0wm1OnR3ity+V9/pn1+8Rtfev2CKt9sfXBqWLdeqFHAHMQL5dR4SB8Tjnyz/YK5m8sKpFeuId/P2qmPtoRyRxjA31QgCzDKCitkMyPHzyvPj7/G8jafUdSQ9kwyOj0rHUCwHMMoC7nmuSVnEyO7v70+rf3NrtWEs9qBcCmGUAJNr7nVi7+UBa7RNvTD2QJUM9ZnNO1QZrFcCWrqijqY+taU+rTX0gs6EeCGCOAayom/rizekBLFU//Tx1m2pDPRDAHANI/erZvhhnqm/snHogs6EeCGCOAahQkQYmI4BqfYUAqhEAAsgJDUxmCEBfFc37AHT+gUaJGwLQ+SdK3k9dEcALqo1mGXSnZ+vl+yp2/qqzcg/ADqF443FdtqObSwNkPjfKQ9qL6YZqQwwEoN4UAwG4R0w3VBtiIAD1phgIwD1iuqHaEAMBqDfFQADuEdMN1YYYCEC9KQYCcI+YbhR6gzHVphh5Er1XphuF5aGIewIIHWa6YZS3P63aGCNPuscbLGc6YniDHlodhd7Q2Pxb9cEYvTdaaKp9BgAAAAAAAAAAAABMK/4GZVtWeofJQlAAAAAASUVORK5CYII='
+    Excel = 'iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAAsTAAALEwEAmpwYAAAEJUlEQVR4nO2dXUhTYRzGz7Wtglk7SlEEoW5edBE1s49D0ZxFVrqi6JNAV3jnjILMWRhRiagVXmQRRF/0TfQpFGxawUyptKKyyIq+E/rUTbc3zirbm66W5+j/1J4fPDe+f2+e3znvOXthTBAAAAAAAAAAAAAAAOhDDGXzZxvK59UZym0+Q8U81h8xuov6JUkupzfJXeRJrCnMELSIWJGV0V+lGwgEcDJqCjMFrWGosF2PFgFGl7NO0BpDK2zeaBGQ5HJ6Ba1BUb6B6g5wFzFBa0AAMRBADAQQAwHEQAAxEEAMBBADAcRAADEQQAwE9IKY/PFLdXnmRp3D3KlzpDDS5KewQWsnMf3mmdEhICYvZRl56Y6e8zcS/lkB3658+rJ1PWV1KtMVWQKRJP5oDkmUC9DCtuMIvx3pNlgiSvyxHJKoIEADRTt+EwiAgHgIsEAABORAgA4CICCeUoCxeA777G1joRyuvxB2fsiaKexJ60tufvPF3RCg5A7YUr2HK9Qf8LOUkiU9zjrPVHKzD988DUqBAAUChq6VWEvrC67YkzcvdZsbXmBhrZ/fc3O2Kge2IKUC5Czft54rNhAIMKlsBTez03WYmznaUI1ngFoC5Lib67mCz9+u7Vozbcpk7R2+rrUPbZ9YwsYMCFBTwLhti1iHv5OTMG17dnDtSEM19/fVJ0p7Vz4E/D5VV45zRV++52GppUuDD+YfNDy9ywbLp5oQoL6AEYXWbg/aR2+fcW9I0i/PBghQUYAcx/ESFo5dtceUlQ8Bf468vTQ+f9Ct/Fcf3rFhBdMhoK8FyJ8LQredUAHDCyyKBYhpJn8k0VdmkoRcQPnl/WG3oL3XTikXYDVFFH1lFklIBUwsXca9ijY9b2aex43cB7S0nasgoC8EyHu//IoZiq0qP1h4KPdftbDYNZMhQG0B605v54q++uhG19qFO7XcWvH5XRCgpgBT8Vz2qf0LV/L0HfaudXPJYu7DWHuHj43duhAC1BIgn/uEcrbJ3W3mQN05bqamuYENzJ8AAUoFZB/YwBXb6fcHz4V6ukvaQw7kZFYeKoYAJQLko4fXH1u5Uvd7zoSd3+E6xM3KxxajnDMgoLcCft1WvJ0+lrwpK+z8yMJ09r7tI/c/B6+fg4DeCqCICAEQoIcAEwRAQBYEiBAAAXr1BWj4CxoOcxQI0PBXlAbljv//BQzIMy+hLloXJrELxryNsxpbIsno3KkkUSzgpwTzLW1sR+bglR+7YAyLSzdFnES7RBJBa/xNaXEqBgK+AwHEQAAxEEAMBBADAcRAADEQQAwEEAMBxEAAMRBAjGg1eqNFQIJd0t4POIhWY120CEi0Sx5Ba4hpybOiRUCCXZoraBExPTlDtBo9celG3/8mIMEu+eQrPylbmkXdMwAAAAAAAAAAAAAQNMVXGgzT6VwfvCAAAAAASUVORK5CYII='
+    PowerPoint = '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'
+    Outlook = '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'
+    Access = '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'
+    Publisher = 'iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAAsTAAALEwEAmpwYAAADEklEQVR4nO3dzUtUURjH8acW+S+0jMDbLoh2LaL2vVBLK+dOc8dctKioVCwa5ghm5Ri4MGjVC1mRiUQIpbtmrJykNANn2rZw01A44IxXnrgjShe0Rr3ec86c3xeejRyY4flc7oyLmSFCCCGEEEIIIYQQQmgLst7lj9enZ7L16VzZyuRYp/Ges/fc94zlj5GOeU9c9hKtoDDGZk6SblnpmU81A5DJjZNu1adzpZoBSOdKpFuyl2YFPKRbshdmAUD+0iwA1M6QbtUcgO2sNS5FnCmKxk6TShkEwCujEoKRAJHYJKmSkQC245IqGQrApEqyF2YBQP7SLADUzlCoAJGzZyrvbb0XlWofeKsm2sR1F9t458NBQwAanUbpS7dXH5kI4QEsXfms4tRdajUAQIXbjr3GRJuMAGCVxwIAAAgAOQAAwAGABQAAkGyAoYnPXE2zv37zy+wEH+66AwAZAH/XOzLK26NxAMgC8EoOvQLAVgBcePKUd19pW5l9N5KVvxWKRd+50sIC77rcAoCgARru3V/13P6E4LLr+s62PH8BgLAAvBmenPKdfZx5D4AwAXpHRn1nn30YB0CYAG++TvvOdr0eBkBYAAc6OtldXPSdPXTz9roBqK9fzugC0D4wWHnBXZ6Dnbf42sAgz83P+85l8t9520b+FwDAvwGqqVAsstXavv7lA2DzAPnZWd57PbGx5QPg/wDerebnXNE3PwoFfjv9jZsfPOIdTvPGlw+Azb0LoiAGAAAgAPQDAAAOAAgAACAA9JsNEPr0AQAANgAYAABgAPQBAAC2UR/QiDOJHjkTGoDCH1Gic+cNAPC+cEL2ou01piVhAMAygvfFEyrcjqLxpSv/qsTlhw4QRDKXJQAAAOnJXpgAgPylCQCYBuCSMpkJ8IWUyUiAWAMpkzkAbuXKjzinSKlkL0wEPNole2ECAPKXJgBQO6NdoqckfWkisNHvBxxIpLIKLI4DmWSPfj9hQh2po9IXJwKaju4TpGUegnf1JFNl/a76VJlE6iMl7x6RvUaEEEIIIYQQQgghRFr2B9p7d2+bla9AAAAAAElFTkSuQmCC'
+    OneNote = 'iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAAsTAAALEwEAmpwYAAADLElEQVR4nO3dz0vTcRzH8e8/ofYDomApde2U14gu/qhcnXQQ+c3IXNSp8NCIPFanIIhQ59DQkqBl37JOGYGTys1PdLCZuYGIBqGQP7a941M4FVIhv5/v+517PeF1aKaH92OOCMYsCyGEEEIIIYQQQgghg41coioVpJgK0qIKEkmc40//22rSC44/NfjiZKrSkliiiSq5j6tMAqxa36n0CUtaI0EaKhSA5/5UzJKWaqKFQgFwatILlrS4D6u8BPCnyZIW92EVAPiPqwAgfw4ACAAm4j6sAgD/cRUA5M8BAAHARNyHVQDgP64CgPw5kgDsovY6u7gjYZeEM3ZJB3GuYUeErpU+pUdVycIAqC8KB7iPbq8zkwhiAP488/mPbf9l+jfBFEB7eTLnxrYOIOBlx97g5cgUQLh8zJW5AMB/aHuDAQAABIAgAABQDgACAACIFWBCfafVTY7+oAt7Ojf9vlxu5Xv0zwCASwC66O04ADgBsks5unEkCgAuAF3y/TQ17IoAgAtA19UcA4CXAPqonwcm83+en1uiq4d6AeAlQPPhJ7T4M5N/LPE6DQAvAfRjvS0f1rwU3T//BgBeAjTsjtB4fCb/+OzMPF052AMArwD0Wo71UTazcuW3D0cB4CWAXv+9T2teiu6cfiUaIFT6MevGxAA07u2iqa+z+a9Pf5uli/u6BAMMuzIxAHq3avrXHNu5qwDgJYDeu55k/u9kMzm6efQZALwEuHyg+/e/hJYbj88AwEsAvQeNA7ReEwAwD6A3/DIFAE4A/f9C83NLAOAC0Ou+PgQAToBzOyP0JTYFALcAOKYAAIAQAAgAABgGgAIAAELuAxTmGzRCYgAkv0WpLLr9Ac4Wd9RyH9peZ73VY8YAzvg6x93YlgGWEepLwnExb1Mti9LjarNvUw3sb3NllrRMHk0BYPO4D6sAwH9cBQD5CwCAAGAi7sMqAPAfVwFA/gIAIACYiPuwCgD8x1UAkL/AtgX4Tz7AIeAGgK9V5Ac4xAoFoM7XNmhJKxGkikIBqC1tPW6J/SSlJhqU/DFWW3jWL+pnfp2vvYL7zgghhBBCCCGEEELIEtUvbiP0KhCnTo0AAAAASUVORK5CYII='
+    SkypeForBusiness = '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'
+    Project = 'iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAAsTAAALEwEAmpwYAAADPElEQVR4nO2d30uTURyHzz/kG3uhPOmMbNJ70w/sh1CYFeFJJ/UX7A2iq6hNCuy3KZVQzeuovQaWSOYWQl5EFFQI3QgGjtJN7cQ0pRcaTvdu33OOnwc+N3Iu5vPM7cIzxhgAAAAAAAAAAAAAAGVw1oseFF40I1LRvPCiUqmllh9Tpj3VcYCZSOEXI5fslRqj8xAzDZHqfEcu1itt7V5nmpmG8KI5arGi9OWYaSggVW5kzDSohQoEoJcqEECfMdOgFioQgF6qQAB9xkyDWqhAAHqpAgH0GTMNaqECAeilCtMC7EiET9TGw5O18fpFnghL6u3uaZJHk8e3RgAer2+jFs6LLIgITHUKz3xq0bzYX8KNpq0QQI2XHV5kxgegFswRgF4yRwB1JxAAASoKtWC+ziL9TqWXj/Q7mcZ+h+YeEbVgTh9gbU33nerfI9qokNefR2QpzPyckcOfXsmu5HltAuzpc9LGBPiX5MSgrOvepUGAvTkjAxToHetTPkBh2gXoHr4uD/e2rK3t0enln2Xns75z+cW8bL53BAGCDnDh2cX/njs1cEYuLC34zvaM3ESAagUo7M2XMd/Z5x9eIEA1AyQnBn1nhz6+RIBqBnj7ddx39mF6AAGqFaD9cYdc+r3kOxt9eg4Bgg5wa/TO8hvu6jqedMnbo3flr/yc79zk90m5M9GAAEEHKIXsfFa29B3bsHwECCDA1I8p2frg5KbkI0AJAQovNbNzs75NZ6fl+Le0vDx0VTZca9y0fAQo4004qEUQAAEqCgI4CMARAAEiCBBGAARw1A9Q7UUQAAEqCrVgvs4s11ZqNW4ob7l2piYWCuYeEbVgrlkA32Kh8u8RUQvmOgdw7fLvEVEL5joHiNk5sz+gEVc8gGtLoz+itONK3ZYI0EotmheZfWm7+QFWI9Qm6t8r8XIUX3nm6yA/sAAUWArIQwBX/zFdsRSQhwCu/mO6YikgDwFc/cd0xVJAHgK4+o/piqWAPARw9R/TFUsBeQjg6j+mK1bMzlHLU+IfMlRYrp0hF1j+9P2KFMsN7VdAYFnb5trNTGeslQjpv1c9pA4rPNaamD1uxex91P4AAAAAAAAAAAAAAFOKP0ELw00tszemAAAAAElFTkSuQmCC'
+    Visio = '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'
 }
+$logoCache = @{}
 
-# Project mark (same as assets/icons/installer.svg): orange tile, arrow landing in a tray.
-function New-InstallerMark {
-    param([int]$Size = 50)
+# Returns the logo for a tag (Office, Word, ...) scaled to Size px with high-quality resampling.
+function New-AppLogo {
+    param([string]$Tag, [int]$Size = 34, [int]$Alpha = 255)
+    $key = "$Tag|$Size|$Alpha"
+    if ($logoCache.ContainsKey($key)) { return $logoCache[$key] }
+    $ms = New-Object System.IO.MemoryStream(, [Convert]::FromBase64String($logoData[$Tag]))
+    $src = [System.Drawing.Image]::FromStream($ms)
     $bmp = New-Object System.Drawing.Bitmap($Size, $Size)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
     try {
-        $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
-        $g.ScaleTransform([float]($Size / 48), [float]($Size / 48))
-        $p = New-RoundedPath 44 44 10 2 2
-        $b = New-Object System.Drawing.SolidBrush($th.Accent); $g.FillPath($b, $p); $b.Dispose(); $p.Dispose()
-        $pen = New-Object System.Drawing.Pen([System.Drawing.Color]::White, 4)
-        $pen.StartCap = 'Round'; $pen.EndCap = 'Round'; $pen.LineJoin = 'Round'
-        $pt = { param([float]$x, [float]$y) New-Object System.Drawing.PointF($x, $y) }
-        $g.DrawLine($pen, (& $pt 24 10), (& $pt 24 27))
-        $g.DrawLines($pen, [System.Drawing.PointF[]]@((& $pt 16.5 19.5), (& $pt 24 27), (& $pt 31.5 19.5)))
-        $g.DrawLines($pen, [System.Drawing.PointF[]]@((& $pt 12 29), (& $pt 12 34), (& $pt 15 37), (& $pt 33 37), (& $pt 36 34), (& $pt 36 29)))
-        $pen.Dispose()
-    } finally { $g.Dispose() }
+        $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+        $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+        $ia = New-Object System.Drawing.Imaging.ImageAttributes
+        if ($Alpha -lt 255) {
+            $cm = New-Object System.Drawing.Imaging.ColorMatrix
+            $cm.Matrix33 = [float]($Alpha / 255)
+            $ia.SetColorMatrix($cm)
+        }
+        $g.DrawImage($src, (New-Object System.Drawing.Rectangle(0, 0, $Size, $Size)), 0, 0, $src.Width, $src.Height, [System.Drawing.GraphicsUnit]::Pixel, $ia)
+        $ia.Dispose()
+    } finally { $g.Dispose(); $src.Dispose(); $ms.Dispose() }
+    $logoCache[$key] = $bmp
     return $bmp
 }
 
@@ -407,8 +354,13 @@ function Show-PrepDialog {
     $f.TopMost = $true
     $f.Font = New-Object System.Drawing.Font('Segoe UI', 9)
 
-    [void](New-Label $f 24 24 410 24 "$([char]0x25B8) Preparing Office Deployment Tool..." 10 'Bold')
-    $status = New-Label $f 24 54 410 20 'Starting...' 9 'Regular' $th.Dim
+    $pl = New-Object System.Windows.Forms.PictureBox
+    $pl.Image = New-AppLogo 'Office' 44
+    $pl.Location = New-Object System.Drawing.Point(24, 22)
+    $pl.Size = New-Object System.Drawing.Size(44, 44)
+    $f.Controls.Add($pl)
+    [void](New-Label $f 80 22 360 24 'Preparing Office Deployment Tool...' 10 'Bold')
+    $status = New-Label $f 80 48 360 20 'Starting...' 9 'Regular' $th.Dim
     $pb = New-Object System.Windows.Forms.ProgressBar
     $pb.Location = New-Object System.Drawing.Point(24, 88)
     $pb.Size = New-Object System.Drawing.Size(410, 22)
@@ -486,16 +438,23 @@ function Show-MainForm {
     $hd.Location = New-Object System.Drawing.Point(0, 0)
     $hd.Size = New-Object System.Drawing.Size($FW, 92)
     $hd.BackColor = $th.Head
+    $hd.Add_Paint({
+        param($s, $e)
+        $r = $s.ClientRectangle
+        $gb = New-Object System.Drawing.Drawing2D.LinearGradientBrush($r, $th.Head, $th.Head2, [System.Drawing.Drawing2D.LinearGradientMode]::Horizontal)
+        $e.Graphics.FillRectangle($gb, $r); $gb.Dispose()
+    })
     $f.Controls.Add($hd)
 
     $logo = New-Object System.Windows.Forms.PictureBox
-    $logo.Image = New-InstallerMark 52
-    $logo.Location = New-Object System.Drawing.Point($M, 20)
-    $logo.Size = New-Object System.Drawing.Size(52, 52)
+    $logo.Image = New-AppLogo 'Office' 56
+    $logo.BackColor = [System.Drawing.Color]::Transparent
+    $logo.Location = New-Object System.Drawing.Point($M, 18)
+    $logo.Size = New-Object System.Drawing.Size(56, 56)
     $hd.Controls.Add($logo)
 
-    [void](New-Label $hd ($M + 66) 16 560 34 'Microsoft Office Installer' 17 'Bold' ([System.Drawing.Color]::White))
-    [void](New-Label $hd ($M + 68) 52 640 20 'Office LTSC and Professional Plus, straight from Microsoft. Installs only; no activation.' 9 'Regular' $th.HeadDim)
+    [void](New-Label $hd ($M + 70) 16 560 34 'Microsoft Office Installer' 17 'Bold' ([System.Drawing.Color]::White))
+    [void](New-Label $hd ($M + 72) 52 640 20 'Office LTSC and Professional Plus, straight from Microsoft. Installs only; no activation.' 9 'Regular' $th.HeadDim)
     $badge = New-Label $hd ($FW - $M - 124) 16 124 26 "Windows $arch-bit" 8.5 'Bold' ([System.Drawing.Color]::White)
     $badge.TextAlign = 'MiddleCenter'; $badge.BackColor = $th.Badge
 
@@ -544,41 +503,54 @@ function Show-MainForm {
     # 1. Version
     New-StepTitle $y '1' 'Choose the version'
     $y += 28
-    # One button per version (a themed DropDownList keeps the system border and arrow in dark mode).
+    # One card per version: the year large, the edition below, a badge on the chosen one.
     $vp = New-Object System.Windows.Forms.Panel
     $vp.Location = New-Object System.Drawing.Point($M, $y)
-    $vp.Size = New-Object System.Drawing.Size($GW, 60)
+    $vp.Size = New-Object System.Drawing.Size($GW, 72)
     $vp.BackColor = $th.Panel
     $f.Controls.Add($vp)
     $vCols = $versions.Count; $vGap = 10; $vPad = 12
     $vBw = [Math]::Floor(($GW - 2 * $vPad - ($vCols - 1) * $vGap) / $vCols)
+    $yearFont = New-Object System.Drawing.Font('Segoe UI Semibold', 17)
+    $edFont   = New-Object System.Drawing.Font($fnt, 8.5)
     $verButtons = New-Object System.Collections.ArrayList
     for ($i = 0; $i -lt $vCols; $i++) {
-        $b = New-Object System.Windows.Forms.Button
+        $b = New-Object System.Windows.Forms.Panel
         $b.Tag = $i
-        $b.Text = "$($versions[$i].Label -replace 'Professional Plus ', '')`nProfessional Plus"
         $b.Location = New-Object System.Drawing.Point(($vPad + $i * ($vBw + $vGap)), 8)
-        $b.Size = New-Object System.Drawing.Size($vBw, 44)
-        $b.FlatStyle = 'Flat'
-        $b.FlatAppearance.BorderSize = 1
+        $b.Size = New-Object System.Drawing.Size($vBw, 56)
         $b.Cursor = 'Hand'
         $b.Add_Click({ $state.Ver = [int]$this.Tag; Paint-VerButtons; Update-Summary })
+        $b.Add_Paint({
+            param($s, $e)
+            $g = $e.Graphics
+            $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+            $v = $versions[[int]$s.Tag]
+            $on = ([int]$s.Tag -eq $state.Ver)
+            $w = $s.ClientSize.Width; $h = $s.ClientSize.Height
+            $pen = New-Object System.Drawing.Pen($(if ($on) { $th.CardOnBd } else { $th.CardBd }), $(if ($on) { 2 } else { 1 }))
+            $g.DrawRectangle($pen, 0, 0, $w - 1, $h - 1); $pen.Dispose()
+            $year = ($v.Label -split ' ')[-1]
+            $ed = ($v.Label -replace ' \d{4}$', '') -replace '^Office ', ''
+            [System.Windows.Forms.TextRenderer]::DrawText($g, $year, $yearFont, (New-Object System.Drawing.Point(12, 1)), $(if ($on) { $th.Accent } else { $th.Text }))
+            [System.Windows.Forms.TextRenderer]::DrawText($g, $ed, $edFont, (New-Object System.Drawing.Point(14, 36)), $th.Dim)
+            if ($on) {
+                $br = New-Object System.Drawing.SolidBrush($th.Accent); $g.FillEllipse($br, $w - 26, 8, 16, 16); $br.Dispose()
+                $cp = New-Object System.Drawing.Pen([System.Drawing.Color]::White, 2)
+                $g.DrawLines($cp, [System.Drawing.Point[]]@((New-Object System.Drawing.Point(($w - 22), 16)), (New-Object System.Drawing.Point(($w - 19), 19)), (New-Object System.Drawing.Point(($w - 14), 13)))); $cp.Dispose()
+            }
+        })
         $vp.Controls.Add($b)
         [void]$verButtons.Add($b)
     }
-    $vFont   = New-Object System.Drawing.Font($fnt, 9)
-    $vFontOn = New-Object System.Drawing.Font($fnt, 9, [System.Drawing.FontStyle]::Bold)
     function Paint-VerButtons {
         foreach ($b in $verButtons) {
-            $on = ([int]$b.Tag -eq $state.Ver)
-            $b.BackColor = if ($on) { $th.CardOn } else { $th.Panel }
-            $b.ForeColor = if ($on) { $th.Text } else { $th.Dim }
-            $b.FlatAppearance.BorderColor = if ($on) { $th.CardOnBd } else { $th.CardBd }
-            $b.Font = if ($on) { $vFontOn } else { $vFont }
+            $b.BackColor = if ([int]$b.Tag -eq $state.Ver) { $th.CardOn } else { $th.Panel }
+            $b.Invalidate()
         }
     }
     Paint-VerButtons
-    $y += 60 + 20
+    $y += 72 + 20
 
     # 2. Language
     New-StepTitle $y '2' 'Choose the language'
@@ -658,11 +630,21 @@ function Show-MainForm {
         # Border in the app's own color when selected, grey otherwise.
         $card.Add_Paint({
             param($s, $e)
+            $g = $e.Graphics
+            $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
             $on = $cards[[string]$s.Tag].Check.Checked
-            $col = if ($on) { $appColors[[string]$s.Tag].D } else { $th.CardBd }
-            $pen = New-Object System.Drawing.Pen($col, $(if ($on) { 2 } else { 1 }))
-            $e.Graphics.DrawRectangle($pen, 0, 0, $s.ClientSize.Width - 1, $s.ClientSize.Height - 1)
-            $pen.Dispose()
+            $ac = $appColors[[string]$s.Tag].D
+            $w = $s.ClientSize.Width; $by = $s.ClientSize.Height - 24
+            $pen = New-Object System.Drawing.Pen($(if ($on) { $ac } else { $th.CardBd }), $(if ($on) { 2 } else { 1 }))
+            $g.DrawRectangle($pen, 0, 0, $w - 1, $s.ClientSize.Height - 1); $pen.Dispose()
+            # Selection badge: filled circle with a tick in the app colour, or an empty ring.
+            if ($on) {
+                $br = New-Object System.Drawing.SolidBrush($ac); $g.FillEllipse($br, $w - 24, $by, 16, 16); $br.Dispose()
+                $cp = New-Object System.Drawing.Pen([System.Drawing.Color]::White, 2)
+                $g.DrawLines($cp, [System.Drawing.Point[]]@((New-Object System.Drawing.Point(($w - 20), ($by + 8))), (New-Object System.Drawing.Point(($w - 17), ($by + 11))), (New-Object System.Drawing.Point(($w - 12), ($by + 5))))); $cp.Dispose()
+            } else {
+                $rp = New-Object System.Drawing.Pen($th.CardBd, 1.5); $g.DrawEllipse($rp, $w - 24, $by, 16, 16); $rp.Dispose()
+            }
         })
         $ap.Controls.Add($card)
 
@@ -673,14 +655,17 @@ function Show-MainForm {
         $card.Controls.Add($strip)
 
         $pic = New-Object System.Windows.Forms.PictureBox
-        $pic.Image = New-AppLogo $a.I 38
-        $pic.Location = New-Object System.Drawing.Point(11, 12)
-        $pic.Size = New-Object System.Drawing.Size(38, 38)
+        $pic.Image = New-AppLogo $a.I 36
+        $pic.BackColor = [System.Drawing.Color]::Transparent
+        $pic.Location = New-Object System.Drawing.Point(12, 13)
+        $pic.Size = New-Object System.Drawing.Size(36, 36)
         $pic.Tag = $a.I
         $card.Controls.Add($pic)
 
-        $lbl = New-Label $card 53 9 ($bw - 55) 20 $a.D 8.5 'Bold'
+        $lbl = New-Label $card 54 12 ($bw - 58) 18 $a.D 8.5 'Bold'
         $lbl.Tag = $a.I
+        $sub = New-Label $card 54 31 ($bw - 76) 16 $a.S 7.5 'Regular' $th.Dim
+        $sub.Tag = $a.I
 
         $c = New-Object System.Windows.Forms.CheckBox
         $c.Tag = $a.I
@@ -688,13 +673,14 @@ function Show-MainForm {
         $c.Size = New-Object System.Drawing.Size(20, 20)
         $c.Checked = if ($state.ContainsKey('Picked')) { $state.Picked -contains $a.I } else { $a.C }
         $c.BackColor = [System.Drawing.Color]::Transparent
+        $c.Visible = $false   # state holder; the card paints its own badge
         $card.Controls.Add($c)
         [void]$checks.Add($c)
         $cards[$a.I] = @{ Check = $c; Card = $card; Strip = $strip }
 
         $toggle = { $chk = $cards[[string]$this.Tag].Check; $chk.Checked = -not $chk.Checked }
         $strip.Tag = $a.I; $strip.Cursor = 'Hand'
-        $card.Add_Click($toggle); $pic.Add_Click($toggle); $lbl.Add_Click($toggle); $strip.Add_Click($toggle)
+        $card.Add_Click($toggle); $pic.Add_Click($toggle); $lbl.Add_Click($toggle); $sub.Add_Click($toggle); $strip.Add_Click($toggle)
         $c.Add_CheckedChanged({
             if (-not $state.Updating) {
                 $all = $true; foreach ($x in $checks) { if (-not $x.Checked) { $all = $false; break } }
@@ -825,7 +811,7 @@ function Show-MainForm {
     $bc.Cursor = 'Hand'
     $f.Controls.Add($bc)
 
-    $by = New-Label $f $M ($y + 50) $GW 18 "Microsoft Office Installer  $([char]0x00B7)  by Matthew Garay" 8.5 'Regular' $th.Dim
+    $by = New-Label $f $M ($y + 50) $GW 18 "Microsoft Office Installer 2.1  $([char]0x00B7)  by Matthew Garay  $([char]0x00B7)  github.com/Matthew-Garay" 8.5 'Regular' $th.Dim
     $by.TextAlign = 'MiddleCenter'
     $f.ClientSize = New-Object System.Drawing.Size($FW, ($y + 80))
 

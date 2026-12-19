@@ -6,83 +6,72 @@
 <title>Microsoft Office Installer</title>
 <meta name="description" content="Microsoft Office Installer (LTSC 2024, 2021, 2019 and 2016) for Windows via a single PowerShell command. Includes GUI and CLI interfaces. Zero external dependencies.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#012456">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Microsoft Office Installer">
 <meta property="og:description" content="Install Microsoft Office (LTSC 2024, 2021, 2019 and 2016) on Windows with one PowerShell command. GUI and CLI editions. Zero external dependencies.">
 <meta property="og:url" content="https://matthew-garay.github.io/Microsoft-Office-Installer/">
-<meta property="og:image" content="https://matthew-garay.github.io/Microsoft-Office-Installer/assets/social-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Microsoft Office Installer: LTSC 2024, 2021, 2019 and 2016 for Windows">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://matthew-garay.github.io/Microsoft-Office-Installer/assets/social-card.png">
+<meta property="og:image" content="https://matthew-garay.github.io/Microsoft-Office-Installer/assets/favicon.png">
+<meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://matthew-garay.github.io/Microsoft-Office-Installer/">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon.png">
 <link rel="apple-touch-icon" sizes="96x96" href="assets/favicon.png">
 <style>
 :root {
-  --paper: #eef1f5; --sheet: #ffffff; --ink: #1b2333; --ink-soft: #566176;
-  --line: #cfd6e0; --line-strong: #9aa6b8;
-  --office: #d83b01; --office-deep: #a52d00; --office-tint: #fdeee7;
+  --bg: #f6f8fa; --bg-elev: #ffffff; --bg-elev-hover: #f0f3f6;
+  --border: #d0d7de; --border-hover: #afb8c1;
+  --text: #1f2328; --text-dim: #656d76;
+  --accent: #0969da; --accent-dim: rgba(9, 105, 218, 0.12);
+  --success: #1a7f37; --success-dim: rgba(26, 127, 55, 0.1);
+  --radius: 8px; --font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, SFMono-Regular, monospace;
+  /* PowerShell console */
   --ps: #012456; --ps-bar: #0b1d3d; --ps-text: #eeedf0; --ps-yellow: #f2e28c; --ps-cyan: #8fd3fe; --ps-dim: #7f93b5;
-  --ok: #107c10;
-  --display: Bahnschrift, "DIN Alternate", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-  --text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  --mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, Menlo, monospace;
+  --office: #d83b01; --office-deep: #a52d00;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-a { color: var(--office-deep); text-underline-offset: 3px; }
-a:hover { color: var(--office); }
-:focus-visible { outline: 3px solid var(--office); outline-offset: 2px; }
-img { display: block; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 32px; border-bottom: 1px solid var(--border); background: var(--bg-elev); }
+.marca { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.marca img { width: 24px; height: 24px; }
+.marca span span { color: var(--text-dim); font-weight: 400; }
+.lang-btn { background: transparent; border: 1px solid var(--border); color: var(--text); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: var(--radius); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s; }
+.lang-btn:hover { border-color: var(--border-hover); background: var(--bg-elev-hover); }
 
-/* Nav */
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(16px, 4vw, 40px); background: var(--sheet); border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: 10px; font: 600 16px/1.2 var(--display); letter-spacing: .01em; }
-.brand img { width: 28px; height: 28px; }
-.brand small { font: 400 14px var(--text); color: var(--ink-soft); }
-.lang-btn { background: var(--sheet); border: 1px solid var(--line); color: var(--ink); font: 600 13px var(--text); padding: 7px 12px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-.lang-btn:hover { border-color: var(--line-strong); }
-
-/* Flags */
-.mini-flag { display: inline-block; width: 22px; height: 15px; border-radius: 2px; border: 1px solid rgba(0,0,0,.2); position: relative; overflow: hidden; }
+/* Detailed CSS flags */
+.mini-flag { display: inline-block; width: 22px; height: 15px; border-radius: 2px; vertical-align: -2px; border: 1px solid rgba(0,0,0,0.2); position: relative; overflow: hidden; background-repeat: no-repeat; }
 .flag-us { background: repeating-linear-gradient(180deg, #b22234 0 7.69%, #fff 7.69% 15.38%); }
-.flag-us::after { content: ""; position: absolute; inset: 0 55% 46% 0; background: #3c3b6e; }
+.flag-us::after { content: ""; position: absolute; top: 0; left: 0; width: 45%; height: 53.84%; background-color: #3c3b6e; }
 .flag-mx { background: linear-gradient(90deg, #006847 33.3%, #fff 33.3% 66.6%, #ce1126 66.6%); }
-.flag-mx::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 5px; height: 5px; background: #8b5a2b; border-radius: 50%; }
+.flag-mx::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 5px; height: 5px; background: #8b5a2b; border-radius: 50%; box-shadow: 0 0 0 1px #006847; }
 .flag-fr { background: linear-gradient(90deg, #002395 33.3%, #fff 33.3% 66.6%, #ed2939 66.6%); }
 .flag-de { background: linear-gradient(180deg, #000 33.3%, #dd0000 33.3% 66.6%, #ffcc00 66.6%); }
 
-/* Layout */
-.content { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: clamp(36px, 6vw, 72px) clamp(16px, 4vw, 40px) 88px; }
+.content { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 50px 32px 80px; }
+.cabecera { text-align: center; margin-bottom: 40px; }
+.logo-office { width: 64px; height: 64px; margin: 0 auto 14px; display: block; }
+h1 { font-size: 38px; font-weight: 700; margin-bottom: 12px; }
+h1 span { color: var(--text-dim); }
+.subtitle { color: var(--text-dim); font-size: 15px; max-width: 640px; margin: 0 auto 20px; line-height: 1.5; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 100px; border: 1px solid var(--border); color: var(--text-dim); background: var(--bg-elev); }
+.badge-version { border-color: var(--accent-dim); background: var(--accent-dim); color: var(--accent); }
+.badge-so { border-color: var(--success-dim); background: var(--success-dim); color: var(--success); }
 
-/* Header */
-.page-header > * { min-width: 0; }
-.page-header { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-items: center; margin-bottom: 36px; }
-.logo-office { width: 76px; height: 76px; grid-row: span 2; }
-h1 { font: 700 clamp(34px, 6vw, 58px)/1 var(--display); letter-spacing: -.01em; }
-.subtitle { grid-column: 1 / -1; color: var(--ink-soft); font-size: 17px; max-width: 62ch; margin-top: 18px; }
-.badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.page-header .badge-row { grid-column: 2; }
-.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 4px; border: 1px solid var(--line); color: var(--ink-soft); background: var(--sheet); }
-.badge-so { color: var(--ok); border-color: #b5d8b5; background: #eef7ee; }
-.badge-so::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-
-/* Console: the command lives in a PowerShell window */
+/* PowerShell console: the command lives in a PowerShell-style window */
 .console { background: var(--ps); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 0 #00163a, 0 18px 40px -18px rgba(1, 36, 86, .55); }
 .console-bar { display: flex; align-items: flex-end; gap: 2px; padding: 8px 8px 0; background: var(--ps-bar); }
 .tabs { display: flex; gap: 2px; flex: 1; min-width: 0; }
-.tab { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 0; color: var(--ps-dim); font: 600 13px var(--text); padding: 9px 16px; border-radius: 7px 7px 0 0; cursor: pointer; white-space: nowrap; }
+.tab { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 0; color: var(--ps-dim); font: 600 13px var(--font); padding: 9px 16px; border-radius: 7px 7px 0 0; cursor: pointer; white-space: nowrap; }
 .tab::before { content: ">_"; font: 700 11px var(--mono); color: inherit; }
 .tab:hover { color: var(--ps-text); }
 .tab.active { background: var(--ps); color: var(--ps-text); }
 .tab.active::before { color: var(--ps-yellow); }
-.copy-btn { align-self: center; margin: 0 4px 6px; background: var(--office); border: 0; color: #fff; font: 600 13px var(--text); padding: 8px 18px; border-radius: 6px; cursor: pointer; }
+.copy-btn { align-self: center; margin: 0 4px 6px; background: var(--office); border: 0; color: #fff; font: 600 13px var(--font); padding: 8px 18px; border-radius: 6px; cursor: pointer; }
 .copy-btn:hover { background: var(--office-deep); }
-.copy-btn.copied-state { background: var(--ok); }
+.copy-btn.copied-state { background: var(--success); }
 .console-body { white-space: nowrap; padding: 22px 22px 26px; font: 14px/1.7 var(--mono); color: var(--ps-text); overflow-x: auto; }
 .console-body .ps { color: var(--ps-dim); }
 .command-box { display: inline; white-space: pre; }
@@ -90,126 +79,101 @@ h1 { font: 700 clamp(34px, 6vw, 58px)/1 var(--display); letter-spacing: -.01em; 
 .command-box .u { color: var(--ps-cyan); }
 .cursor { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; background: var(--ps-text); animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.console-note { margin-top: 10px; font-size: 14px; color: var(--ink-soft); }
+.console-note { margin-top: 10px; font-size: 13px; color: var(--text-dim); }
 
-/* Sections */
-.section { margin-top: 64px; }
-h2 { font: 600 24px/1.25 var(--display); margin-bottom: 18px; }
+.section { margin-top: 36px; }
+h2 { font-size: 18px; font-weight: 600; margin-bottom: 14px; }
+.note { margin-top: 10px; font-size: 13px; color: var(--text-dim); }
 
-.versions { display: flex; flex-wrap: wrap; gap: 10px; }
-.version { display: flex; flex-direction: column; background: var(--sheet); border: 1px solid var(--line); border-top: 4px solid var(--office); border-radius: 6px; padding: 10px 16px 12px; min-width: 150px; }
-.version b { font: 700 26px/1.1 var(--display); }
-.version span { font-size: 13px; color: var(--ink-soft); }
+.grid-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.info-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; font-size: 13px; }
+.info-card b { display: block; font-size: 13px; color: var(--text); margin-bottom: 6px; }
+.info-card span { color: var(--text-dim); line-height: 1.5; display: block; }
+.info-card code { display: block; background: var(--bg); padding: 8px; border-radius: 4px; font-family: var(--mono); font-size: 12px; margin-top: 6px; border: 1px solid var(--border); overflow-wrap: anywhere; }
 
-/* Steps: a real sequence, so numbered */
-.steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; }
-.step { counter-increment: step; padding: 20px 22px 22px; border-left: 1px solid var(--line); }
-.step:first-child { border-left: 0; }
-.step::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 12px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 15px var(--display); }
-.step b { display: block; font-size: 16px; margin-bottom: 4px; }
-.step span { color: var(--ink-soft); font-size: 15px; display: block; }
-.step code { display: block; margin-top: 10px; padding: 8px 10px; border-radius: 4px; background: var(--ps); color: var(--ps-text); font: 12.5px/1.5 var(--mono); overflow-wrap: anywhere; }
-@media (max-width: 820px) { .step { border-left: 0; border-top: 1px solid var(--line); } .step:first-child { border-top: 0; } }
-
-/* Apps */
-.grid-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 10px; }
-.app-item { display: flex; align-items: center; gap: 12px; min-width: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px 10px 10px; font-weight: 600; font-size: 15px; transition: transform .15s ease, border-color .15s ease; }
-.app-item img { width: 40px; height: 40px; flex: none; }
-.app-item span { min-width: 0; }
-.app-item small { display: block; font-weight: 400; font-size: 12.5px; color: var(--ink-soft); }
-.app-item:hover { transform: translateY(-2px); border-color: var(--line-strong); }
-.apps-note { margin-top: 12px; font-size: 14px; color: var(--ink-soft); }
-
-.grid-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
-.info-card { padding: 4px 0 0 18px; border-left: 3px solid var(--office); }
-.info-card b { display: block; font-size: 16px; margin-bottom: 4px; }
-.info-card span { color: var(--ink-soft); display: block; }
-
-.footer-note { padding: 28px clamp(16px, 4vw, 40px); border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 14px; background: var(--sheet); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
-
-@media (max-width: 560px) {
-  .page-header { grid-template-columns: 1fr; }
-  .logo-office { grid-row: auto; width: 60px; height: 60px; }
-  .page-header .badge-row { grid-column: 1; }
-  .brand small { display: none; }
-  .console-bar { flex-wrap: wrap; }
-  .copy-btn { flex: 1 0 100%; margin: 6px 0 8px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cursor { animation: none; }
-  .app-item { transition: none; }
-  .app-item:hover { transform: none; }
-}
+/* App grid with icons */
+.grid-apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.app-item { display: flex; align-items: center; gap: 10px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; font-size: 13px; font-weight: 500; }
+.app-item img { width: 26px; height: 26px; object-fit: contain; }
 
 /* Installer window preview */
-.win { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px -24px rgba(27, 35, 51, .4); }
-.win-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--ps-bar); color: var(--ps-text); font: 600 13px var(--text); }
-.win-bar img { width: 18px; height: 18px; }
+.win { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.win-bar { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: var(--ps); color: #fff; font-size: 13px; font-weight: 600; }
+.win-bar img { width: 20px; height: 20px; }
 .win-title { flex: 1; }
 .win-ctl { color: var(--ps-dim); letter-spacing: 14px; font-weight: 400; }
-.win-body { padding: 20px 22px 22px; display: grid; gap: 14px; }
-.win-row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; font-size: 14px; }
-.win-label { color: var(--ink-soft); font-weight: 600; }
-.win-field { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; background: var(--paper); min-width: 0; }
-.win-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
-.win-app { position: relative; display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
-.win-app img { width: 30px; height: 30px; flex: none; opacity: .4; filter: grayscale(.7); }
-.win-app.on { color: var(--ink); border-color: var(--office); background: var(--office-tint); }
+.win-body { padding: 18px; display: grid; gap: 12px; }
+.win-row { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 12px; font-size: 13px; }
+.win-label { color: var(--text-dim); font-weight: 600; }
+.win-field { border: 1px solid var(--border); border-radius: 6px; padding: 7px 12px; background: var(--bg); min-width: 0; }
+.win-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.win-app { position: relative; display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; font-weight: 600; color: var(--text-dim); }
+.win-app img { width: 24px; height: 24px; opacity: .45; filter: grayscale(.8); }
+.win-app.on { color: var(--text); border-color: var(--accent); background: var(--accent-dim); }
 .win-app.on img { opacity: 1; filter: none; }
-.win-app.on::after { content: "\2713"; position: absolute; right: 9px; top: 5px; font-size: 12px; font-weight: 700; color: var(--office-deep); }
-.win-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-.win-status { color: var(--ink-soft); font-size: 14px; }
-.win-btn { background: var(--office); color: #fff; font: 600 14px var(--text); padding: 9px 22px; border-radius: 6px; }
-
-/* App accent colour */
-.app-item { border-left: 4px solid var(--c, var(--line)); }
-
-/* Checks */
-.grid-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
-.check-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
-.check-card b { display: block; font-size: 16px; margin-bottom: 6px; }
-.check-card span { color: var(--ink-soft); font-size: 15px; display: block; }
-.check-card .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--ps); background: #e8eef8; border-radius: 4px; padding: 1px 8px; margin-bottom: 10px; }
+.win-app.on::after { content: "\2713"; position: absolute; right: 9px; font-size: 12px; font-weight: 700; color: var(--accent); }
+.win-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.win-status { color: var(--text-dim); font-size: 13px; }
+.win-btn { background: var(--office); color: #fff; font-size: 13px; font-weight: 600; padding: 7px 18px; border-radius: 6px; }
 
 /* FAQ */
-.faq { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; }
-.faq summary { cursor: pointer; padding: 16px 20px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.faq { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; }
+.faq summary { cursor: pointer; padding: 12px 16px; font-size: 14px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--office); font: 700 22px/1 var(--display); }
+.faq summary::after { content: "+"; color: var(--accent); font-weight: 700; }
 .faq[open] summary::after { content: "\2013"; }
-.faq p { padding: 0 20px 16px; color: var(--ink-soft); font-size: 15px; }
+.faq p { padding: 0 16px 14px; color: var(--text-dim); font-size: 13px; }
 
-.footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-@media (max-width: 560px) { .win-row { grid-template-columns: 1fr; gap: 4px; } }
+/* Contact */
+.contact-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.contact { display: flex; align-items: center; gap: 12px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; color: var(--text); transition: border-color .2s; }
+.contact:hover { border-color: var(--accent); text-decoration: none; }
+.contact svg { width: 28px; height: 28px; flex: none; }
+.contact b { display: block; font-size: 13px; }
+.contact span { display: block; font-size: 12px; color: var(--text-dim); overflow-wrap: anywhere; }
+
+.footer-note { text-align: center; padding: 32px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 13px; background: var(--bg-elev); }
+.footer-note .credit { display: block; margin-top: 6px; font-size: 12px; }
+@media (max-width: 560px) {
+  h1 { font-size: 28px; }
+  .nav { padding: 14px 16px; }
+  .content { padding: 36px 16px 64px; }
+  .console-bar { flex-wrap: wrap; }
+  .copy-btn { flex: 1 0 100%; margin: 6px 0 8px; }
+  .win-row { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .lang-btn, .contact { transition: none; } }
 </style>
 </head>
 <body>
 <nav class="nav">
-  <div class="brand">
-    <img src="assets/icons/installer.svg" alt="" width="28" height="28">
-    <span>Office Installer <small>by Matthew Garay</small></span>
+  <div class="marca">
+    <img src="assets/logos/office.png" alt="Office">
+    <span>Microsoft Office Installer <span>· Matthew Garay</span></span>
   </div>
-  <button class="lang-btn" id="btn-lang" onclick="toggleLanguage()" aria-label="Change language"><span class="mini-flag flag-us" id="flag-icon"></span> <span id="lbl-lang">EN</span></button>
+  <div>
+    <button class="lang-btn" id="btn-lang" onclick="toggleLanguage()" aria-label="Change language"><span class="mini-flag flag-us" id="flag-icon"></span> <span id="lbl-lang">EN</span></button>
+  </div>
 </nav>
 
 <main class="content">
-  <header class="page-header">
-    <img src="assets/icons/installer.svg" alt="Office Installer logo" class="logo-office" width="76" height="76">
-    <h1>Microsoft Office Installer</h1>
+  <header class="cabecera">
+    <img src="assets/logos/office.png" alt="Office Logo" class="logo-office">
+    <h1>Microsoft Office <span>Installer</span></h1>
+    <p class="subtitle" id="t-sub"></p>
     <div class="badge-row">
       <span class="badge badge-so" id="badge-so">Windows</span>
       <span class="badge">PowerShell 5.1+</span>
-      <span class="badge" id="t-deps">Zero dependencies</span>
+      <span class="badge" id="t-deps"></span>
     </div>
-    <p class="subtitle" id="t-sub">Install Office LTSC 2024, 2021, 2019 or 2016 on Windows with one PowerShell command. Pick the window or the console; everything downloads from Microsoft's own servers.</p>
   </header>
 
-  <section aria-labelledby="tab-gui">
+  <section>
     <div class="console">
       <div class="console-bar">
         <div class="tabs" role="tablist">
-          <button class="tab active" id="tab-gui" role="tab" aria-selected="true" onclick="switchTab('gui')">Window / GUI</button>
-          <button class="tab" id="tab-cli" role="tab" aria-selected="false" onclick="switchTab('cli')">Console / CLI</button>
+          <button class="tab active" id="tab-gui" role="tab" aria-selected="true" onclick="switchTab('gui')"></button>
+          <button class="tab" id="tab-cli" role="tab" aria-selected="false" onclick="switchTab('cli')"></button>
         </div>
         <button class="copy-btn" id="btn-copy" onclick="copyCommand()">Copy</button>
       </div>
@@ -217,116 +181,130 @@ h2 { font: 600 24px/1.25 var(--display); margin-bottom: 18px; }
         <span class="ps">PS C:\&gt; </span><code class="command-box" id="command"></code><span class="cursor" aria-hidden="true"></span>
       </div>
     </div>
-    <p class="console-note" id="t-note">Paste it into PowerShell as Administrator and press Enter.</p>
+    <p class="console-note" id="t-note"></p>
+  </section>
+
+  <section class="section">
+    <h2 id="t-vrs"></h2>
+    <div class="badge-row" style="justify-content: flex-start;">
+      <span class="badge badge-version">Office LTSC 2024</span>
+      <span class="badge badge-version">Office LTSC 2021</span>
+      <span class="badge badge-version">Office 2019</span>
+      <span class="badge badge-version">Office 2016</span>
+      <span class="badge">Professional Plus</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 id="t-inst"></h2>
+    <div class="grid-info">
+      <div class="info-card">
+        <b id="i1-t"></b>
+        <span id="i1-d"></span>
+      </div>
+      <div class="info-card">
+        <b id="i2-t"></b>
+        <span id="i2-d"></span>
+        <code>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass</code>
+      </div>
+      <div class="info-card">
+        <b id="i3-t"></b>
+        <span id="i3-d"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 id="t-pkg"></h2>
+    <div class="grid-apps">
+      <div class="app-item"><img src="assets/logos/word.png" alt="Word"> Microsoft Word</div>
+      <div class="app-item"><img src="assets/logos/excel.png" alt="Excel"> Microsoft Excel</div>
+      <div class="app-item"><img src="assets/logos/powerpoint.png" alt="PowerPoint"> Microsoft PowerPoint</div>
+      <div class="app-item"><img src="assets/logos/outlook.png" alt="Outlook"> Microsoft Outlook</div>
+      <div class="app-item"><img src="assets/logos/access.png" alt="Access"> Microsoft Access</div>
+      <div class="app-item"><img src="assets/logos/publisher.png" alt="Publisher"> Microsoft Publisher</div>
+      <div class="app-item"><img src="assets/logos/onenote.png" alt="OneNote"> Microsoft OneNote</div>
+      <div class="app-item"><img src="assets/logos/skype.png" alt="Skype"> Skype for Business</div>
+      <div class="app-item"><img src="assets/logos/project.png" alt="Project"> Microsoft Project*</div>
+      <div class="app-item"><img src="assets/logos/visio.png" alt="Visio"> Microsoft Visio*</div>
+    </div>
   </section>
 
   <section class="section" aria-labelledby="t-prev">
-    <h2 id="t-prev">What the window looks like</h2>
+    <h2 id="t-prev"></h2>
     <div class="win">
-      <div class="win-bar"><img src="assets/icons/installer.svg" alt=""><span class="win-title">Microsoft Office Installer</span><span class="win-ctl" aria-hidden="true">&#x2014;&#x2610;&#x2715;</span></div>
+      <div class="win-bar"><img src="assets/logos/office.png" alt=""><span class="win-title">Microsoft Office Installer</span><span class="win-ctl" aria-hidden="true">&#x2014;&#x2610;&#x2715;</span></div>
       <div class="win-body">
-        <div class="win-row"><span class="win-label" id="p-ed">Edition</span><span class="win-field">Office LTSC Professional Plus 2024</span></div>
-        <div class="win-row"><span class="win-label" id="p-lang">Language</span><span class="win-field" id="p-lang-val">English (en-US)</span></div>
-        <div class="win-row"><span class="win-label" id="p-apps">Apps</span><div class="win-apps">
-          <div class="win-app on"><img src="assets/icons/word.svg" alt="">Word</div>
-          <div class="win-app on"><img src="assets/icons/excel.svg" alt="">Excel</div>
-          <div class="win-app on"><img src="assets/icons/powerpoint.svg" alt="">PowerPoint</div>
-          <div class="win-app on"><img src="assets/icons/outlook.svg" alt="">Outlook</div>
-          <div class="win-app"><img src="assets/icons/access.svg" alt="">Access</div>
-          <div class="win-app"><img src="assets/icons/onenote.svg" alt="">OneNote</div>
-          <div class="win-app on"><img src="assets/icons/project.svg" alt="">Project</div>
-          <div class="win-app on"><img src="assets/icons/visio.svg" alt="">Visio</div>
+        <div class="win-row"><span class="win-label" id="p-ed"></span><span class="win-field">Office LTSC Professional Plus 2024</span></div>
+        <div class="win-row"><span class="win-label" id="p-lang"></span><span class="win-field" id="p-lang-val"></span></div>
+        <div class="win-row"><span class="win-label" id="p-apps"></span><div class="win-apps">
+          <div class="win-app on"><img src="assets/logos/word.png" alt="">Word</div>
+          <div class="win-app on"><img src="assets/logos/excel.png" alt="">Excel</div>
+          <div class="win-app on"><img src="assets/logos/powerpoint.png" alt="">PowerPoint</div>
+          <div class="win-app on"><img src="assets/logos/outlook.png" alt="">Outlook</div>
+          <div class="win-app"><img src="assets/logos/access.png" alt="">Access</div>
+          <div class="win-app"><img src="assets/logos/onenote.png" alt="">OneNote</div>
+          <div class="win-app on"><img src="assets/logos/project.png" alt="">Project</div>
+          <div class="win-app on"><img src="assets/logos/visio.png" alt="">Visio</div>
         </div></div>
-        <div class="win-foot"><span class="win-status" id="p-status">Ready to install. Office is installed without activation.</span><span class="win-btn" id="p-btn">Install</span></div>
+        <div class="win-foot"><span class="win-status" id="p-status"></span><span class="win-btn" id="p-btn"></span></div>
       </div>
     </div>
-    <p class="apps-note" id="t-prev-note">Illustration. The real window follows the light or dark theme of Windows.</p>
-  </section>
-
-  <section class="section">
-    <h2 id="t-vrs">Supported versions</h2>
-    <div class="versions">
-      <div class="version"><b>2024</b><span>Office LTSC Pro Plus</span></div>
-      <div class="version"><b>2021</b><span>Office LTSC Pro Plus</span></div>
-      <div class="version"><b>2019</b><span>Office Pro Plus</span></div>
-      <div class="version"><b>2016</b><span>Office Pro Plus</span></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2 id="t-inst">How to install</h2>
-    <ol class="steps">
-      <li class="step">
-        <b id="i1-t">Open PowerShell as Administrator</b>
-        <span id="i1-d">Search for PowerShell in the Start menu, right-click it and choose "Run as administrator".</span>
-      </li>
-      <li class="step">
-        <b id="i2-t">Allow scripts (first time only)</b>
-        <span id="i2-d">If Windows blocks scripts, run this first:</span>
-        <code>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass</code>
-      </li>
-      <li class="step">
-        <b id="i3-t">Paste the command</b>
-        <span id="i3-d">Pick GUI or CLI above, click Copy, paste it into PowerShell and press Enter.</span>
-      </li>
-    </ol>
-  </section>
-
-  <section class="section">
-    <h2 id="t-pkg">Apps you can install</h2>
-    <div class="grid-apps">
-      <div class="app-item" style="--c:#185ABD"><img src="assets/icons/word.svg" alt="" width="40" height="40"><span>Word <small id="a-word">Documents</small></span></div>
-      <div class="app-item" style="--c:#107C41"><img src="assets/icons/excel.svg" alt="" width="40" height="40"><span>Excel <small id="a-excel">Spreadsheets</small></span></div>
-      <div class="app-item" style="--c:#C43E1C"><img src="assets/icons/powerpoint.svg" alt="" width="40" height="40"><span>PowerPoint <small id="a-ppt">Presentations</small></span></div>
-      <div class="app-item" style="--c:#0A64AD"><img src="assets/icons/outlook.svg" alt="" width="40" height="40"><span>Outlook <small id="a-outlook">Email and calendar</small></span></div>
-      <div class="app-item" style="--c:#A4262C"><img src="assets/icons/access.svg" alt="" width="40" height="40"><span>Access <small id="a-access">Databases</small></span></div>
-      <div class="app-item" style="--c:#077568"><img src="assets/icons/publisher.svg" alt="" width="40" height="40"><span>Publisher <small id="a-pub">Layouts (up to 2021)</small></span></div>
-      <div class="app-item" style="--c:#7719AA"><img src="assets/icons/onenote.svg" alt="" width="40" height="40"><span>OneNote <small id="a-onenote">Notes</small></span></div>
-      <div class="app-item" style="--c:#0067B8"><img src="assets/icons/skype.svg" alt="" width="40" height="40"><span>Skype for Business <small id="a-skype">Meetings</small></span></div>
-      <div class="app-item" style="--c:#31752F"><img src="assets/icons/project.svg" alt="" width="40" height="40"><span>Project <small id="a-project">Add-on · Planning</small></span></div>
-      <div class="app-item" style="--c:#3955A3"><img src="assets/icons/visio.svg" alt="" width="40" height="40"><span>Visio <small id="a-visio">Add-on · Diagrams</small></span></div>
-    </div>
-    <p class="apps-note" id="t-apps-note">Project and Visio install as separate products next to Office.</p>
+    <p class="note" id="t-prev-note"></p>
   </section>
 
   <section class="section" aria-labelledby="t-chk">
-    <h2 id="t-chk">Before it installs</h2>
-    <div class="grid-checks">
-      <div class="check-card"><span class="tag">1</span><b id="c1-t">Windows and disk space</b><span id="c1-d">Checks for Windows 10 or 11 and at least 4 GB free on the system drive.</span></div>
-      <div class="check-card"><span class="tag">2</span><b id="c2-t">Pending restart</b><span id="c2-d">If Windows is waiting for a restart, the installer stops and asks you to restart first.</span></div>
-      <div class="check-card"><span class="tag">3</span><b id="c3-t">Older Office (MSI)</b><span id="c3-d">Office installed with the old MSI installer must be uninstalled from Settings &gt; Apps first. The installer tells you which one.</span></div>
-      <div class="check-card"><span class="tag">4</span><b id="c4-t">Office already installed</b><span id="c4-d">It asks before closing open Office programs or removing the current version. Nothing is removed without your confirmation.</span></div>
-      <div class="check-card"><span class="tag">5</span><b id="c5-t">Click-to-Run service</b><span id="c5-d">If the service is disabled, it is set to manual start so Office can install and update.</span></div>
-      <div class="check-card"><span class="tag">6</span><b id="c6-t">Log file</b><span id="c6-d">Every step is written to a log in your temp folder. If something fails, the file shows where.</span></div>
+    <h2 id="t-chk"></h2>
+    <div class="grid-info">
+      <div class="info-card"><b id="c1-t"></b><span id="c1-d"></span></div>
+      <div class="info-card"><b id="c2-t"></b><span id="c2-d"></span></div>
+      <div class="info-card"><b id="c3-t"></b><span id="c3-d"></span></div>
+      <div class="info-card"><b id="c4-t"></b><span id="c4-d"></span></div>
+      <div class="info-card"><b id="c5-t"></b><span id="c5-d"></span></div>
+      <div class="info-card"><b id="c6-t"></b><span id="c6-d"></span></div>
     </div>
   </section>
 
   <section class="section">
-    <h2 id="t-tech">How it works</h2>
+    <h2 id="t-tech"></h2>
     <div class="grid-info">
       <div class="info-card">
-        <b id="tc1-t">Official Office Deployment Tool</b>
-        <span id="tc1-d">The script downloads Microsoft's Office Deployment Tool (ODT, version 18227), checks its digital signature and builds the XML configuration for you.</span>
+        <b id="tc1-t"></b>
+        <span id="tc1-d"></span>
       </div>
       <div class="info-card">
-        <b id="tc2-t">Nothing from third parties</b>
-        <span id="tc2-d">Office comes straight from Microsoft's servers: no ISO files, no bundled extras, no other tools. It installs Office only and does not activate it.</span>
+        <b id="tc2-t"></b>
+        <span id="tc2-d"></span>
       </div>
     </div>
   </section>
 
   <section class="section" aria-labelledby="t-faq">
-    <h2 id="t-faq">Questions</h2>
-    <details class="faq" open><summary id="q1-t">Is Office activated?</summary><p id="q1-d">No. The installer only installs Office. Activate it with your own license key.</p></details>
-    <details class="faq"><summary id="q2-t">Why does it ask for Administrator?</summary><p id="q2-d">Office setup needs administrator rights. Windows asks for them once with the UAC prompt.</p></details>
-    <details class="faq"><summary id="q3-t">Is it safe?</summary><p id="q3-d">The Office Deployment Tool is downloaded from Microsoft and its digital signature is checked before it runs. If the signature is not Microsoft's, the installer stops.</p></details>
-    <details class="faq"><summary id="q4-t">Which versions are not offered?</summary><p id="q4-d">Office 2013 is not offered: it needs the retired 2013 tool and is out of support.</p></details>
+    <h2 id="t-faq"></h2>
+    <details class="faq" open><summary id="q1-t"></summary><p id="q1-d"></p></details>
+    <details class="faq"><summary id="q2-t"></summary><p id="q2-d"></p></details>
+    <details class="faq"><summary id="q3-t"></summary><p id="q3-d"></p></details>
+    <details class="faq"><summary id="q4-t"></summary><p id="q4-d"></p></details>
+  </section>
+
+  <section class="section" aria-labelledby="t-contact">
+    <h2 id="t-contact"></h2>
+    <div class="contact-row">
+      <a class="contact" href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#1f2328" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span><b>GitHub</b><span>Matthew-Garay</span></span>
+      </a>
+      <a class="contact" href="https://www.linkedin.com/in/matthewgarayperez/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path fill="#fff" d="M7.1 9.5H4.6V19h2.5V9.5zM5.85 5.3a1.45 1.45 0 100 2.9 1.45 1.45 0 000-2.9zM19.4 13.6c0-2.55-1.36-3.74-3.18-3.74-1.47 0-2.13.81-2.5 1.38V9.5h-2.5c.03.7 0 9.5 0 9.5h2.5v-5.3c0-.28.02-.57.1-.77.23-.57.75-1.16 1.62-1.16 1.14 0 1.6.87 1.6 2.15V19h2.5l-.14-5.4z"/></svg>
+        <span><b>LinkedIn</b><span>matthewgarayperez</span></span>
+      </a>
+    </div>
   </section>
 </main>
 
 <footer class="footer-note">
-  <span>Microsoft Office Installer, 2026. <span id="t-by">Made by</span> <a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">Matthew Garay</a></span>
-  <span class="footer-links"><a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer" id="t-foot" target="_blank" rel="noopener">Source code on GitHub</a><a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer/blob/main/docs/troubleshooting.md" id="t-trouble" target="_blank" rel="noopener">Troubleshooting</a><a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer/blob/main/LICENSE" id="t-lic" target="_blank" rel="noopener">MIT license</a></span>
+  Microsoft Office Installer · 2026 · <span id="t-by"></span> <a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">Matthew Garay</a> · <a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer" id="t-foot" target="_blank" rel="noopener"></a> · <a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer/blob/main/docs/troubleshooting.md" id="t-trouble" target="_blank" rel="noopener"></a> · <a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer/blob/main/LICENSE" id="t-lic" target="_blank" rel="noopener"></a>
+  <span class="credit"><span id="t-credit"></span> <a href="https://icons8.com" target="_blank" rel="noopener">Icons8</a></span>
 </footer>
 
 <script>
@@ -335,24 +313,33 @@ const urls = {
   cli: "irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex"
 };
 
-// Keys match element ids; "flag" and the copy labels are handled separately.
+// Keys are element ids; "flag", "copy" and "copied" are handled separately.
 const d = {
-  en: {
-    "t-sub": "Install Office LTSC 2024, 2021, 2019 or 2016 on Windows with one PowerShell command. Pick the window or the console; everything downloads from Microsoft's own servers.",
-    "t-deps": "Zero dependencies", "tab-gui": "Window / GUI", "tab-cli": "Console / CLI",
+  "en": {
+    "t-sub": "Microsoft Office Installer (LTSC 2024, 2021, 2019 and 2016) for Windows via a single PowerShell command. Includes GUI and CLI interfaces. Zero external dependencies.",
+    "tab-gui": "Window / GUI",
+    "tab-cli": "Console / CLI",
+    "copy": "Copy",
+    "copied": "Copied",
+    "t-vrs": "Supported versions",
+    "t-inst": "How to Install",
+    "i1-t": "1. Open PowerShell as Administrator",
+    "i1-d": "Search for PowerShell in the Start menu, right-click it, and select 'Run as administrator'.",
+    "i2-t": "2. Execution Policy (First time only)",
+    "i2-d": "If it's your first time running scripts, run this command first:",
+    "i3-t": "3. Copy & Run the Command",
+    "i3-d": "Choose above between GUI or CLI, click Copy, paste it into PowerShell and press Enter.",
+    "t-pkg": "Included Office Suite Content",
+    "t-tech": "Technology, Version & Purpose",
+    "tc1-t": "Technology & Version",
+    "tc1-d": "Powered by Microsoft Office Deployment Tool (ODT) Version 18227. Uses native XML configuration streams.",
+    "tc2-t": "Why it was used",
+    "tc2-d": "To allow clean, direct downloads and installations straight from official Microsoft servers without requiring third-party ISO files, bloatware, or external tools.",
+    "t-foot": "Source Code on GitHub",
+    "flag": "flag-us",
+    "t-deps": "Zero dependencies",
     "t-note": "Paste it into PowerShell as Administrator and press Enter.",
-    "t-vrs": "Supported versions", "t-inst": "How to install",
-    "i1-t": "Open PowerShell as Administrator", "i1-d": "Search for PowerShell in the Start menu, right-click it and choose \"Run as administrator\".",
-    "i2-t": "Allow scripts (first time only)", "i2-d": "If Windows blocks scripts, run this first:",
-    "i3-t": "Paste the command", "i3-d": "Pick GUI or CLI above, click Copy, paste it into PowerShell and press Enter.",
-    "t-pkg": "Apps you can install",
-    "a-word": "Documents", "a-excel": "Spreadsheets", "a-ppt": "Presentations", "a-outlook": "Email and calendar", "a-access": "Databases",
-    "a-pub": "Layouts (up to 2021)", "a-onenote": "Notes", "a-skype": "Meetings", "a-project": "Add-on · Planning", "a-visio": "Add-on · Diagrams",
-    "t-apps-note": "Project and Visio install as separate products next to Office.",
-    "t-tech": "How it works",
-    "tc1-t": "Official Office Deployment Tool", "tc1-d": "The script downloads Microsoft's Office Deployment Tool (ODT, version 18227), checks its digital signature and builds the XML configuration for you.",
-    "tc2-t": "Nothing from third parties", "tc2-d": "Office comes straight from Microsoft's servers: no ISO files, no bundled extras, no other tools. It installs Office only and does not activate it.",
-    "t-by": "Made by", "t-foot": "Source code on GitHub",
+    "t-by": "Made by",
     "t-prev": "What the window looks like",
     "p-ed": "Edition",
     "p-lang": "Language",
@@ -385,24 +372,34 @@ const d = {
     "q4-d": "Office 2013 is not offered: it needs the retired 2013 tool and is out of support.",
     "t-trouble": "Troubleshooting",
     "t-lic": "MIT license",
-    copy: "Copy", copied: "Copied", flag: "flag-us"
+    "t-contact": "Contact",
+    "t-credit": "App icons by"
   },
-  es: {
-    "t-sub": "Instala Office LTSC 2024, 2021, 2019 o 2016 en Windows con un solo comando de PowerShell. Elige la ventana o la consola; todo se descarga de los servidores de Microsoft.",
-    "t-deps": "Sin dependencias", "tab-gui": "Ventana / GUI", "tab-cli": "Consola / CLI",
+  "es": {
+    "t-sub": "Instalador de Microsoft Office (LTSC 2024, 2021, 2019 y 2016) para Windows mediante un único comando de PowerShell. Incluye interfaces GUI y CLI. Sin dependencias externas.",
+    "tab-gui": "Ventana / GUI",
+    "tab-cli": "Consola / CLI",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "t-vrs": "Versiones compatibles",
+    "t-inst": "Cómo se instala",
+    "i1-t": "1. Abrir PowerShell como Administrador",
+    "i1-d": "Busca PowerShell en el menú de inicio, haz clic derecho y selecciona 'Ejecutar como administrador'.",
+    "i2-t": "2. Política de ejecución (Solo la primera vez)",
+    "i2-d": "Si es la primera vez que usas PowerShell para scripts, ejecuta este comando primero:",
+    "i3-t": "3. Copiar y ejecutar el comando",
+    "i3-d": "Elige arriba entre GUI o CLI, haz clic en Copiar, pégalo en PowerShell y presiona Enter.",
+    "t-pkg": "Contenido de la Paquetería de Office",
+    "t-tech": "Tecnología, Versión y Propósito",
+    "tc1-t": "Tecnología y Versión",
+    "tc1-d": "Basado en Microsoft Office Deployment Tool (ODT) Versión 18227. Utiliza flujos de configuración XML nativos.",
+    "tc2-t": "Por qué se usó",
+    "tc2-d": "Para permitir descargas e instalaciones limpias y directas desde los servidores oficiales de Microsoft, sin necesidad de archivos ISO de terceros, software basura o herramientas externas.",
+    "t-foot": "Código fuente en GitHub",
+    "flag": "flag-mx",
+    "t-deps": "Sin dependencias",
     "t-note": "Pégalo en PowerShell como Administrador y presiona Enter.",
-    "t-vrs": "Versiones compatibles", "t-inst": "Cómo se instala",
-    "i1-t": "Abre PowerShell como Administrador", "i1-d": "Busca PowerShell en el menú Inicio, haz clic derecho y elige \"Ejecutar como administrador\".",
-    "i2-t": "Permite scripts (solo la primera vez)", "i2-d": "Si Windows bloquea los scripts, ejecuta esto primero:",
-    "i3-t": "Pega el comando", "i3-d": "Elige GUI o CLI arriba, haz clic en Copiar, pégalo en PowerShell y presiona Enter.",
-    "t-pkg": "Aplicaciones que puedes instalar",
-    "a-word": "Documentos", "a-excel": "Hojas de cálculo", "a-ppt": "Presentaciones", "a-outlook": "Correo y calendario", "a-access": "Bases de datos",
-    "a-pub": "Maquetación (hasta 2021)", "a-onenote": "Notas", "a-skype": "Reuniones", "a-project": "Complemento · Proyectos", "a-visio": "Complemento · Diagramas",
-    "t-apps-note": "Project y Visio se instalan como productos aparte, junto a Office.",
-    "t-tech": "Cómo funciona",
-    "tc1-t": "Office Deployment Tool oficial", "tc1-d": "El script descarga la Office Deployment Tool de Microsoft (ODT, versión 18227), comprueba su firma digital y arma la configuración XML por ti.",
-    "tc2-t": "Nada de terceros", "tc2-d": "Office llega directo de los servidores de Microsoft: sin ISO, sin extras, sin otras herramientas. Solo instala Office; no lo activa.",
-    "t-by": "Hecho por", "t-foot": "Código fuente en GitHub",
+    "t-by": "Hecho por",
     "t-prev": "Así se ve la ventana",
     "p-ed": "Edición",
     "p-lang": "Idioma",
@@ -435,24 +432,34 @@ const d = {
     "q4-d": "Office 2013 no se ofrece: necesita la herramienta de 2013, ya retirada, y no tiene soporte.",
     "t-trouble": "Solución de problemas",
     "t-lic": "Licencia MIT",
-    copy: "Copiar", copied: "Copiado", flag: "flag-mx"
+    "t-contact": "Contacto",
+    "t-credit": "Iconos de las aplicaciones por"
   },
-  fr: {
-    "t-sub": "Installez Office LTSC 2024, 2021, 2019 ou 2016 sur Windows avec une seule commande PowerShell. Fenêtre ou console : tout est téléchargé depuis les serveurs de Microsoft.",
-    "t-deps": "Aucune dépendance", "tab-gui": "Fenêtre / GUI", "tab-cli": "Console / CLI",
+  "fr": {
+    "t-sub": "Installateur Microsoft Office (LTSC 2024, 2021, 2019 et 2016) pour Windows via une seule commande PowerShell. Comprend des interfaces GUI et CLI. Zéro dépendance externe.",
+    "tab-gui": "Fenêtre / GUI",
+    "tab-cli": "Console / CLI",
+    "copy": "Copier",
+    "copied": "Copié",
+    "t-vrs": "Versions prises en charge",
+    "t-inst": "Comment installer",
+    "i1-t": "1. Ouvrir PowerShell en Administrateur",
+    "i1-d": "Recherchez PowerShell dans le menu Démarrer, faites un clic droit et sélectionnez 'Exécuter en tant qu'administrateur'.",
+    "i2-t": "2. Politique d'exécution (Première fois)",
+    "i2-d": "Si c'est la première fois, exécutez d'abord cette commande :",
+    "i3-t": "3. Copier et exécuter la commande",
+    "i3-d": "Choisissez ci-dessus entre GUI ou CLI, cliquez sur Copier, collez dans PowerShell et appuyez sur Entrée.",
+    "t-pkg": "Contenu de la Suite Office",
+    "t-tech": "Technologie, Version & Objectif",
+    "tc1-t": "Technologie et Version",
+    "tc1-d": "Propulsé par Microsoft Office Deployment Tool (ODT) Version 18227.",
+    "tc2-t": "Pourquoi il a été utilisé",
+    "tc2-d": "Pour permettre des téléchargements et installations propres directement depuis les serveurs officiels Microsoft.",
+    "t-foot": "Code source sur GitHub",
+    "flag": "flag-fr",
+    "t-deps": "Aucune dépendance",
     "t-note": "Collez-la dans PowerShell en administrateur et appuyez sur Entrée.",
-    "t-vrs": "Versions prises en charge", "t-inst": "Installation",
-    "i1-t": "Ouvrez PowerShell en administrateur", "i1-d": "Cherchez PowerShell dans le menu Démarrer, clic droit, puis « Exécuter en tant qu'administrateur ».",
-    "i2-t": "Autorisez les scripts (première fois)", "i2-d": "Si Windows bloque les scripts, exécutez d'abord :",
-    "i3-t": "Collez la commande", "i3-d": "Choisissez GUI ou CLI ci-dessus, cliquez sur Copier, collez dans PowerShell et appuyez sur Entrée.",
-    "t-pkg": "Applications disponibles",
-    "a-word": "Documents", "a-excel": "Tableurs", "a-ppt": "Présentations", "a-outlook": "E-mail et calendrier", "a-access": "Bases de données",
-    "a-pub": "Mise en page (jusqu'à 2021)", "a-onenote": "Notes", "a-skype": "Réunions", "a-project": "Module · Planification", "a-visio": "Module · Diagrammes",
-    "t-apps-note": "Project et Visio s'installent comme produits séparés, à côté d'Office.",
-    "t-tech": "Fonctionnement",
-    "tc1-t": "Office Deployment Tool officiel", "tc1-d": "Le script télécharge l'Office Deployment Tool de Microsoft (ODT, version 18227), vérifie sa signature numérique et prépare la configuration XML.",
-    "tc2-t": "Rien de tiers", "tc2-d": "Office vient directement des serveurs de Microsoft : pas d'ISO, pas d'extras, pas d'autres outils. Il installe Office sans l'activer.",
-    "t-by": "Créé par", "t-foot": "Code source sur GitHub",
+    "t-by": "Créé par",
     "t-prev": "À quoi ressemble la fenêtre",
     "p-ed": "Édition",
     "p-lang": "Langue",
@@ -485,24 +492,34 @@ const d = {
     "q4-d": "Office 2013 n'est pas proposé : il nécessite l'ancien outil 2013, retiré, et n'est plus pris en charge.",
     "t-trouble": "Dépannage",
     "t-lic": "Licence MIT",
-    copy: "Copier", copied: "Copié", flag: "flag-fr"
+    "t-contact": "Contact",
+    "t-credit": "Icônes des applications par"
   },
-  de: {
-    "t-sub": "Installiere Office LTSC 2024, 2021, 2019 oder 2016 unter Windows mit einem einzigen PowerShell-Befehl. Fenster oder Konsole: alles kommt direkt von den Microsoft-Servern.",
-    "t-deps": "Keine Abhängigkeiten", "tab-gui": "Fenster / GUI", "tab-cli": "Konsole / CLI",
+  "de": {
+    "t-sub": "Microsoft Office Installer (LTSC 2024, 2021, 2019 und 2016) für Windows über einen einzigen PowerShell-Befehl. Enthält GUI- und CLI-Schnittstellen. Keine externen Abhängigkeiten.",
+    "tab-gui": "Fenster / GUI",
+    "tab-cli": "Konsole / CLI",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "t-vrs": "Unterstützte Versionen",
+    "t-inst": "Wie man installiert",
+    "i1-t": "1. PowerShell als Administrator öffnen",
+    "i1-d": "Suchen Sie im Startmenü nach PowerShell, machen Sie einen Rechtschlick und wählen Sie 'Als Administrator ausführen'.",
+    "i2-t": "2. Ausführungsrichtlinie (Nur beim ersten Mal)",
+    "i2-d": "Wenn Sie PowerShell zum ersten Mal nutzen, führen Sie diesen Befehl aus:",
+    "i3-t": "3. Befehl kopieren und ausführen",
+    "i3-d": "Wählen Sie oben GUI oder CLI, klicken Sie auf Kopieren, fügen Sie ihn in PowerShell ein und drücken Sie Enter.",
+    "t-pkg": "Enthaltene Office-Suite",
+    "t-tech": "Technologie, Version & Zweck",
+    "tc1-t": "Technologie & Version",
+    "tc1-d": "Basierend auf dem Microsoft Office Deployment Tool (ODT) Version 18227.",
+    "tc2-t": "Warum es verwendet wurde",
+    "tc2-d": "Um saubere, direkte Downloads und Installationen von offiziellen Microsoft-Servern zu ermöglichen.",
+    "t-foot": "Quellcode auf GitHub",
+    "flag": "flag-de",
+    "t-deps": "Keine Abhängigkeiten",
     "t-note": "In PowerShell als Administrator einfügen und Enter drücken.",
-    "t-vrs": "Unterstützte Versionen", "t-inst": "Installation",
-    "i1-t": "PowerShell als Administrator öffnen", "i1-d": "PowerShell im Startmenü suchen, Rechtsklick und „Als Administrator ausführen“ wählen.",
-    "i2-t": "Skripte erlauben (nur beim ersten Mal)", "i2-d": "Wenn Windows Skripte blockiert, zuerst ausführen:",
-    "i3-t": "Befehl einfügen", "i3-d": "Oben GUI oder CLI wählen, auf Kopieren klicken, in PowerShell einfügen und Enter drücken.",
-    "t-pkg": "Installierbare Anwendungen",
-    "a-word": "Dokumente", "a-excel": "Tabellen", "a-ppt": "Präsentationen", "a-outlook": "E-Mail und Kalender", "a-access": "Datenbanken",
-    "a-pub": "Layout (bis 2021)", "a-onenote": "Notizen", "a-skype": "Besprechungen", "a-project": "Zusatz · Planung", "a-visio": "Zusatz · Diagramme",
-    "t-apps-note": "Project und Visio werden als eigene Produkte neben Office installiert.",
-    "t-tech": "So funktioniert es",
-    "tc1-t": "Offizielles Office Deployment Tool", "tc1-d": "Das Skript lädt das Office Deployment Tool von Microsoft (ODT, Version 18227), prüft die digitale Signatur und erstellt die XML-Konfiguration.",
-    "tc2-t": "Nichts von Drittanbietern", "tc2-d": "Office kommt direkt von den Microsoft-Servern: keine ISO-Dateien, keine Extras, keine anderen Tools. Office wird nur installiert, nicht aktiviert.",
-    "t-by": "Erstellt von", "t-foot": "Quellcode auf GitHub",
+    "t-by": "Erstellt von",
     "t-prev": "So sieht das Fenster aus",
     "p-ed": "Edition",
     "p-lang": "Sprache",
@@ -535,7 +552,8 @@ const d = {
     "q4-d": "Office 2013 wird nicht angeboten: Es braucht das zurückgezogene Tool von 2013 und wird nicht mehr unterstützt.",
     "t-trouble": "Fehlerbehebung",
     "t-lic": "MIT-Lizenz",
-    copy: "Kopieren", copied: "Kopiert", flag: "flag-de"
+    "t-contact": "Kontakt",
+    "t-credit": "App-Symbole von"
   }
 };
 
@@ -546,8 +564,7 @@ let currentLangIdx = 0, currentTab = "gui", typingTimer = null;
 const osBits = /Win64|WOW64|x86_64|x64/i.test(navigator.userAgent) ? "64" : "32";
 const t = () => d[langKeys[currentLangIdx]];
 
-function toggleLanguage() {
-  currentLangIdx = (currentLangIdx + 1) % langKeys.length;
+function applyLanguage() {
   const lang = langKeys[currentLangIdx], tr = d[lang];
   for (const id in tr) { const el = document.getElementById(id); if (el) el.textContent = tr[id]; }
   document.getElementById("lbl-lang").textContent = lang.toUpperCase();
@@ -556,12 +573,16 @@ function toggleLanguage() {
   document.documentElement.lang = lang;
 }
 
+function toggleLanguage() {
+  currentLangIdx = (currentLangIdx + 1) % langKeys.length;
+  applyLanguage();
+}
+
 // Paints the command with PowerShell colors; typing is the page's one animation.
 function paintCommand(text, n) {
   const el = document.getElementById("command");
-  const visible = text.slice(0, n);
   el.textContent = "";
-  visible.split(/(\s+)/).forEach(part => {
+  text.slice(0, n).split(/(\s+)/).forEach(part => {
     const span = document.createElement("span");
     span.textContent = part;
     if (part === "irm" || part === "iex") span.className = "k";
@@ -615,7 +636,8 @@ function copyFallback(text) {
   return ok;
 }
 
-document.getElementById("badge-so").textContent = `Windows · ${osBits}-bit`;
+document.getElementById("badge-so").textContent = `Windows · ${osBits} bit`;
+applyLanguage();
 switchTab("gui");
 </script>
 </body>
