@@ -24,7 +24,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - Graphical edition: wizard layout. A navy sidebar shows the Office logo and the four steps, each with the current choice, so it doubles as the summary. App tiles show each app's logo and what it is for, tinted in the app's colour when chosen; "Select all" is a link above the tiles; the notice about an installed Office is a banner instead of a line under the header.
 - Command line edition: the Office mark in red with the title beside it, a step track (done, current, next), languages and apps in two columns, and the summary in a box.
-- Project page: the command wraps instead of being cut off, with the instruction as a PowerShell comment; versions in one strip; installation steps on a numbered line; apps in one panel; the window preview matches the new window; checks as a list; questions in one panel; contact card with email, GitHub and LinkedIn.
+- Project page: the command wraps instead of being cut off, with the instruction as a PowerShell comment; versions in one strip; installation steps on a numbered line; apps in one panel; the window preview matches the new window; checks as a list; questions in one panel; contact buttons for email, GitHub and LinkedIn.
+- Project page: navy top band with the command and a strip in the ten app colours, a matching footer, and the support status of each version (only Office LTSC 2024 is still supported). Colours follow one rule: navy for structure, Office orange for actions, green for supported, blue for links.
 - README: the email address is shown as text under the contact icons.
 - Project page back to its original look (light grey, blue accent, Office logo and the original app logos), keeping the PowerShell-style command block, the window preview, the checks, the questions, and a new contact section.
 - README back to its previous layout, with the original logos, updated questions and a link to the project page.
