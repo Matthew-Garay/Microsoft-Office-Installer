@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.2.2] - 2026-12-18
+
 ### Changed
 
 - Project page: contact shows the Gmail, GitHub and LinkedIn logos (stored in `assets/contact/`) instead of text buttons. The footer keeps only the project name, year and author; the source, troubleshooting, license and icon credit links were removed from the page (the README still has them).
@@ -112,7 +114,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Automatic elevation, existing-Office detection and temp-file cleanup.
 - Multilingual landing page (`index.html`).
 
-[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.1...HEAD
+[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.2...HEAD
+[2.2.2]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.1...v2.2.2
 [2.2.1]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.0.0...v2.1.0
