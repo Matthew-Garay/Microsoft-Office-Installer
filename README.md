@@ -104,7 +104,7 @@ Microsoft-Office-Installer/
 ├── install-gui.ps1          Graphical installer (WinForms)
 ├── install-cli.ps1          Console installer (step-by-step prompts)
 ├── index.html               Multilingual project page (GitHub Pages)
-├── assets/                  Office and app logos, favicon
+├── assets/                  Office and app logos, contact icons, favicon
 ├── docs/                    Architecture, decision records (ADR), troubleshooting
 ├── .github/                 Issue and pull request templates, CI workflows
 ├── CHANGELOG.md             Version history
