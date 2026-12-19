@@ -328,8 +328,10 @@ function New-FlagImage {
             default { & $fill 0 0 $W $H 120 130 140 }
         }
         $g.ResetClip()
+        # Border inset by half a pixel so all four edges stay inside the bitmap.
+        $edge = New-RoundedPath ($W - 1) ($H - 1) 4 0.5 0.5
         $pen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(140, 150, 160))
-        $g.DrawPath($pen, $path); $pen.Dispose(); $path.Dispose()
+        $g.DrawPath($pen, $edge); $pen.Dispose(); $edge.Dispose(); $path.Dispose()
     } finally { $g.Dispose() }
     return $bmp
 }

@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
+- Graphical edition: the language flags lost part of their left border, which showed on the white Japanese flag in the light theme.
+
 ## [2.2.2] - 2026-12-18
 
 ### Changed
