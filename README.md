@@ -1,48 +1,41 @@
 <div align="center">
 
-<img src="assets/icons/installer.svg" alt="Office Installer logo" width="84" height="84">
+<img src="assets/logos/office.png" alt="Office Logo" width="80" height="80">
 
 # Microsoft Office Installer
 
-**Install Office LTSC 2024, 2021, 2019 or 2016 on Windows with one PowerShell command.**<br>
-Graphical or console interface, no external dependencies, everything downloaded from Microsoft.
+**Download and install Microsoft Office (LTSC 2024 down to 2016) on Windows with a single PowerShell command.**<br>
+Graphical and console editions, no external dependencies.
 
-<img src="assets/terminal.svg" alt="PowerShell running the installer command" width="760">
+[Project page](https://matthew-garay.github.io/Microsoft-Office-Installer/) &nbsp;·&nbsp; [Troubleshooting](docs/troubleshooting.md) &nbsp;·&nbsp; [Changelog](CHANGELOG.md)
 
 </div>
 
 ## About the Project
 
-**Microsoft Office Installer** is a PowerShell tool that takes the work out of installing Office. It downloads Microsoft's official **Office Deployment Tool**, checks that it is signed by Microsoft, writes the XML configuration for you and lets Office download straight from Microsoft's servers. No ISO files, no extras, no third-party tools.
+**Microsoft Office Installer** is an automated and modern solution developed in PowerShell that completely simplifies the deployment of Microsoft productivity suites for home or professional environments on Windows systems.
 
-<table align="center">
-  <tr>
-    <td align="center" width="96"><img src="assets/icons/word.svg" width="44" alt=""><br><sub><b>Word</b></sub></td>
-    <td align="center" width="96"><img src="assets/icons/excel.svg" width="44" alt=""><br><sub><b>Excel</b></sub></td>
-    <td align="center" width="96"><img src="assets/icons/powerpoint.svg" width="44" alt=""><br><sub><b>PowerPoint</b></sub></td>
-    <td align="center" width="96"><img src="assets/icons/outlook.svg" width="44" alt=""><br><sub><b>Outlook</b></sub></td>
-    <td align="center" width="96"><img src="assets/icons/access.svg" width="44" alt=""><br><sub><b>Access</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="assets/icons/publisher.svg" width="44" alt=""><br><sub><b>Publisher</b></sub></td>
-    <td align="center"><img src="assets/icons/onenote.svg" width="44" alt=""><br><sub><b>OneNote</b></sub></td>
-    <td align="center"><img src="assets/icons/skype.svg" width="44" alt=""><br><sub><b>Skype for Business</b></sub></td>
-    <td align="center"><img src="assets/icons/project.svg" width="44" alt=""><br><sub><b>Project</b>*</sub></td>
-    <td align="center"><img src="assets/icons/visio.svg" width="44" alt=""><br><sub><b>Visio</b>*</sub></td>
-  </tr>
-</table>
-
-<p align="center"><sub>* Project and Visio install as separate products next to Office. Publisher is not part of Office LTSC 2024.</sub></p>
-
-### What you get
-
-| | |
-| --- | --- |
-| **Pick your version** | Office LTSC Pro Plus 2024 and 2021, Office Pro Plus 2019 and 2016 |
-| **Pick your language** | English, Spanish, French, German, Portuguese, Italian, Dutch, Polish, Russian, Japanese |
-| **Pick your apps** | Install only what you need; the rest is left out of the configuration |
-| **Safe download** | The Office Deployment Tool is checked for a valid Microsoft signature before it runs |
-| **Clean up** | Temporary files are removed when the installer closes |
+<p align="center">
+  <img src="assets/logos/word.png" alt="Word" title="Microsoft Word" width="40" height="40">
+  &nbsp;&nbsp;
+  <img src="assets/logos/excel.png" alt="Excel" title="Microsoft Excel" width="40" height="40">
+  &nbsp;&nbsp;
+  <img src="assets/logos/powerpoint.png" alt="PowerPoint" title="Microsoft PowerPoint" width="40" height="40">
+  &nbsp;&nbsp;
+  <img src="assets/logos/outlook.png" alt="Outlook" title="Microsoft Outlook" width="40" height="40">
+  &nbsp;&nbsp;
+  <img src="assets/logos/access.png" alt="Access" title="Microsoft Access" width="40" height="40">
+  &nbsp;&nbsp;
+  <img src="assets/logos/publisher.png" alt="Publisher" title="Microsoft Publisher" width="40" height="40">
+  &nbsp;&nbsp;
+  <img src="assets/logos/onenote.png" alt="OneNote" title="Microsoft OneNote" width="40" height="40">
+  &nbsp;&nbsp;
+  <img src="assets/logos/skype.png" alt="Skype" title="Skype for Business" width="40" height="40">
+  &nbsp;&nbsp;
+  <img src="assets/logos/project.png" alt="Project" title="Microsoft Project" width="40" height="40">
+  &nbsp;&nbsp;
+  <img src="assets/logos/visio.png" alt="Visio" title="Microsoft Visio" width="40" height="40">
+</p>
 
 ---
 
@@ -111,7 +104,7 @@ Microsoft-Office-Installer/
 ├── install-gui.ps1          Graphical installer (WinForms)
 ├── install-cli.ps1          Console installer (step-by-step prompts)
 ├── index.html               Multilingual project page (GitHub Pages)
-├── assets/                  Logos, favicon and the animated terminal (SVG)
+├── assets/                  Office and app logos, favicon
 ├── docs/                    Architecture, decision records (ADR), troubleshooting
 ├── .github/                 Issue and pull request templates, CI workflows
 ├── CHANGELOG.md             Version history
@@ -132,8 +125,11 @@ No. The installer only installs Office. Activate it afterwards with your own pro
 **Why does it need Administrator rights?**
 The scripts stop if PowerShell is not running as Administrator, because Office is deployed system-wide.
 
+**What does it check before installing?**
+Windows 10 or 11, at least 4 GB free on the system drive, a pending Windows restart, an older Office installed with the MSI installer, open Office programs and the Click-to-Run service. Nothing is downloaded or changed until the check passes.
+
 **Office is already installed. What happens?**
-The installer shows a warning. Installing a second version next to an existing one can fail, so consider removing the old one first.
+The installer tells you and asks before doing anything. If you agree, it closes open Office programs and removes the current Click-to-Run Office before installing the new version. Nothing is removed without your confirmation.
 
 **Why is Publisher skipped with Office LTSC 2024?**
 Publisher is not part of Office LTSC 2024, so the installer skips it and shows a notice.
@@ -154,5 +150,6 @@ It needs a retired version of the Office Deployment Tool and is out of support.
 ---
 
 <div align="center">
-  <sub><b>Microsoft Office Installer</b> &nbsp;·&nbsp; Version 2.1.0 &nbsp;·&nbsp; MIT License</sub>
+  <sub><b>Microsoft Office Installer</b> &nbsp;·&nbsp; Version 2.1.0 &nbsp;·&nbsp; MIT License</sub><br>
+  <sub>App icons by <a href="https://icons8.com">Icons8</a>. Microsoft Office and its app names and logos are trademarks of Microsoft.</sub>
 </div>

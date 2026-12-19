@@ -26,7 +26,7 @@ Installing Office through the Office Deployment Tool (ODT) normally means downlo
 | `install-cli.ps1` | Console UI: numbered prompts, 4 steps |
 | `install-gui.ps1` | WinForms UI: version buttons, language buttons with flags, app cards with drawn logos, summary panel, preparation dialog with progress bar; light and dark themes |
 | `index.html` | Static landing page, no build step, 4 languages |
-| `assets/` | Self-hosted SVG logos and favicon used by the page and the README (no third-party image hosts) |
+| `assets/` | Office and app logos (from Icons8, stored in the repo so every browser shows them) and the favicon |
 
 The two scripts duplicate the same core logic (catalog, ODT download, XML generation). See [ADR 0003](adr/0003-two-standalone-scripts.md).
 
