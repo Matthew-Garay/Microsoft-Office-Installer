@@ -128,7 +128,7 @@ $apps = @(
     @{ I = 'Access';           D = 'Access';         S = 'Databases'; X = 'Access';     C = $false; Addon = $false }
     @{ I = 'Publisher';        D = 'Publisher';      S = 'Layouts'; X = 'Publisher';  C = $false; Addon = $false }
     @{ I = 'OneNote';          D = 'OneNote';        S = 'Notes'; X = 'OneNote';    C = $false; Addon = $false }
-    @{ I = 'SkypeForBusiness'; D = 'Skype for Bus.'; S = 'Meetings'; X = 'Lync';       C = $false; Addon = $false }
+    @{ I = 'SkypeForBusiness'; D = 'Skype for Business'; N = 'Skype'; S = 'for Business'; X = 'Lync';       C = $false; Addon = $false }
     @{ I = 'Project';          D = 'Project';        S = 'Planning'; X = $null;        C = $false; Addon = $true }
     @{ I = 'Visio';            D = 'Visio';          S = 'Diagrams'; X = $null;        C = $false; Addon = $true }
 )
@@ -142,13 +142,13 @@ $themes = @{
         Bg = & $rgb 238 241 245; Panel = & $rgb 255 255 255; Head = & $rgb 1 36 86; Head2 = & $rgb 18 62 128; HeadDim = & $rgb 160 178 208; Badge = & $rgb 22 58 112
         Text = & $rgb 27 35 51; Dim = & $rgb 86 97 118; Accent = & $rgb 216 59 1; AccentH = & $rgb 165 45 0
         Ok = & $rgb 16 124 16; Bad = & $rgb 196 43 28; Warn = & $rgb 157 93 0
-        Track = & $rgb 214 221 231; Border = & $rgb 207 214 224; CardBd = & $rgb 207 214 224; CardOn = & $rgb 253 238 231; CardOnBd = & $rgb 216 59 1
+        Track = & $rgb 214 221 231; Hover = & $rgb 243 246 250; Link = & $rgb 9 105 218; WarnBg = & $rgb 255 245 224; SideLine = & $rgb 52 86 140; SideWarn = & $rgb 255 205 110; TintAmt = 0.07; Border = & $rgb 207 214 224; CardBd = & $rgb 207 214 224; CardOn = & $rgb 253 238 231; CardOnBd = & $rgb 216 59 1
     }
     Dark = @{
         Bg = & $rgb 24 28 36; Panel = & $rgb 34 39 50; Head = & $rgb 9 22 48; Head2 = & $rgb 22 44 86; HeadDim = & $rgb 150 166 196; Badge = & $rgb 28 52 92
         Text = & $rgb 232 236 242; Dim = & $rgb 156 166 184; Accent = & $rgb 216 59 1; AccentH = & $rgb 240 90 40
         Ok = & $rgb 108 203 95; Bad = & $rgb 255 120 106; Warn = & $rgb 236 186 72
-        Track = & $rgb 52 59 74; Border = & $rgb 66 75 92; CardBd = & $rgb 66 75 92; CardOn = & $rgb 64 38 28; CardOnBd = & $rgb 240 90 40
+        Track = & $rgb 52 59 74; Hover = & $rgb 44 50 64; Link = & $rgb 110 170 255; WarnBg = & $rgb 58 48 26; SideLine = & $rgb 48 70 112; SideWarn = & $rgb 255 205 110; TintAmt = 0.16; Border = & $rgb 66 75 92; CardBd = & $rgb 66 75 92; CardOn = & $rgb 64 38 28; CardOnBd = & $rgb 240 90 40
     }
 }
 $th = @{}
@@ -216,6 +216,12 @@ function Get-OdtUrls {
     }
     $urls += $odtFallback
     return @($urls | Select-Object -Unique)
+}
+
+# Mixes colour B into A by T (0-1); used to tint a chosen app tile with the app's colour.
+function Get-Blend {
+    param($A, $B, [double]$T)
+    [System.Drawing.Color]::FromArgb([int]($A.R + ($B.R - $A.R) * $T), [int]($A.G + ($B.G - $A.G) * $T), [int]($A.B + ($B.B - $A.B) * $T))
 }
 
 function New-RoundedPath {
@@ -417,7 +423,9 @@ function Show-PrepDialog {
 
 # ---------------------------------------------------------------- main form --
 function Show-MainForm {
-    $M = 24; $FW = 920; $GW = $FW - 2 * $M; $fnt = 'Segoe UI'
+    # Wizard layout: navy sidebar with the steps (each shows the current choice), choices on the right.
+    $SW = 256; $FW = 1000; $M = 28; $CX = $SW + $M; $GW = $FW - $CX - $M; $fnt = 'Segoe UI'
+    $white = [System.Drawing.Color]::White
 
     $existing = Get-ExistingOffice
     $arch = if ([Environment]::Is64BitOperatingSystem) { '64' } else { '32' }
@@ -426,99 +434,108 @@ function Show-MainForm {
     $f = New-Object System.Windows.Forms.Form
     $f.AutoScaleMode = 'Dpi'
     $f.Text = 'Microsoft Office Installer'
-    $f.ClientSize = New-Object System.Drawing.Size($FW, 700)
+    $f.ClientSize = New-Object System.Drawing.Size($FW, 640)
     if ($state.Loc) { $f.StartPosition = 'Manual'; $f.Location = $state.Loc } else { $f.StartPosition = 'CenterScreen' }
     $f.FormBorderStyle = 'FixedSingle'
     $f.MaximizeBox = $false
-    $f.BackColor = $th.Bg
+    $f.BackColor = $th.Panel
     $f.Font = New-Object System.Drawing.Font($fnt, 9)
 
-    # Header
-    $hd = New-Object System.Windows.Forms.Panel
-    $hd.Location = New-Object System.Drawing.Point(0, 0)
-    $hd.Size = New-Object System.Drawing.Size($FW, 92)
-    $hd.BackColor = $th.Head
-    $hd.Add_Paint({
+    # ---- sidebar
+    $sd = New-Object System.Windows.Forms.Panel
+    $sd.Location = New-Object System.Drawing.Point(0, 0)
+    $sd.Size = New-Object System.Drawing.Size($SW, 640)
+    $f.Controls.Add($sd)
+    $stepY = @(222, 288, 354, 420)
+    $stepNames = @('Version', 'Language', 'Applications', 'Install')
+    $stepFont = New-Object System.Drawing.Font($fnt, 8.5, [System.Drawing.FontStyle]::Bold)
+    $sd.Add_Paint({
         param($s, $e)
+        $g = $e.Graphics
         $r = $s.ClientRectangle
-        $gb = New-Object System.Drawing.Drawing2D.LinearGradientBrush($r, $th.Head, $th.Head2, [System.Drawing.Drawing2D.LinearGradientMode]::Horizontal)
-        $e.Graphics.FillRectangle($gb, $r); $gb.Dispose()
+        if ($r.Height -lt 1) { return }
+        $gb = New-Object System.Drawing.Drawing2D.LinearGradientBrush($r, $th.Head, $th.Head2, [System.Drawing.Drawing2D.LinearGradientMode]::Vertical)
+        $g.FillRectangle($gb, $r); $gb.Dispose()
+        $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+        $lp = New-Object System.Drawing.Pen($th.SideLine, 2)
+        $g.DrawLine($lp, 36, ($stepY[0] + 24), 36, $stepY[3]); $lp.Dispose()
+        for ($i = 0; $i -lt 4; $i++) {
+            $done = ($i -lt 3) -or $state.Busy
+            $rc = New-Object System.Drawing.Rectangle(24, $stepY[$i], 24, 24)
+            if ($done) { $br = New-Object System.Drawing.SolidBrush($th.Accent); $g.FillEllipse($br, $rc); $br.Dispose() }
+            else { $bb = New-Object System.Drawing.SolidBrush($th.Head2); $g.FillEllipse($bb, $rc); $bb.Dispose()
+                   $op = New-Object System.Drawing.Pen($th.HeadDim, 1.5); $g.DrawEllipse($op, $rc); $op.Dispose() }
+            [System.Windows.Forms.TextRenderer]::DrawText($g, [string]($i + 1), $stepFont, $rc, $white, [System.Windows.Forms.TextFormatFlags]'HorizontalCenter, VerticalCenter')
+        }
     })
-    $f.Controls.Add($hd)
 
     $logo = New-Object System.Windows.Forms.PictureBox
-    $logo.Image = New-AppLogo 'Office' 56
+    $logo.Image = New-AppLogo 'Office' 48
     $logo.BackColor = [System.Drawing.Color]::Transparent
-    $logo.Location = New-Object System.Drawing.Point($M, 18)
-    $logo.Size = New-Object System.Drawing.Size(56, 56)
-    $hd.Controls.Add($logo)
+    $logo.Location = New-Object System.Drawing.Point(22, 28)
+    $logo.Size = New-Object System.Drawing.Size(48, 48)
+    $sd.Controls.Add($logo)
+    [void](New-Label $sd 24 88 216 64 'Microsoft Office Installer' 15 'Bold' $white)
+    [void](New-Label $sd 24 154 216 40 'Office straight from Microsoft. Installs only, no activation.' 8.5 'Regular' $th.HeadDim)
 
-    [void](New-Label $hd ($M + 70) 16 560 34 'Microsoft Office Installer' 17 'Bold' ([System.Drawing.Color]::White))
-    [void](New-Label $hd ($M + 72) 52 640 20 'Office LTSC and Professional Plus, straight from Microsoft. Installs only; no activation.' 9 'Regular' $th.HeadDim)
-    $badge = New-Label $hd ($FW - $M - 124) 16 124 26 "Windows $arch-bit" 8.5 'Bold' ([System.Drawing.Color]::White)
-    $badge.TextAlign = 'MiddleCenter'; $badge.BackColor = $th.Badge
+    $stepVal = @()
+    for ($i = 0; $i -lt 4; $i++) {
+        [void](New-Label $sd 60 ($stepY[$i] + 2) 180 20 $stepNames[$i] 9.5 'Bold' $white)
+        $v = New-Label $sd 60 ($stepY[$i] + 22) 180 36 '' 8.5 'Regular' $th.HeadDim
+        $stepVal += $v
+    }
 
     # Theme switch: rebuilds the window in the other palette, keeping every choice.
     $bt = New-Object System.Windows.Forms.Button
     $bt.Text = if ($state.Theme -eq 'Dark') { "$([char]0x2600)  Light theme" } else { "$([char]0x263E)  Dark theme" }
-    $bt.Location = New-Object System.Drawing.Point(($FW - $M - 124), 50)
-    $bt.Size = New-Object System.Drawing.Size(124, 26)
+    $bt.Size = New-Object System.Drawing.Size(132, 30)
     $bt.Font = New-Object System.Drawing.Font($fnt, 8.5)
     $bt.FlatStyle = 'Flat'
-    $bt.FlatAppearance.BorderColor = $th.HeadDim
-    $bt.FlatAppearance.MouseOverBackColor = $th.Badge
-    $bt.BackColor = $th.Head
-    $bt.ForeColor = [System.Drawing.Color]::White
+    $bt.FlatAppearance.BorderColor = $th.SideLine
+    $bt.FlatAppearance.MouseOverBackColor = $th.Head2
+    $bt.BackColor = [System.Drawing.Color]::Transparent
+    $bt.ForeColor = $white
     $bt.Cursor = 'Hand'
-    $hd.Controls.Add($bt)
+    $sd.Controls.Add($bt)
+    $sdFoot = New-Label $sd 24 0 216 36 "Version 2.1 by Matthew Garay`ngithub.com/Matthew-Garay" 8 'Regular' $th.HeadDim
 
-    # Strip of app colors under the header: one segment per app, in list order.
-    $bar = New-Object System.Windows.Forms.Panel
-    $bar.Location = New-Object System.Drawing.Point(0, 92)
-    $bar.Size = New-Object System.Drawing.Size($FW, 4)
-    $f.Controls.Add($bar)
-    $segW = [Math]::Ceiling($FW / $apps.Count)
-    for ($i = 0; $i -lt $apps.Count; $i++) {
-        $seg = New-Object System.Windows.Forms.Panel
-        $seg.Location = New-Object System.Drawing.Point(($i * $segW), 0)
-        $seg.Size = New-Object System.Drawing.Size($segW, 4)
-        $seg.BackColor = $appColors[$apps[$i].I].D
-        $bar.Controls.Add($seg)
+    # ---- choices
+    function New-Section {
+        param([int]$Y, [string]$Text)
+        [void](New-Label $f $CX $Y 400 26 $Text 11.5 'Bold' $th.Text)
     }
 
-    # Numbered step header: the three choices really are a sequence.
-    function New-StepTitle {
-        param([int]$Y, [string]$Num, [string]$Text)
-        $n = New-Label $f $M $Y 22 22 $Num 9 'Bold' ([System.Drawing.Color]::White)
-        $n.BackColor = $th.Accent; $n.TextAlign = 'MiddleCenter'
-        [void](New-Label $f ($M + 30) ($Y + 1) 600 22 $Text 10.5 'Bold' $th.Text)
-    }
-
-    $y = 112
+    $y = 26
     if ($existing) {
-        $warn = New-Label $f $M $y $GW 18 $(if ($state.RemoveExisting) { "!  Office is installed ($($existing.Products)). It will be removed when you click Install Office." } else { "!  Office is already installed ($($existing.Products))." }) 9 'Bold' $th.Warn
-        $y += 24
+        $wb = New-Object System.Windows.Forms.Panel
+        $wb.Location = New-Object System.Drawing.Point($CX, $y)
+        $wb.Size = New-Object System.Drawing.Size($GW, 40)
+        $wb.BackColor = $th.WarnBg
+        $wb.Add_Paint({ param($s, $e) $br = New-Object System.Drawing.SolidBrush($th.Warn); $e.Graphics.FillRectangle($br, 0, 0, 4, $s.Height); $br.Dispose() })
+        $f.Controls.Add($wb)
+        $products = ($existing.Products -split '\s*,\s*') -join ', '
+        $wt = New-Label $wb 16 0 ($GW - 24) 40 $(if ($state.RemoveExisting) { "Office is installed ($products). It will be removed when you click Install Office." } else { "Office is already installed ($products)." }) 9 'Regular' $th.Text
+        $wt.TextAlign = 'MiddleLeft'; $wt.AutoEllipsis = $true
+        $y += 40 + 20
     }
 
-    # 1. Version
-    New-StepTitle $y '1' 'Choose the version'
-    $y += 28
-    # One card per version: the year large, the edition below, a badge on the chosen one.
+    # 1. Version: the year large, the edition below.
+    New-Section $y 'Version'
+    $y += 32
     $vp = New-Object System.Windows.Forms.Panel
-    $vp.Location = New-Object System.Drawing.Point($M, $y)
-    $vp.Size = New-Object System.Drawing.Size($GW, 72)
-    $vp.BackColor = $th.Panel
+    $vp.Location = New-Object System.Drawing.Point($CX, $y)
+    $vp.Size = New-Object System.Drawing.Size($GW, 64)
     $f.Controls.Add($vp)
-    $vCols = $versions.Count; $vGap = 10; $vPad = 12
-    $vBw = [Math]::Floor(($GW - 2 * $vPad - ($vCols - 1) * $vGap) / $vCols)
-    $yearFont = New-Object System.Drawing.Font('Segoe UI Semibold', 17)
-    $edFont   = New-Object System.Drawing.Font($fnt, 8.5)
+    $vGap = 10
+    $vBw = [Math]::Floor(($GW - ($versions.Count - 1) * $vGap) / $versions.Count)
+    $yearFont = New-Object System.Drawing.Font('Segoe UI Semibold', 16)
+    $edFont   = New-Object System.Drawing.Font($fnt, 8)
     $verButtons = New-Object System.Collections.ArrayList
-    for ($i = 0; $i -lt $vCols; $i++) {
+    for ($i = 0; $i -lt $versions.Count; $i++) {
         $b = New-Object System.Windows.Forms.Panel
         $b.Tag = $i
-        $b.Location = New-Object System.Drawing.Point(($vPad + $i * ($vBw + $vGap)), 8)
-        $b.Size = New-Object System.Drawing.Size($vBw, 56)
+        $b.Location = New-Object System.Drawing.Point(($i * ($vBw + $vGap)), 0)
+        $b.Size = New-Object System.Drawing.Size($vBw, 64)
         $b.Cursor = 'Hand'
         $b.Add_Click({ $state.Ver = [int]$this.Tag; Paint-VerButtons; Update-Summary })
         $b.Add_Paint({
@@ -529,15 +546,15 @@ function Show-MainForm {
             $on = ([int]$s.Tag -eq $state.Ver)
             $w = $s.ClientSize.Width; $h = $s.ClientSize.Height
             $pen = New-Object System.Drawing.Pen($(if ($on) { $th.CardOnBd } else { $th.CardBd }), $(if ($on) { 2 } else { 1 }))
-            $g.DrawRectangle($pen, 0, 0, $w - 1, $h - 1); $pen.Dispose()
+            $g.DrawRectangle($pen, $(if ($on) { 1 } else { 0 }), $(if ($on) { 1 } else { 0 }), $w - $(if ($on) { 2 } else { 1 }), $h - $(if ($on) { 2 } else { 1 })); $pen.Dispose()
             $year = ($v.Label -split ' ')[-1]
             $ed = ($v.Label -replace ' \d{4}$', '') -replace '^Office ', ''
-            [System.Windows.Forms.TextRenderer]::DrawText($g, $year, $yearFont, (New-Object System.Drawing.Point(12, 1)), $(if ($on) { $th.Accent } else { $th.Text }))
-            [System.Windows.Forms.TextRenderer]::DrawText($g, $ed, $edFont, (New-Object System.Drawing.Point(14, 36)), $th.Dim)
+            [System.Windows.Forms.TextRenderer]::DrawText($g, $year, $yearFont, (New-Object System.Drawing.Point(12, 6)), $(if ($on) { $th.Accent } else { $th.Text }))
+            [System.Windows.Forms.TextRenderer]::DrawText($g, $ed, $edFont, (New-Object System.Drawing.Point(14, 38)), $th.Dim)
             if ($on) {
-                $br = New-Object System.Drawing.SolidBrush($th.Accent); $g.FillEllipse($br, $w - 26, 8, 16, 16); $br.Dispose()
-                $cp = New-Object System.Drawing.Pen([System.Drawing.Color]::White, 2)
-                $g.DrawLines($cp, [System.Drawing.Point[]]@((New-Object System.Drawing.Point(($w - 22), 16)), (New-Object System.Drawing.Point(($w - 19), 19)), (New-Object System.Drawing.Point(($w - 14), 13)))); $cp.Dispose()
+                $br = New-Object System.Drawing.SolidBrush($th.Accent); $g.FillEllipse($br, $w - 26, 10, 16, 16); $br.Dispose()
+                $cp = New-Object System.Drawing.Pen($white, 2)
+                $g.DrawLines($cp, [System.Drawing.Point[]]@((New-Object System.Drawing.Point(($w - 22), 18)), (New-Object System.Drawing.Point(($w - 19), 21)), (New-Object System.Drawing.Point(($w - 14), 15)))); $cp.Dispose()
             }
         })
         $vp.Controls.Add($b)
@@ -550,19 +567,17 @@ function Show-MainForm {
         }
     }
     Paint-VerButtons
-    $y += 72 + 20
+    $y += 64 + 26
 
     # 2. Language
-    New-StepTitle $y '2' 'Choose the language'
-    $y += 28
+    New-Section $y 'Language'
+    $y += 32
+    $lCols = 5; $lGap = 8; $lBh = 32
     $langPanel = New-Object System.Windows.Forms.Panel
-    $langPanel.Location = New-Object System.Drawing.Point($M, $y)
-    $langPanel.Size = New-Object System.Drawing.Size($GW, 80)
-    $langPanel.BackColor = $th.Panel
+    $langPanel.Location = New-Object System.Drawing.Point($CX, $y)
+    $langPanel.Size = New-Object System.Drawing.Size($GW, (2 * $lBh + $lGap))
     $f.Controls.Add($langPanel)
-
-    $lCols = 5; $lGap = 10; $lPad = 12; $lBh = 30
-    $lBw = [Math]::Floor(($GW - 2 * $lPad - ($lCols - 1) * $lGap) / $lCols)
+    $lBw = [Math]::Floor(($GW - ($lCols - 1) * $lGap) / $lCols)
     $langButtons = New-Object System.Collections.ArrayList
     for ($i = 0; $i -lt $langs.Count; $i++) {
         $lg = $langs[$i]; $col = $i % $lCols; $row = [Math]::Floor($i / $lCols)
@@ -570,10 +585,11 @@ function Show-MainForm {
         $b.Tag = $lg.Code
         $b.Text = "  $($lg.Name)"
         $b.TextAlign = 'MiddleLeft'
-        $b.Image = New-FlagImage $lg.Flag
+        $b.Image = New-FlagImage $lg.Flag 26 18
         $b.ImageAlign = 'MiddleLeft'
         $b.TextImageRelation = 'ImageBeforeText'
-        $b.Location = New-Object System.Drawing.Point(($lPad + $col * ($lBw + $lGap)), (8 + $row * ($lBh + 6)))
+        $b.Padding = New-Object System.Windows.Forms.Padding(6, 0, 0, 0)
+        $b.Location = New-Object System.Drawing.Point(($col * ($lBw + $lGap)), ($row * ($lBh + $lGap)))
         $b.Size = New-Object System.Drawing.Size($lBw, $lBh)
         $b.FlatStyle = 'Flat'
         $b.FlatAppearance.BorderSize = 1
@@ -590,33 +606,32 @@ function Show-MainForm {
             $b.BackColor = if ($on) { $th.CardOn } else { $th.Panel }
             $b.ForeColor = if ($on) { $th.Text } else { $th.Dim }
             $b.FlatAppearance.BorderColor = if ($on) { $th.CardOnBd } else { $th.CardBd }
+            $b.FlatAppearance.MouseOverBackColor = if ($on) { $th.CardOn } else { $th.Hover }
             $b.Font = if ($on) { $fontBold } else { $fontNormal }
         }
     }
     Paint-LangButtons
-    $y += 80 + 20
+    $y += 2 * $lBh + $lGap + 26
 
-    # 3. Applications
-    New-StepTitle $y '3' 'Choose the applications'
-    $y += 28
+    # 3. Applications: one tile per app, tinted with the app's colour when chosen.
+    New-Section $y 'Applications'
+    $selLink = New-Object System.Windows.Forms.LinkLabel
+    $selLink.Location = New-Object System.Drawing.Point(($CX + $GW - 160), ($y + 5))
+    $selLink.Size = New-Object System.Drawing.Size(160, 20)
+    $selLink.TextAlign = 'TopRight'
+    $selLink.Font = New-Object System.Drawing.Font($fnt, 9)
+    $selLink.LinkBehavior = 'HoverUnderline'
+    $selLink.LinkColor = $th.Link; $selLink.ActiveLinkColor = $th.Link
+    $selLink.BackColor = [System.Drawing.Color]::Transparent
+    $f.Controls.Add($selLink)
+    $y += 32
+
+    $cols = 5; $gap = 8; $cardH = 96
+    $bw = [Math]::Floor(($GW - ($cols - 1) * $gap) / $cols)
     $ap = New-Object System.Windows.Forms.Panel
-    $ap.Location = New-Object System.Drawing.Point($M, $y)
-    $ap.Size = New-Object System.Drawing.Size($GW, 174)
-    $ap.BackColor = $th.Panel
+    $ap.Location = New-Object System.Drawing.Point($CX, $y)
+    $ap.Size = New-Object System.Drawing.Size($GW, (2 * $cardH + $gap))
     $f.Controls.Add($ap)
-
-    $csa = New-Object System.Windows.Forms.CheckBox
-    $csa.Text = 'Select all applications'
-    $csa.Location = New-Object System.Drawing.Point(12, 8)
-    $csa.Size = New-Object System.Drawing.Size(200, 20)
-    $csa.Font = $fontBold
-    $csa.BackColor = [System.Drawing.Color]::Transparent
-    $csa.ForeColor = $th.Text
-    $ap.Controls.Add($csa)
-
-    $pd = 12; $gap = 10; $cols = 5; $cardH = 62
-    $spc = [Math]::Floor(($GW - 2 * $pd - ($cols - 1) * $gap) / $cols) + $gap
-    $bw = $spc - $gap
     $checks = New-Object System.Collections.ArrayList
     $cards = @{}
 
@@ -624,130 +639,126 @@ function Show-MainForm {
         $a = $apps[$i]; $col = $i % $cols; $row = [Math]::Floor($i / $cols)
         $card = New-Object System.Windows.Forms.Panel
         $card.Tag = $a.I
-        $card.Location = New-Object System.Drawing.Point(($pd + $col * $spc), (34 + $row * ($cardH + 8)))
+        $card.Location = New-Object System.Drawing.Point(($col * ($bw + $gap)), ($row * ($cardH + $gap)))
         $card.Size = New-Object System.Drawing.Size($bw, $cardH)
         $card.Cursor = 'Hand'
-        # Border in the app's own color when selected, grey otherwise.
         $card.Add_Paint({
             param($s, $e)
             $g = $e.Graphics
             $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
             $on = $cards[[string]$s.Tag].Check.Checked
             $ac = $appColors[[string]$s.Tag].D
-            $w = $s.ClientSize.Width; $by = $s.ClientSize.Height - 24
-            $pen = New-Object System.Drawing.Pen($(if ($on) { $ac } else { $th.CardBd }), $(if ($on) { 2 } else { 1 }))
-            $g.DrawRectangle($pen, 0, 0, $w - 1, $s.ClientSize.Height - 1); $pen.Dispose()
+            $w = $s.ClientSize.Width; $h = $s.ClientSize.Height
+            if ($on) { $pen = New-Object System.Drawing.Pen($ac, 2); $g.DrawRectangle($pen, 1, 1, $w - 2, $h - 2) }
+            else { $pen = New-Object System.Drawing.Pen($th.CardBd, 1); $g.DrawRectangle($pen, 0, 0, $w - 1, $h - 1) }
+            $pen.Dispose()
             # Selection badge: filled circle with a tick in the app colour, or an empty ring.
             if ($on) {
-                $br = New-Object System.Drawing.SolidBrush($ac); $g.FillEllipse($br, $w - 24, $by, 16, 16); $br.Dispose()
-                $cp = New-Object System.Drawing.Pen([System.Drawing.Color]::White, 2)
-                $g.DrawLines($cp, [System.Drawing.Point[]]@((New-Object System.Drawing.Point(($w - 20), ($by + 8))), (New-Object System.Drawing.Point(($w - 17), ($by + 11))), (New-Object System.Drawing.Point(($w - 12), ($by + 5))))); $cp.Dispose()
+                $br = New-Object System.Drawing.SolidBrush($ac); $g.FillEllipse($br, $w - 24, 8, 16, 16); $br.Dispose()
+                $cp = New-Object System.Drawing.Pen($white, 2)
+                $g.DrawLines($cp, [System.Drawing.Point[]]@((New-Object System.Drawing.Point(($w - 20), 16)), (New-Object System.Drawing.Point(($w - 17), 19)), (New-Object System.Drawing.Point(($w - 12), 13)))); $cp.Dispose()
             } else {
-                $rp = New-Object System.Drawing.Pen($th.CardBd, 1.5); $g.DrawEllipse($rp, $w - 24, $by, 16, 16); $rp.Dispose()
+                $rp = New-Object System.Drawing.Pen($th.CardBd, 1.5); $g.DrawEllipse($rp, $w - 24, 8, 16, 16); $rp.Dispose()
             }
         })
         $ap.Controls.Add($card)
 
-        $strip = New-Object System.Windows.Forms.Panel
-        $strip.Location = New-Object System.Drawing.Point(0, 0)
-        $strip.Size = New-Object System.Drawing.Size(5, $cardH)
-        $strip.BackColor = $appColors[$a.I].D
-        $card.Controls.Add($strip)
-
         $pic = New-Object System.Windows.Forms.PictureBox
         $pic.Image = New-AppLogo $a.I 36
         $pic.BackColor = [System.Drawing.Color]::Transparent
-        $pic.Location = New-Object System.Drawing.Point(12, 13)
+        $pic.Location = New-Object System.Drawing.Point([int](($bw - 36) / 2), 12)
         $pic.Size = New-Object System.Drawing.Size(36, 36)
         $pic.Tag = $a.I
         $card.Controls.Add($pic)
 
-        $lbl = New-Label $card 54 12 ($bw - 58) 18 $a.D 8.5 'Bold'
-        $lbl.Tag = $a.I
-        $sub = New-Label $card 54 31 ($bw - 76) 16 $a.S 7.5 'Regular' $th.Dim
-        $sub.Tag = $a.I
+        $lbl = New-Label $card 4 53 ($bw - 8) 20 $(if ($a.N) { $a.N } else { $a.D }) 8.5 'Bold'
+        $lbl.TextAlign = 'TopCenter'; $lbl.Tag = $a.I
+        $sub = New-Label $card 4 72 ($bw - 8) 19 $a.S 7.5 'Regular' $th.Dim
+        $sub.TextAlign = 'TopCenter'; $sub.Tag = $a.I
 
         $c = New-Object System.Windows.Forms.CheckBox
         $c.Tag = $a.I
-        $c.Location = New-Object System.Drawing.Point(54, 32)
-        $c.Size = New-Object System.Drawing.Size(20, 20)
         $c.Checked = if ($state.ContainsKey('Picked')) { $state.Picked -contains $a.I } else { $a.C }
-        $c.BackColor = [System.Drawing.Color]::Transparent
-        $c.Visible = $false   # state holder; the card paints its own badge
+        $c.Visible = $false   # state holder; the tile paints its own badge
         $card.Controls.Add($c)
         [void]$checks.Add($c)
-        $cards[$a.I] = @{ Check = $c; Card = $card; Strip = $strip }
+        $cards[$a.I] = @{ Check = $c; Card = $card; Tint = (Get-Blend $th.Panel $appColors[$a.I].D $th.TintAmt) }
 
         $toggle = { $chk = $cards[[string]$this.Tag].Check; $chk.Checked = -not $chk.Checked }
-        $strip.Tag = $a.I; $strip.Cursor = 'Hand'
-        $card.Add_Click($toggle); $pic.Add_Click($toggle); $lbl.Add_Click($toggle); $sub.Add_Click($toggle); $strip.Add_Click($toggle)
+        $card.Add_Click($toggle); $pic.Add_Click($toggle); $lbl.Add_Click($toggle); $sub.Add_Click($toggle)
         $c.Add_CheckedChanged({
-            if (-not $state.Updating) {
-                $all = $true; foreach ($x in $checks) { if (-not $x.Checked) { $all = $false; break } }
-                $state.Updating = $true; $csa.Checked = $all; $state.Updating = $false
-            }
+            if (-not $state.Updating) { Update-SelLink }
             Paint-Cards; Update-Summary
         })
     }
     function Paint-Cards {
         foreach ($k in $cards.Keys) {
-            $on = $cards[$k].Check.Checked
-            $cards[$k].Card.BackColor = if ($on) { $th.Panel } else { $th.Bg }
-            $cards[$k].Strip.Visible = $on
+            $cards[$k].Card.BackColor = if ($cards[$k].Check.Checked) { $cards[$k].Tint } else { $th.Panel }
             $cards[$k].Card.Invalidate()
         }
     }
-    $csa.Add_CheckedChanged({
-        if ($state.Updating) { return }
-        $state.Updating = $true
-        foreach ($x in $checks) { $x.Checked = $csa.Checked }
-        $state.Updating = $false
-        Paint-Cards; Update-Summary
-    })
-    $state.Updating = $true
-    $csa.Checked = @($checks | Where-Object { -not $_.Checked }).Count -eq 0
-    $state.Updating = $false
-    Paint-Cards
-    $y += 174 + 18
-
-    # Summary
-    $sum = New-Object System.Windows.Forms.Panel
-    $sum.Location = New-Object System.Drawing.Point($M, $y)
-    $sum.Size = New-Object System.Drawing.Size($GW, 76)
-    $sum.BackColor = $th.Panel
-    $sum.Add_Paint({
-        param($s, $e)
-        $pen = New-Object System.Drawing.Pen($th.Border)
-        $e.Graphics.DrawRectangle($pen, 0, 0, $s.ClientSize.Width - 1, $s.ClientSize.Height - 1)
-        $pen.Dispose()
-    })
-    $f.Controls.Add($sum)
-    function Add-SummaryField {
-        param([int]$X, [int]$Y, [string]$Caption)
-        [void](New-Label $sum $X $Y 410 14 $Caption 7.5 'Bold' $th.Dim)
-        $v = New-Label $sum $X ($Y + 14) 410 18 '' 9
-        $v.AutoEllipsis = $true
-        return $v
+    function Update-SelLink {
+        $selLink.Text = if (@($checks | Where-Object { -not $_.Checked }).Count -eq 0) { 'Clear all' } else { 'Select all' }
     }
-    $sumEd   = Add-SummaryField 14 8 'EDITION'
-    $sumLang = Add-SummaryField 14 40 'LANGUAGE'
-    $sumArch = Add-SummaryField 440 8 'ARCHITECTURE'
-    $sumApps = Add-SummaryField 440 40 'APPLICATIONS'
-    $y += 86
+    $selLink.Add_LinkClicked({
+        $target = @($checks | Where-Object { -not $_.Checked }).Count -gt 0
+        $state.Updating = $true
+        foreach ($x in $checks) { $x.Checked = $target }
+        $state.Updating = $false
+        Update-SelLink; Paint-Cards; Update-Summary
+    })
+    Update-SelLink
+    Paint-Cards
+    $y += 2 * $cardH + $gap + 26
 
-    # Status + progress
-    $sb = New-Label $f $M $y $GW 18 'Ready to install' 9 'Regular' $th.Dim
-    $y += 22
+    # ---- status, progress and buttons
     $track = New-Object System.Windows.Forms.Panel
-    $track.Location = New-Object System.Drawing.Point($M, $y)
-    $track.Size = New-Object System.Drawing.Size($GW, 6)
+    $track.Location = New-Object System.Drawing.Point($CX, $y)
+    $track.Size = New-Object System.Drawing.Size($GW, 4)
     $track.BackColor = $th.Track
     $f.Controls.Add($track)
     $fill = New-Object System.Windows.Forms.Panel
     $fill.Location = New-Object System.Drawing.Point(0, 0)
-    $fill.Size = New-Object System.Drawing.Size(0, 6)
+    $fill.Size = New-Object System.Drawing.Size(0, 4)
     $fill.BackColor = $th.Accent
     $track.Controls.Add($fill)
+    $y += 20
+
+    $biW = 180; $bcW = 110
+    $sb = New-Label $f $CX $y ($GW - $biW - $bcW - 30) 40 'Ready to install.' 9 'Regular' $th.Dim
+    $sb.TextAlign = 'MiddleLeft'; $sb.AutoEllipsis = $true
+
+    $bc = New-Object System.Windows.Forms.Button
+    $bc.Text = 'Close'
+    $bc.Location = New-Object System.Drawing.Point(($CX + $GW - $biW - 12 - $bcW), $y)
+    $bc.Size = New-Object System.Drawing.Size($bcW, 40)
+    $bc.Font = New-Object System.Drawing.Font($fnt, 9.5)
+    $bc.FlatStyle = 'Flat'
+    $bc.FlatAppearance.BorderColor = $th.Border
+    $bc.FlatAppearance.MouseOverBackColor = $th.Hover
+    $bc.BackColor = $th.Panel
+    $bc.ForeColor = $th.Text
+    $bc.Cursor = 'Hand'
+    $f.Controls.Add($bc)
+
+    $bi = New-Object System.Windows.Forms.Button
+    $bi.Text = 'Install Office'
+    $bi.Location = New-Object System.Drawing.Point(($CX + $GW - $biW), $y)
+    $bi.Size = New-Object System.Drawing.Size($biW, 40)
+    $bi.Font = New-Object System.Drawing.Font($fnt, 9.5, [System.Drawing.FontStyle]::Bold)
+    $bi.FlatStyle = 'Flat'
+    $bi.FlatAppearance.BorderSize = 0
+    $bi.FlatAppearance.MouseOverBackColor = $th.AccentH
+    $bi.BackColor = $th.Accent
+    $bi.ForeColor = $white
+    $bi.Cursor = 'Hand'
+    $f.Controls.Add($bi)
+    $FH = $y + 40 + 28
+
+    $f.ClientSize = New-Object System.Drawing.Size($FW, $FH)
+    $sd.Height = $FH
+    $bt.Location = New-Object System.Drawing.Point(24, ($FH - 100))
+    $sdFoot.Top = $FH - 56
 
     function Set-Progress {
         param([int]$Pct, [string]$Text, [string]$State = 'run')
@@ -761,59 +772,30 @@ function Show-MainForm {
             'idle'  { $fill.BackColor = $th.Accent; $sb.ForeColor = $th.Dim }
             default { $fill.BackColor = $th.Accent; $sb.ForeColor = $th.Text }
         }
+        $sd.Invalidate()
         [System.Windows.Forms.Application]::DoEvents()
     }
 
     function Get-SelectedTags { @($checks | Where-Object { $_.Checked } | ForEach-Object { [string]$_.Tag }) }
 
+    # The sidebar is the summary: each step shows what will be installed.
     function Update-Summary {
-        $sumEd.Text = $versions[$state.Ver].Label
-        $sumLang.Text = "$(($langs | Where-Object { $_.Code -eq $state.Lang }).Name) ($($state.Lang))"
-        $sumArch.Text = "$arch-bit"
+        $stepVal[0].Text = $versions[$state.Ver].Label -replace '^Office ', ''
+        $stepVal[1].Text = "$(($langs | Where-Object { $_.Code -eq $state.Lang }).Name) ($($state.Lang))"
         $picked = Get-SelectedTags
         if ($picked.Count -eq 0) {
-            $sumApps.Text = 'Nothing selected'
-            $sumApps.ForeColor = $th.Warn
+            $stepVal[2].Text = 'Nothing selected yet'
+            $stepVal[2].ForeColor = $th.SideWarn
         } else {
-            $sumApps.Text = (@($picked | ForEach-Object { $t = $_; ($apps | Where-Object { $_.I -eq $t }).D }) -join ', ')
-            $sumApps.ForeColor = $th.Text
+            $names = @($picked | ForEach-Object { $t = $_; ($apps | Where-Object { $_.I -eq $t }).D })
+            # Two lines at most: name the first three, count the rest.
+            $stepVal[2].Text = if ($names.Count -gt 3) { "$(($names[0..2]) -join ', ') and $($names.Count - 3) more" } else { $names -join ', ' }
+            $stepVal[2].ForeColor = $th.HeadDim
         }
+        $stepVal[3].Text = "$arch-bit Windows, without activation"
     }
     Update-Summary
-    $y += 24
 
-    # Buttons
-    $biW = 200; $bcW = 140; $btnGap = 14
-    $btnStart = [Math]::Floor(($FW - $biW - $bcW - $btnGap) / 2)
-    $bi = New-Object System.Windows.Forms.Button
-    $bi.Text = "$([char]0x25B6)  Install Office"
-    $bi.Location = New-Object System.Drawing.Point($btnStart, $y)
-    $bi.Size = New-Object System.Drawing.Size($biW, 40)
-    $bi.Font = New-Object System.Drawing.Font($fnt, 9.5, [System.Drawing.FontStyle]::Bold)
-    $bi.FlatStyle = 'Flat'
-    $bi.FlatAppearance.BorderSize = 0
-    $bi.FlatAppearance.MouseOverBackColor = $th.AccentH
-    $bi.BackColor = $th.Accent
-    $bi.ForeColor = [System.Drawing.Color]::White
-    $bi.Cursor = 'Hand'
-    $f.Controls.Add($bi)
-
-    $bc = New-Object System.Windows.Forms.Button
-    $bc.Text = "$([char]0x2715)  Close"
-    $bc.Location = New-Object System.Drawing.Point(($btnStart + $biW + $btnGap), $y)
-    $bc.Size = New-Object System.Drawing.Size($bcW, 40)
-    $bc.Font = New-Object System.Drawing.Font($fnt, 9.5)
-    $bc.FlatStyle = 'Flat'
-    $bc.FlatAppearance.BorderColor = $th.Border
-    $bc.FlatAppearance.MouseOverBackColor = $th.Track
-    $bc.BackColor = $th.Panel
-    $bc.ForeColor = $th.Dim
-    $bc.Cursor = 'Hand'
-    $f.Controls.Add($bc)
-
-    $by = New-Label $f $M ($y + 50) $GW 18 "Microsoft Office Installer 2.1  $([char]0x00B7)  by Matthew Garay  $([char]0x00B7)  github.com/Matthew-Garay" 8.5 'Regular' $th.Dim
-    $by.TextAlign = 'MiddleCenter'
-    $f.ClientSize = New-Object System.Drawing.Size($FW, ($y + 80))
 
     $bc.Add_Click({ $f.Close() })
     $bt.Add_Click({

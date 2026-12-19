@@ -145,6 +145,8 @@ It needs a retired version of the Office Deployment Tool and is out of support.
 
 [![Gmail](https://skillicons.dev/icons?i=gmail)](mailto:1911.garay.perez@gmail.com "Gmail")&nbsp;&nbsp;&nbsp;[![GitHub](https://skillicons.dev/icons?i=github)](https://github.com/Matthew-Garay "GitHub")&nbsp;&nbsp;&nbsp;[![LinkedIn](https://skillicons.dev/icons?i=linkedin)](https://www.linkedin.com/in/matthewgarayperez/ "LinkedIn")
 
+**Matthew Garay** · [1911.garay.perez@gmail.com](mailto:1911.garay.perez@gmail.com)
+
 </div>
 
 ---

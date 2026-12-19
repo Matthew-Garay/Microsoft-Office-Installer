@@ -105,9 +105,9 @@ function Color {
     Write-Host $T -ForegroundColor $C -NoNewline
 }
 function Rule { Color ('  ' + ([string][char]0x2500) * 74) 'DarkGray'; Write-Host '' }
-function Ok   { param([string]$M) Color "  $([char]0x2714) " 'Green';  Color $M 'White'; Write-Host '' }
-function Fail { param([string]$M) Color "  $([char]0x2718) " 'Red';    Color $M 'Red';   Write-Host '' }
-function Info { param([string]$M) Color "  $([char]0x25B8) " 'Cyan';   Color $M 'White'; Write-Host '' }
+function Ok   { param([string]$M) Color "  $([char]0x2714)  " 'Green';  Color $M 'White'; Write-Host '' }
+function Fail { param([string]$M) Color "  $([char]0x2718)  " 'Red';   Color $M 'Red';   Write-Host '' }
+function Info { param([string]$M) Color "  $([char]0x25B8)  " 'Cyan';  Color $M 'White'; Write-Host '' }
 function Warn { param([string]$M) Color "  !  " 'Yellow';              Color $M 'Yellow'; Write-Host '' }
 function Dim  { param([string]$M) Color "    $M" 'DarkGray'; Write-Host '' }
 
@@ -127,47 +127,92 @@ function Wait-Exit {
     try { [void](Read-Host) } catch {}
 }
 
+# The Office mark drawn with block characters in red, the title beside it.
 function Show-Banner {
     Clear-Host
-    $W = 66
-    $h = [string][char]0x2550
-    function Box([string]$txt, [string]$col) {
-        $pad = $W - $txt.Length
-        $l = [Math]::Floor($pad / 2); $r = $pad - $l
-        Color ("  $([char]0x2551)" + (' ' * $l)) 'Cyan'
-        Color $txt $col
-        Color ((' ' * $r) + "$([char]0x2551)") 'Cyan'
+    $up = [string][char]0x2580; $lo = [string][char]0x2584; $fu = [string][char]0x2588
+    $mark = @(
+        "  $($lo * 7)",
+        " $($fu * 2)$($up * 3)$($fu * 3)",
+        " $($fu * 2)   $($fu * 3)",
+        " $($fu * 2)$($lo * 3)$($fu * 3)",
+        "  $($up * 7)"
+    )
+    $text = @(
+        @('', 'White'),
+        @('Microsoft Office Installer', 'White'),
+        @('Command line edition, version 2.1', 'Gray'),
+        @('by Matthew Garay', 'DarkGray'),
+        @('', 'White')
+    )
+    Write-Host ''
+    for ($i = 0; $i -lt $mark.Count; $i++) {
+        Color ('  ' + $mark[$i].PadRight(12)) 'Red'
+        Color $text[$i][0] $text[$i][1]
         Write-Host ''
     }
-    Write-Host ''
-    Color ("  $([char]0x2554)" + ($h * $W) + "$([char]0x2557)") 'Cyan'; Write-Host ''
-    Box 'MICROSOFT OFFICE INSTALLER' 'White'
-    Box 'Command Line Edition' 'Cyan'
-    Color ("  $([char]0x255A)" + ($h * $W) + "$([char]0x255D)") 'Cyan'; Write-Host ''
-    $by = 'by Matthew Garay'
-    Color ((' ' * [Math]::Floor((($W + 4) - $by.Length) / 2)) + $by) 'DarkGray'; Write-Host ''
     Write-Host ''
     Rule
 }
 
+# Step track: done steps in green, the current one in cyan, the rest in grey.
+$stepNames = @('Version', 'Language', 'Applications', 'Install')
 function Show-Step {
     param([int]$N, [int]$Total, [string]$Title)
     Write-Host ''
-    Color "  $([char]0x25CF) STEP $N/$Total " 'Cyan'
-    Color "$([char]0x2500) " 'DarkGray'
-    Color $Title 'White'
+    Color '  '
+    for ($i = 1; $i -le $Total; $i++) {
+        if ($i -lt $N)      { Color "$([char]0x2714)  $($stepNames[$i - 1])" 'Green' }
+        elseif ($i -eq $N)  { Color "$([char]0x25CF) $($stepNames[$i - 1])" 'Cyan' }
+        else                { Color "$([char]0x25CB) $($stepNames[$i - 1])" 'DarkGray' }
+        if ($i -lt $Total) { Color "  $(([string][char]0x2500) * 3)  " 'DarkGray' }
+    }
+    Write-Host ''
+    Write-Host ''
+    Color "  $Title" 'White'
     Write-Host ''
     Write-Host ''
 }
 
-function Ask-Choice {
-    param([string[]]$Options, [int]$Default = 1)
-    for ($i = 0; $i -lt $Options.Count; $i++) {
-        Color ('    {0,2}. ' -f ($i + 1)) 'DarkGray'
-        Color $Options[$i] 'White'
+# Prints numbered options, in two columns when Columns is 2.
+function Write-Options {
+    param([string[]]$Options, [string[]]$Notes = @(), [int]$Columns = 1)
+    $rows = [Math]::Ceiling($Options.Count / $Columns)
+    for ($r = 0; $r -lt $rows; $r++) {
+        for ($c = 0; $c -lt $Columns; $c++) {
+            $i = $c * $rows + $r
+            if ($i -ge $Options.Count) { continue }
+            Color ('    {0,2}  ' -f ($i + 1)) 'Cyan'
+            $cell = $Options[$i]
+            if ($Columns -gt 1 -and $c -lt $Columns - 1) { $cell = $cell.PadRight(30) }
+            Color $cell 'White'
+            if ($Notes.Count -gt $i -and $Notes[$i]) { Color "  $($Notes[$i])" 'DarkGray' }
+        }
         Write-Host ''
     }
     Write-Host ''
+}
+
+# A box around the summary lines (pairs of caption and value).
+function Show-Box {
+    param([object[]]$Lines)
+    $w = 70
+    $h = [string][char]0x2500; $v = [string][char]0x2502
+    Color ("  $([char]0x250C)" + ($h * $w) + "$([char]0x2510)") 'DarkGray'; Write-Host ''
+    foreach ($ln in $Lines) {
+        $val = [string]$ln[1]
+        if ($val.Length -gt $w - 14) { $val = $val.Substring(0, $w - 17) + '...' }
+        Color "  $v " 'DarkGray'
+        Color ([string]$ln[0]).PadRight(11) 'Gray'
+        Color $val.PadRight($w - 12) 'White'
+        Color "$v" 'DarkGray'; Write-Host ''
+    }
+    Color ("  $([char]0x2514)" + ($h * $w) + "$([char]0x2518)") 'DarkGray'; Write-Host ''
+}
+
+function Ask-Choice {
+    param([string[]]$Options, [int]$Default = 1, [int]$Columns = 1)
+    Write-Options -Options $Options -Columns $Columns
     Dim "Enter a number 1-$($Options.Count), or press Enter for $Default"
     while ($true) {
         Color '  > ' 'Cyan'
@@ -180,14 +225,7 @@ function Ask-Choice {
 }
 
 function Ask-Apps {
-    for ($i = 0; $i -lt $appCatalog.Count; $i++) {
-        $a = $appCatalog[$i]
-        Color ('    {0,2}. ' -f ($i + 1)) 'DarkGray'
-        Color $a.Label 'White'
-        if ($a.Addon) { Color '  (separate product)' 'DarkGray' }
-        Write-Host ''
-    }
-    Write-Host ''
+    Write-Options -Options @($appCatalog | ForEach-Object { $_.Label }) -Notes @($appCatalog | ForEach-Object { if ($_.Addon) { 'separate product' } else { '' } }) -Columns 2
     Dim 'Numbers separated by commas, e.g. 1,2,3 = Word, Excel, PowerPoint.'
     Dim 'Press Enter for 1,2,3. Type "all" for everything.'
     while ($true) {
@@ -424,16 +462,16 @@ try {
     $doService = $fixKeys -contains 'service'
     if ($existing) { Dim "Using $arch-bit to match the installed Office."; Write-Host '' }
 
-    Show-Step 1 4 'Select the Office version'
+    Show-Step 1 4 'Which version of Office?'
     $ver = $versions[(Ask-Choice -Options @($versions | ForEach-Object { $_.Label }))]
     Ok $ver.Label
 
-    Show-Step 2 4 'Select the language'
-    $langIndex = Ask-Choice -Options @($languages | ForEach-Object { "$($_.Name) ($($_.Code))" })
+    Show-Step 2 4 'Which language?'
+    $langIndex = Ask-Choice -Options @($languages | ForEach-Object { "$($_.Name) ($($_.Code))" }) -Columns 2
     $lang = $languages[$langIndex].Code
     Ok $lang
 
-    Show-Step 3 4 'Select the applications'
+    Show-Step 3 4 'Which applications?'
     $selected = Ask-Apps
     foreach ($t in $selected) { Dim "+ $(($appCatalog | Where-Object { $_.Tag -eq $t }).Label)" }
     if ($ver.C -eq 'PerpetualVL2024' -and $selected -contains 'Publisher') {
@@ -441,11 +479,12 @@ try {
     }
 
     Write-Host ''
-    Color '  Summary' 'White'; Write-Host ''
-    Dim "Edition  : $($ver.Label)"
-    Dim "Language : $lang"
-    Dim "Apps     : $(($selected | ForEach-Object { $t = $_; ($appCatalog | Where-Object { $_.Tag -eq $t }).Label }) -join ', ')"
-    Dim "System   : $arch-bit"
+    Show-Box @(
+        @('Edition', $ver.Label),
+        @('Language', $lang),
+        @('Apps', (($selected | ForEach-Object { $t = $_; ($appCatalog | Where-Object { $_.Tag -eq $t }).Label }) -join ', ')),
+        @('System', "$arch-bit Windows")
+    )
     Dim 'Office is installed only. Activate it with your own license key.'
     Write-Host ''
     Color '  Press Enter to start, or type n to cancel: ' 'White'
@@ -457,7 +496,7 @@ try {
         return
     }
 
-    Show-Step 4 4 'Download and install'
+    Show-Step 4 4 'Downloading and installing'
     Initialize-Odt
     Ok 'Office Deployment Tool ready'
 
