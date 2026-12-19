@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.2.3] - 2026-12-18
+
 ### Fixed
 
 - Graphical edition: the language flags lost part of their left border, which showed on the white Japanese flag in the light theme.
@@ -118,7 +120,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Automatic elevation, existing-Office detection and temp-file cleanup.
 - Multilingual landing page (`index.html`).
 
-[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.2...HEAD
+[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.3...HEAD
+[2.2.3]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.2...v2.2.3
 [2.2.2]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.1...v2.2.2
 [2.2.1]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.1.0...v2.2.0
