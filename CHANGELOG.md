@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.2.4] - 2026-12-23
+
 ### Changed
 
 - README: the links under the title and the "About the Project" section were removed; the app logos sit under the title. System requirements are a row of five items with icons (Windows, PowerShell, administrator, disk space, internet). The FAQ uses collapsible questions, so each answer no longer runs into its question, and gains an entry on where to look when something fails. The notes about administrator rights and activation use GitHub's note boxes. Contact shows only the Gmail, GitHub and LinkedIn icons, now stored in the repository.
@@ -128,7 +130,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Automatic elevation, existing-Office detection and temp-file cleanup.
 - Multilingual landing page (`index.html`).
 
-[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.3...HEAD
+[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.4...HEAD
+[2.2.4]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.3...v2.2.4
 [2.2.3]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.2...v2.2.3
 [2.2.2]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.1...v2.2.2
 [2.2.1]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.0...v2.2.1
