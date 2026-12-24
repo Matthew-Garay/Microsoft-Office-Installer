@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- README: the links under the title and the "About the Project" section were removed; the app logos sit under the title. System requirements are a row of five items with icons (Windows, PowerShell, administrator, disk space, internet). The FAQ uses collapsible questions, so each answer no longer runs into its question, and gains an entry on where to look when something fails. The notes about administrator rights and activation use GitHub's note boxes. Contact shows only the Gmail, GitHub and LinkedIn icons, now stored in the repository.
+
 ### Fixed
 
 - Project page on phones: the execution policy command broke after a hyphen, so `-ExecutionPolicy` looked split in two; it now wraps only between words. The apps sit in two columns of rows instead of leaving Visio alone on the last row, the window preview shows its apps in one row of five, and the author's name in the footer no longer splits across lines.
