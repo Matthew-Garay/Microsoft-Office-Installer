@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- The graphical edition shows the Office logo in its title bar, in Alt+Tab and on its own taskbar button, instead of the generic window icon grouped under PowerShell. The README screenshots and the share image show it too.
+
 ### Changed
 
 - Office LTSC 2024 does not include Publisher. When you choose 2024, the graphical edition greys out the Publisher tile ("Not in 2024") and unticks it, and "Select all" leaves it out. The command line edition marks it as unavailable, leaves it out of `all` and asks again if you type it.

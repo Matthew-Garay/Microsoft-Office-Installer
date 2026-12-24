@@ -56,6 +56,19 @@ public class OfficeDpiHelper {
 }
 try { [void][OfficeDpiHelper]::SetProcessDpiAwareness(1) } catch { try { [void][OfficeDpiHelper]::SetProcessDPIAware() } catch {} }
 
+# Own taskbar button with the Office icon, instead of grouping under PowerShell. Must run before the first window.
+if (-not ('OfficeAppIdHelper' -as [type])) {
+    Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public class OfficeAppIdHelper {
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+    public static extern int SetCurrentProcessExplicitAppUserModelID(string id);
+}
+"@
+}
+try { [void][OfficeAppIdHelper]::SetCurrentProcessExplicitAppUserModelID('MatthewGaray.MicrosoftOfficeInstaller') } catch {}
+
 if (-not ('OfficeDwmHelper' -as [type])) {
     Add-Type -TypeDefinition @"
 using System;
@@ -278,6 +291,31 @@ function New-AppLogo {
     return $bmp
 }
 
+# Window and taskbar icon: an .ico built in memory from the Office logo, one PNG frame per size so Windows never upscales.
+function Get-AppIcon {
+    if ($script:appIcon) { return $script:appIcon }
+    $sizes = 16, 20, 24, 32, 40, 48, 64
+    $frames = foreach ($s in $sizes) {
+        $pm = New-Object System.IO.MemoryStream
+        (New-AppLogo 'Office' $s).Save($pm, [System.Drawing.Imaging.ImageFormat]::Png)
+        , $pm.ToArray()
+        $pm.Dispose()
+    }
+    $ms = New-Object System.IO.MemoryStream
+    $w = New-Object System.IO.BinaryWriter($ms)
+    $w.Write([uint16]0); $w.Write([uint16]1); $w.Write([uint16]$sizes.Count)
+    $offset = 6 + 16 * $sizes.Count
+    for ($i = 0; $i -lt $sizes.Count; $i++) {
+        $w.Write([byte]$sizes[$i]); $w.Write([byte]$sizes[$i]); $w.Write([byte]0); $w.Write([byte]0)
+        $w.Write([uint16]1); $w.Write([uint16]32); $w.Write([uint32]$frames[$i].Length); $w.Write([uint32]$offset)
+        $offset += $frames[$i].Length
+    }
+    foreach ($fr in $frames) { $w.Write($fr) }
+    $w.Flush(); $ms.Position = 0
+    $script:appIcon = New-Object System.Drawing.Icon($ms)
+    return $script:appIcon
+}
+
 function New-FlagImage {
     param([string]$Code, [int]$W = 32, [int]$H = 22)
     $bmp = New-Object System.Drawing.Bitmap($W, $H)
@@ -354,6 +392,7 @@ function Show-PrepDialog {
     $f = New-Object System.Windows.Forms.Form
     $f.AutoScaleMode = 'Dpi'
     $f.Text = 'Microsoft Office Installer - Preparation'
+    $f.Icon = Get-AppIcon
     $f.ClientSize = New-Object System.Drawing.Size(460, 150)
     $f.FormBorderStyle = 'FixedDialog'
     $f.ControlBox = $false
@@ -436,6 +475,7 @@ function Show-MainForm {
     $f = New-Object System.Windows.Forms.Form
     $f.AutoScaleMode = 'Dpi'
     $f.Text = 'Microsoft Office Installer'
+    $f.Icon = Get-AppIcon
     $f.ClientSize = New-Object System.Drawing.Size($FW, 640)
     if ($state.Loc) { $f.StartPosition = 'Manual'; $f.Location = $state.Loc } else { $f.StartPosition = 'CenterScreen' }
     $f.FormBorderStyle = 'FixedSingle'
