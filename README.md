@@ -34,6 +34,15 @@ Office LTSC 2024, 2021, 2019 and 2016 &nbsp;·&nbsp; Graphical and console editi
 
 <br>
 
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png">
+<img src="assets/screenshots/gui-light.png" alt="The graphical edition: version, language and app choices in one window" width="760">
+</picture>
+</p>
+
+<br>
+
 ## How to Install
 
 > [!IMPORTANT]
@@ -128,9 +137,9 @@ The installer tells you and asks before doing anything. If you agree, it closes 
 </details>
 
 <details>
-<summary><b>Why is Publisher skipped with Office LTSC 2024?</b></summary>
+<summary><b>Why can't I pick Publisher with Office LTSC 2024?</b></summary>
 <br>
-Publisher is not part of Office LTSC 2024, so the installer skips it and shows a notice.
+Microsoft retired Publisher and left it out of Office LTSC 2024. When you choose 2024, the graphical edition greys out the Publisher tile and the command line edition marks it as unavailable. It is still there for 2021, 2019 and 2016.
 </details>
 
 <details>
@@ -154,7 +163,7 @@ Microsoft-Office-Installer/
 ├── install-gui.ps1          Graphical installer (WinForms)
 ├── install-cli.ps1          Console installer (step-by-step prompts)
 ├── index.html               Multilingual project page (GitHub Pages)
-├── assets/                  Office and app logos, contact and requirement icons, favicon
+├── assets/                  Office and app logos, contact and requirement icons, screenshots, share image, favicon
 ├── docs/                    Architecture, decision records (ADR), troubleshooting
 ├── .github/                 Issue and pull request templates, CI workflows
 ├── CHANGELOG.md             Version history

@@ -224,8 +224,13 @@ function Ask-Choice {
     }
 }
 
+# NoPublisher: Office LTSC 2024 has no Publisher (Microsoft retired it), so it cannot be picked there.
 function Ask-Apps {
-    Write-Options -Options @($appCatalog | ForEach-Object { $_.Label }) -Notes @($appCatalog | ForEach-Object { if ($_.Addon) { 'separate product' } else { '' } }) -Columns 2
+    param([switch]$NoPublisher)
+    $notes = @($appCatalog | ForEach-Object {
+        if ($NoPublisher -and $_.Tag -eq 'Publisher') { 'not in Office LTSC 2024' } elseif ($_.Addon) { 'separate product' } else { '' }
+    })
+    Write-Options -Options @($appCatalog | ForEach-Object { $_.Label }) -Notes $notes -Columns 2
     Dim 'Numbers separated by commas, e.g. 1,2,3 = Word, Excel, PowerPoint.'
     Dim 'Press Enter for 1,2,3. Type "all" for everything.'
     while ($true) {
@@ -233,7 +238,7 @@ function Ask-Apps {
         $raw = Read-Host
         if ($null -eq $raw -or -not $raw.Trim()) { $raw = '1,2,3' }
         $raw = $raw.Trim()
-        if ($raw -eq 'all') { return @($appCatalog | ForEach-Object { $_.Tag }) }
+        if ($raw -eq 'all') { return @($appCatalog | Where-Object { -not ($NoPublisher -and $_.Tag -eq 'Publisher') } | ForEach-Object { $_.Tag }) }
         $picked = @(); $bad = $false
         foreach ($part in ($raw -split '[,\s]+')) {
             if (-not $part) { continue }
@@ -242,6 +247,7 @@ function Ask-Apps {
                 Fail "Not a valid option: $part"; $bad = $true; continue
             }
             $tag = $appCatalog[$n - 1].Tag
+            if ($NoPublisher -and $tag -eq 'Publisher') { Fail 'Publisher is not part of Office LTSC 2024. Pick other apps.'; $bad = $true; continue }
             if ($picked -notcontains $tag) { $picked += $tag }
         }
         if ($bad) { continue }
@@ -472,11 +478,8 @@ try {
     Ok $lang
 
     Show-Step 3 4 'Which applications?'
-    $selected = Ask-Apps
+    $selected = Ask-Apps -NoPublisher:($ver.C -eq 'PerpetualVL2024')
     foreach ($t in $selected) { Dim "+ $(($appCatalog | Where-Object { $_.Tag -eq $t }).Label)" }
-    if ($ver.C -eq 'PerpetualVL2024' -and $selected -contains 'Publisher') {
-        Warn 'Publisher is not part of Office LTSC 2024 and will be skipped.'
-    }
 
     Write-Host ''
     Show-Box @(

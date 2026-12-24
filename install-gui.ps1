@@ -539,7 +539,7 @@ function Show-MainForm {
         $b.Location = New-Object System.Drawing.Point(($i * ($vBw + $vGap)), 0)
         $b.Size = New-Object System.Drawing.Size($vBw, 64)
         $b.Cursor = 'Hand'
-        $b.Add_Click({ $state.Ver = [int]$this.Tag; Paint-VerButtons; Update-Summary })
+        $b.Add_Click({ $state.Ver = [int]$this.Tag; Paint-VerButtons; Sync-Availability; Update-Summary })
         $b.Add_Paint({
             param($s, $e)
             $g = $e.Graphics
@@ -654,8 +654,9 @@ function Show-MainForm {
             if ($on) { $pen = New-Object System.Drawing.Pen($ac, 2); $g.DrawRectangle($pen, 1, 1, $w - 2, $h - 2) }
             else { $pen = New-Object System.Drawing.Pen($th.CardBd, 1); $g.DrawRectangle($pen, 0, 0, $w - 1, $h - 1) }
             $pen.Dispose()
-            # Selection badge: filled circle with a tick in the app colour, or an empty ring.
-            if ($on) {
+            # Selection badge: filled circle with a tick in the app colour, or an empty ring; none when the app is not in this version.
+            if (-not (Test-AppAvailable ([string]$s.Tag))) { }
+            elseif ($on) {
                 $br = New-Object System.Drawing.SolidBrush($ac); $g.FillEllipse($br, $w - 24, 8, 16, 16); $br.Dispose()
                 $cp = New-Object System.Drawing.Pen($white, 2)
                 $g.DrawLines($cp, [System.Drawing.Point[]]@((New-Object System.Drawing.Point(($w - 20), 16)), (New-Object System.Drawing.Point(($w - 17), 19)), (New-Object System.Drawing.Point(($w - 12), 13)))); $cp.Dispose()
@@ -684,33 +685,50 @@ function Show-MainForm {
         $c.Visible = $false   # state holder; the tile paints its own badge
         $card.Controls.Add($c)
         [void]$checks.Add($c)
-        $cards[$a.I] = @{ Check = $c; Card = $card; Tint = (Get-Blend $th.Panel $appColors[$a.I].D $th.TintAmt) }
+        $cards[$a.I] = @{ Check = $c; Card = $card; Pic = $pic; Lbl = $lbl; Sub = $sub; Tag = $a.I; S = $a.S; Tint = (Get-Blend $th.Panel $appColors[$a.I].D $th.TintAmt) }
 
-        $toggle = { $chk = $cards[[string]$this.Tag].Check; $chk.Checked = -not $chk.Checked }
+        $toggle = { $t = [string]$this.Tag; if (-not (Test-AppAvailable $t)) { return }; $chk = $cards[$t].Check; $chk.Checked = -not $chk.Checked }
         $card.Add_Click($toggle); $pic.Add_Click($toggle); $lbl.Add_Click($toggle); $sub.Add_Click($toggle)
         $c.Add_CheckedChanged({
             if (-not $state.Updating) { Update-SelLink }
             Paint-Cards; Update-Summary
         })
     }
+    # Publisher is not part of Office LTSC 2024 (Microsoft retired it), so its tile is greyed out there.
+    function Test-AppAvailable {
+        param([string]$Tag)
+        -not ($Tag -eq 'Publisher' -and $versions[$state.Ver].C -eq 'PerpetualVL2024')
+    }
     function Paint-Cards {
         foreach ($k in $cards.Keys) {
-            $cards[$k].Card.BackColor = if ($cards[$k].Check.Checked) { $cards[$k].Tint } else { $th.Panel }
-            $cards[$k].Card.Invalidate()
+            $cd = $cards[$k]
+            $ok = Test-AppAvailable $k
+            $cd.Card.BackColor = if ($cd.Check.Checked -and $ok) { $cd.Tint } else { $th.Panel }
+            $cd.Card.Cursor = if ($ok) { 'Hand' } else { 'No' }
+            $cd.Pic.Image = New-AppLogo $k 36 $(if ($ok) { 255 } else { 80 })
+            $cd.Lbl.ForeColor = if ($ok) { $th.Text } else { $th.Dim }
+            $cd.Sub.Text = if ($ok) { $cd.S } else { 'Not in 2024' }
+            $cd.Card.Invalidate()
         }
     }
+    # Unticks apps the chosen version does not include, then repaints.
+    function Sync-Availability {
+        foreach ($k in $cards.Keys) {
+            if (-not (Test-AppAvailable $k) -and $cards[$k].Check.Checked) { $cards[$k].Check.Checked = $false }
+        }
+        Update-SelLink; Paint-Cards
+    }
     function Update-SelLink {
-        $selLink.Text = if (@($checks | Where-Object { -not $_.Checked }).Count -eq 0) { 'Clear all' } else { 'Select all' }
+        $selLink.Text = if (@($checks | Where-Object { -not $_.Checked -and (Test-AppAvailable ([string]$_.Tag)) }).Count -eq 0) { 'Clear all' } else { 'Select all' }
     }
     $selLink.Add_LinkClicked({
-        $target = @($checks | Where-Object { -not $_.Checked }).Count -gt 0
+        $target = @($checks | Where-Object { -not $_.Checked -and (Test-AppAvailable ([string]$_.Tag)) }).Count -gt 0
         $state.Updating = $true
-        foreach ($x in $checks) { $x.Checked = $target }
+        foreach ($x in $checks) { $x.Checked = $target -and (Test-AppAvailable ([string]$x.Tag)) }
         $state.Updating = $false
         Update-SelLink; Paint-Cards; Update-Summary
     })
-    Update-SelLink
-    Paint-Cards
+    Sync-Availability
     $y += 2 * $cardH + $gap + 26
 
     # ---- status, progress and buttons
@@ -826,9 +844,7 @@ function Show-MainForm {
             return
         }
 
-        $note = ''
-        if ($ver.C -eq 'PerpetualVL2024' -and $sel -contains 'Publisher') { $note = "`n`nNote: Publisher is not part of Office LTSC 2024 and will be skipped." }
-        $ask = "About to install:`n`n  Edition  : $($ver.Label)`n  Language : $lang`n  System   : $arch-bit`n  Apps     : $($sel -join ', ')$note`n`nOffice will be installed without activation. Continue?"
+        $ask = "About to install:`n`n  Edition  : $($ver.Label)`n  Language : $lang`n  System   : $arch-bit`n  Apps     : $($sel -join ', ')`n`nOffice will be installed without activation. Continue?"
         if ([System.Windows.Forms.MessageBox]::Show($ask, 'Microsoft Office Installer - Confirm', 'YesNo', 'Question') -ne 'Yes') {
             Set-Progress 0 'Cancelled. Nothing was changed.' 'idle'
             return
