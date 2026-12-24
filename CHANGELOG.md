@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Office LTSC 2024 does not include Publisher. When you choose 2024, the graphical edition greys out the Publisher tile ("Not in 2024") and unticks it, and "Select all" leaves it out. The command line edition marks it as unavailable, leaves it out of `all` and asks again if you type it.
 - README: a screenshot of the graphical edition under the title, in light or dark to match GitHub's theme.
 - Project page: links shared on social networks and chat apps show a large preview image (`assets/social-card.png`) instead of the small favicon.
+- Project page redesign with less decoration. The version cards became a table with Microsoft's support dates, the steps are numbered without cards, the apps show only their logos, and the checks are plain text in two columns. The drawn window was replaced with a real screenshot. "Technology, Version & Purpose" became "How it works", with the configuration file the installer writes. Contact moved into the footer. The texts are plainer in all four languages, and the pill badges and the "Recommended" tag were removed.
 
 ### Fixed
 
