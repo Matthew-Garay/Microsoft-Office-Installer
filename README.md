@@ -8,6 +8,8 @@
 
 Office LTSC 2024, 2021, 2019 and 2016 &nbsp;·&nbsp; Graphical and console editions &nbsp;·&nbsp; No external dependencies
 
+**English** &nbsp;·&nbsp; [Español](README.es.md) &nbsp;·&nbsp; [Français](README.fr.md) &nbsp;·&nbsp; [Deutsch](README.de.md)
+
 <br>
 
 <img src="assets/logos/word.png" alt="Word" title="Microsoft Word" width="40" height="40">
@@ -196,7 +198,7 @@ Microsoft-Office-Installer/
 ├── SECURITY.md              How to report vulnerabilities
 ├── CODE_OF_CONDUCT.md       Community guidelines
 ├── LICENSE                  MIT License
-└── README.md                This file
+└── README.md                This file (README.es.md, README.fr.md and README.de.md in Spanish, French and German)
 ```
 
 <br>

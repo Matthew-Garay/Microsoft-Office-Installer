@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- The README in Spanish, French and German (`README.es.md`, `README.fr.md`, `README.de.md`), the same languages as the project page. Each README links to the others under the title. Commands and option names stay as they are; the examples use each language's code.
+
 ## [2.4.1] - 2026-12-26
 
 ### Added

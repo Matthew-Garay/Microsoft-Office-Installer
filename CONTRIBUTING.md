@@ -49,6 +49,7 @@ Test in a **virtual machine or disposable Windows install**, since the scripts r
 - [ ] Ran the CLI and GUI on Windows (VM) with at least one version and language
 - [ ] Tested both launch modes: local file and `irm | iex` (use your fork's raw URL)
 - [ ] Updated README, docs and `CHANGELOG.md` if behavior changed
+- [ ] Made the same README change in `README.es.md`, `README.fr.md` and `README.de.md` (or noted in the PR that a translation is needed)
 - [ ] If you changed a version or product ID, verified it against Microsoft's ODT product list
 
 ## Commit messages
@@ -57,6 +58,6 @@ Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:
 
 ## Releases
 
-Maintainers keep `CHANGELOG.md` up to date ([Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver.org/)). For each release: move the `[Unreleased]` entries under a new version heading, commit, and tag the commit `vX.Y.Z` (for example `v2.0.0`).
+Maintainers keep `CHANGELOG.md` up to date ([Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver.org/)). For each release: move the `[Unreleased]` entries under a new version heading, update the version in the footer of the four READMEs, commit, and tag the commit `vX.Y.Z` (for example `v2.0.0`).
 
 Use a major version when a change breaks existing use (for example, removing a command-line option), a minor version for new features, and a patch version for fixes.
