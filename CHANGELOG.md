@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-26
+
 ### Added
 
 - The graphical edition shows the Office logo in its title bar, in Alt+Tab and on its own taskbar button, instead of the generic window icon grouped under PowerShell. The README screenshots and the share image show it too.
@@ -145,7 +147,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Automatic elevation, existing-Office detection and temp-file cleanup.
 - Multilingual landing page (`index.html`).
 
-[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.4...HEAD
+[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.4...v2.3.0
 [2.2.4]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.3...v2.2.4
 [2.2.3]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.2...v2.2.3
 [2.2.2]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.1...v2.2.2

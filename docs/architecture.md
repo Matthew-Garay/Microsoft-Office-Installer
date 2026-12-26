@@ -1,6 +1,6 @@
 # Architecture
 
-_Last reviewed: 2026-12-18. Describes the scripts in version 2.2.0._
+_Last reviewed: 2026-12-26. Describes the scripts in version 2.3.0._
 
 ## Context and goals
 
