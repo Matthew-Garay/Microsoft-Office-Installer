@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-26
+
 ### Added
 
 - Unattended mode for technicians in the console edition: `-Version`, `-Language` and `-Apps` in the command install Office with no questions. `-Force` closes open Office programs and removes an installed Office; without it the installer stops and changes nothing. `-Silent` hides the Office setup window. Values are checked before anything changes (also before the administrator prompt), and `$LASTEXITCODE` is 0 on success and 1 on failure. The normal `irm | iex` command works as before.
@@ -152,7 +154,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Automatic elevation, existing-Office detection and temp-file cleanup.
 - Multilingual landing page (`index.html`).
 
-[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.4...v2.3.0
 [2.2.4]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.3...v2.2.4
 [2.2.3]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.2...v2.2.3
