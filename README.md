@@ -188,7 +188,7 @@ Microsoft-Office-Installer/
 ├── install-cli.ps1          Console installer (step-by-step prompts, or no questions)
 ├── index.html               Multilingual project page (GitHub Pages)
 ├── assets/                  Office and app logos, contact and requirement icons, screenshots, share image, favicon
-├── tests/                   Checks for the unattended options, run in CI
+├── tests/                   Checks for the configuration file and the unattended options, run in CI
 ├── docs/                    Architecture, decision records (ADR), troubleshooting
 ├── .github/                 Issue and pull request templates, CI workflows
 ├── CHANGELOG.md             Version history

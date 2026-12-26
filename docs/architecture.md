@@ -92,6 +92,6 @@ Start
 
 - Office 2016 uses the `Current` channel, which may not deliver Office 2016. Not yet verified on a test machine (see the Known issues section of [CHANGELOG.md](../CHANGELOG.md)).
 - The fallback ODT URL is hard-coded and can go stale. Update it when Microsoft publishes a new ODT.
-- Logic is duplicated across the CLI and GUI scripts.
-- No automated tests; verification is manual on Windows.
+- Logic is duplicated across the CLI and GUI scripts. `tests/config-xml.Tests.ps1` checks that both write the same configuration file.
+- The tests cover the configuration file and the unattended options; the installation itself is still checked by hand on Windows.
 - Requires Windows PowerShell 5.1 for the GUI (STA).

@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- Tests for the configuration file sent to the Office Deployment Tool (`tests/config-xml.Tests.ps1`), run in CI: products, channel, language and excluded apps for several choices, Project or Visio alone without the suite, `-Silent`, and the same file from both editions. The graphical edition builds the file in its own function so it can be tested; the file it writes is unchanged.
+
 ## [2.4.0] - 2026-12-26
 
 ### Added

@@ -316,6 +316,28 @@ function Get-AppIcon {
     return $script:appIcon
 }
 
+# The Office Deployment Tool configuration for the chosen version, language and apps (checked by tests/config-xml.Tests.ps1).
+function Get-ConfigurationXml {
+    param($Ver, [string]$Lang, [string[]]$Selected, [string]$Arch)
+    $x = New-Object System.Text.StringBuilder
+    [void]$x.AppendLine('<Configuration>')
+    [void]$x.AppendLine("  <Add OfficeClientEdition=`"$Arch`" Channel=`"$($Ver.C)`">")
+    $baseSel = @($apps | Where-Object { -not $_.Addon -and $Selected -contains $_.I })
+    if ($baseSel.Count -gt 0) {
+        [void]$x.AppendLine("    <Product ID=`"$($Ver.P)`">")
+        [void]$x.AppendLine("      <Language ID=`"$Lang`" />")
+        foreach ($a in $apps) { if (-not $a.Addon -and $Selected -notcontains $a.I) { [void]$x.AppendLine("      <ExcludeApp ID=`"$($a.X)`" />") } }
+        foreach ($ex in $alwaysExcluded) { [void]$x.AppendLine("      <ExcludeApp ID=`"$ex`" />") }
+        [void]$x.AppendLine('    </Product>')
+    }
+    if ($Selected -contains 'Project') { [void]$x.AppendLine("    <Product ID=`"$($Ver.J)`"><Language ID=`"$Lang`" /></Product>") }
+    if ($Selected -contains 'Visio')   { [void]$x.AppendLine("    <Product ID=`"$($Ver.V)`"><Language ID=`"$Lang`" /></Product>") }
+    [void]$x.AppendLine('  </Add>')
+    [void]$x.AppendLine('  <Display Level="Full" AcceptEULA="TRUE" />')
+    [void]$x.AppendLine('</Configuration>')
+    return $x.ToString()
+}
+
 function New-FlagImage {
     param([string]$Code, [int]$W = 32, [int]$H = 22)
     $bmp = New-Object System.Drawing.Bitmap($W, $H)
@@ -913,24 +935,8 @@ function Show-MainForm {
                 Write-Log 'Existing Office removed'
             }
             Set-Progress 15 'Generating configuration...'
-            $x = New-Object System.Text.StringBuilder
-            [void]$x.AppendLine('<Configuration>')
-            [void]$x.AppendLine("  <Add OfficeClientEdition=`"$arch`" Channel=`"$($ver.C)`">")
-            $baseSel = @($apps | Where-Object { -not $_.Addon -and $sel -contains $_.I })
-            if ($baseSel.Count -gt 0) {
-                [void]$x.AppendLine("    <Product ID=`"$($ver.P)`">")
-                [void]$x.AppendLine("      <Language ID=`"$lang`" />")
-                foreach ($a in $apps) { if (-not $a.Addon -and $sel -notcontains $a.I) { [void]$x.AppendLine("      <ExcludeApp ID=`"$($a.X)`" />") } }
-                foreach ($ex in $alwaysExcluded) { [void]$x.AppendLine("      <ExcludeApp ID=`"$ex`" />") }
-                [void]$x.AppendLine('    </Product>')
-            }
-            if ($sel -contains 'Project') { [void]$x.AppendLine("    <Product ID=`"$($ver.J)`"><Language ID=`"$lang`" /></Product>") }
-            if ($sel -contains 'Visio')   { [void]$x.AppendLine("    <Product ID=`"$($ver.V)`"><Language ID=`"$lang`" /></Product>") }
-            [void]$x.AppendLine('  </Add>')
-            [void]$x.AppendLine('  <Display Level="Full" AcceptEULA="TRUE" />')
-            [void]$x.AppendLine('</Configuration>')
             $cp = Join-Path $odtTemp 'configuration.xml'
-            Set-Content -Path $cp -Value $x.ToString() -Encoding UTF8
+            Set-Content -Path $cp -Value (Get-ConfigurationXml -Ver $ver -Lang $lang -Selected $sel -Arch $arch) -Encoding UTF8
             Write-Log "Configuration written to $cp"
 
             Set-Progress 40 'Downloading and installing Office (this can take 10-30 minutes)...'

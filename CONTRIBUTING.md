@@ -17,7 +17,11 @@ git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
 cd Microsoft-Office-Installer
 Install-Module PSScriptAnalyzer -Scope CurrentUser   # optional, for linting
 Invoke-ScriptAnalyzer -Path . -Recurse
+.\tests\config-xml.Tests.ps1        # configuration file both editions write
+.\tests\cli-unattended.Tests.ps1    # unattended options of the console edition
 ```
+
+The tests only build files and check them; they install nothing. CI runs them on every push.
 
 Test in a **virtual machine or disposable Windows install**, since the scripts really install Office.
 

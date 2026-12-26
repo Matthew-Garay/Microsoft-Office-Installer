@@ -28,3 +28,6 @@ jobs:
       - name: Unattended mode checks
         shell: powershell
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tests/cli-unattended.Tests.ps1
+      - name: Configuration file checks
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests/config-xml.Tests.ps1
