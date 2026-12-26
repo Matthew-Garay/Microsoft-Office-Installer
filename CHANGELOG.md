@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-12-26
+
 ### Added
 
 - Tests for the configuration file sent to the Office Deployment Tool (`tests/config-xml.Tests.ps1`), run in CI: products, channel, language and excluded apps for several choices, Project or Visio alone without the suite, `-Silent`, and the same file from both editions. The graphical edition builds the file in its own function so it can be tested; the file it writes is unchanged.
@@ -158,7 +160,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Automatic elevation, existing-Office detection and temp-file cleanup.
 - Multilingual landing page (`index.html`).
 
-[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.4.1...HEAD
+[2.4.1]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.4...v2.3.0
 [2.2.4]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.3...v2.2.4
