@@ -216,6 +216,6 @@ Microsoft-Office-Installer/
 ---
 
 <div align="center">
-  <sub><b>Microsoft Office Installer</b> &nbsp;·&nbsp; Version 2.4.1 &nbsp;·&nbsp; Licence MIT</sub><br>
+  <sub><b>Microsoft Office Installer</b> &nbsp;·&nbsp; Version 2.4.2 &nbsp;·&nbsp; Licence MIT</sub><br>
   <sub>Icônes des applications par <a href="https://icons8.com">Icons8</a>. Microsoft Office ainsi que les noms et logos de ses applications sont des marques de Microsoft.</sub>
 </div>

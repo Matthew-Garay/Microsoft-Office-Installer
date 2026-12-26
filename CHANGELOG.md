@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.4.2] - 2026-12-26
+
 ### Added
 
 - The README in Spanish, French and German (`README.es.md`, `README.fr.md`, `README.de.md`), the same languages as the project page. Each README links to the others under the title. Commands and option names stay as they are; the examples use each language's code.
@@ -164,7 +166,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Automatic elevation, existing-Office detection and temp-file cleanup.
 - Multilingual landing page (`index.html`).
 
-[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.4.1...HEAD
+[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.4.2...HEAD
+[2.4.2]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.4.1...v2.4.2
 [2.4.1]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.2.4...v2.3.0
