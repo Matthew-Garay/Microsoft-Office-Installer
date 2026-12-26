@@ -5,35 +5,26 @@
 # Usage:  irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
 #    or:  .\install-cli.ps1
 #
+# Unattended (no questions), for technicians:
+#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint
+#   -Version 2024|2021|2019|2016   -Language one of the codes below   -Apps names or All
+#   -Force   closes open Office programs and removes an installed Office (otherwise it stops)
+#   -Silent  hides the Office setup window
+#   Sets $LASTEXITCODE to 0 on success and 1 on failure.
+#
 # Everything runs inside a script block so that nothing leaks into the caller's
 # session and no 'exit' closes the user's PowerShell window when run via iex.
 
+param([string]$Version, [string]$Language, [string[]]$Apps, [switch]$Force, [switch]$Silent)
+
 & {
 $ErrorActionPreference = 'Stop'
+$unattended = [bool]($Version -or $Language -or $Apps -or $Force -or $Silent)
 $ScriptUrl = 'https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1'
 
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 } catch {}
-
-# ---------------------------------------------------------------- elevation --
-$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-if (-not $isAdmin) {
-    Write-Host ""
-    Write-Host "  Administrator rights are required. Opening an elevated window..." -ForegroundColor Yellow
-    if ($PSCommandPath) {
-        $argList = "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`""
-    } else {
-        $argList = "-NoProfile -ExecutionPolicy Bypass -Command `"[Net.ServicePointManager]::SecurityProtocol = 'Tls12'; irm '$ScriptUrl' | iex`""
-    }
-    try {
-        Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $argList | Out-Null
-    } catch {
-        Write-Host "  Elevation was cancelled. Nothing was changed." -ForegroundColor Red
-    }
-    Write-Host ""
-    return
-}
 
 # ------------------------------------------------------------------- config --
 # $env:TEMP can point to a profile folder that does not exist (for example, an
@@ -256,6 +247,33 @@ function Ask-Apps {
     }
 }
 
+# Unattended mode: checks -Version, -Language and -Apps and returns @{ Ver; Lang; Apps }, or throws a message for the technician.
+function Resolve-UnattendedOptions {
+    param([string]$Version, [string]$Language, [string[]]$Apps)
+    $names = @($Apps | ForEach-Object { $_ -split '[,\s]+' } | Where-Object { $_ })
+    $missing = @()
+    if (-not $Version)  { $missing += '-Version' }
+    if (-not $Language) { $missing += '-Language' }
+    if ($names.Count -eq 0) { $missing += '-Apps' }
+    if ($missing.Count -gt 0) { throw "Unattended mode needs $($missing -join ', '). Example: -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint" }
+
+    $ver = $versions | Where-Object { $_.Label -match "\b$([regex]::Escape($Version.Trim()))$" } | Select-Object -First 1
+    if (-not $ver) { throw "Unknown version '$Version'. Use 2024, 2021, 2019 or 2016." }
+    $lang = $languages | Where-Object { $_.Code -eq $Language.Trim() } | Select-Object -First 1
+    if (-not $lang) { throw "Unknown language '$Language'. Use one of: $(($languages | ForEach-Object { $_.Code }) -join ', ')." }
+
+    $noPublisher = $ver.C -eq 'PerpetualVL2024'
+    if ($names -contains 'all') {
+        $tags = @($appCatalog | Where-Object { -not ($noPublisher -and $_.Tag -eq 'Publisher') } | ForEach-Object { $_.Tag })
+    } else {
+        $unknown = @($names | Where-Object { $n = $_; -not ($appCatalog | Where-Object { $_.Tag -eq $n }) })
+        if ($unknown.Count -gt 0) { throw "Unknown app '$($unknown -join "', '")'. Use All or any of: $(($appCatalog | ForEach-Object { $_.Tag }) -join ', ')." }
+        if ($noPublisher -and $names -contains 'Publisher') { throw 'Publisher is not part of Office LTSC 2024. Leave it out of -Apps.' }
+        $tags = @($appCatalog | Where-Object { $names -contains $_.Tag } | ForEach-Object { $_.Tag })
+    }
+    return @{ Ver = $ver; Lang = $lang.Code; Apps = $tags }
+}
+
 function Get-ExistingOffice {
     $key = 'HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Configuration'
     if (-not (Test-Path $key)) { return $null }
@@ -311,7 +329,7 @@ function Initialize-Odt {
 }
 
 function New-ConfigurationXml {
-    param($Ver, [string]$Lang, [string[]]$Selected, [string]$Arch)
+    param($Ver, [string]$Lang, [string[]]$Selected, [string]$Arch, [switch]$Silent)
     $x = New-Object System.Text.StringBuilder
     [void]$x.AppendLine('<Configuration>')
     [void]$x.AppendLine("  <Add OfficeClientEdition=`"$Arch`" Channel=`"$($Ver.C)`">")
@@ -328,7 +346,7 @@ function New-ConfigurationXml {
     if ($Selected -contains 'Project') { [void]$x.AppendLine("    <Product ID=`"$($Ver.J)`"><Language ID=`"$Lang`" /></Product>") }
     if ($Selected -contains 'Visio')   { [void]$x.AppendLine("    <Product ID=`"$($Ver.V)`"><Language ID=`"$Lang`" /></Product>") }
     [void]$x.AppendLine('  </Add>')
-    [void]$x.AppendLine('  <Display Level="Full" AcceptEULA="TRUE" />')
+    [void]$x.AppendLine("  <Display Level=`"$(if ($Silent) { 'None' } else { 'Full' })`" AcceptEULA=`"TRUE`" />")
     [void]$x.AppendLine('</Configuration>')
     $path = Join-Path $odtTemp 'configuration.xml'
     Set-Content -Path $path -Value $x.ToString() -Encoding UTF8
@@ -431,6 +449,43 @@ function New-RemoveXml {
     return $path
 }
 
+# ------------------------------------------------------- unattended options --
+# Checked before elevation, so only validated values are passed to the elevated window.
+if ($unattended) {
+    try { $opt = Resolve-UnattendedOptions -Version $Version -Language $Language -Apps $Apps }
+    catch { Write-Host ''; Fail "$($_.Exception.Message)"; Write-Host ''; $global:LASTEXITCODE = 1; return }
+}
+
+# ---------------------------------------------------------------- elevation --
+$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if (-not $isAdmin) {
+    Write-Host ""
+    Write-Host "  Administrator rights are required. Opening an elevated window..." -ForegroundColor Yellow
+    if ($unattended) {
+        # -NoExit keeps the elevated window open, so the technician sees the result.
+        $fwd = " -Version $($opt.Ver.Label.Split(' ')[-1]) -Language $($opt.Lang) -Apps $($opt.Apps -join ',')"
+        if ($Force) { $fwd += ' -Force' }
+        if ($Silent) { $fwd += ' -Silent' }
+        if ($PSCommandPath) {
+            $argList = "-NoExit -NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`"$fwd"
+        } else {
+            $argList = "-NoExit -NoProfile -ExecutionPolicy Bypass -Command `"[Net.ServicePointManager]::SecurityProtocol = 'Tls12'; & ([scriptblock]::Create((irm '$ScriptUrl')))$fwd`""
+        }
+    } elseif ($PSCommandPath) {
+        $argList = "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`""
+    } else {
+        $argList = "-NoProfile -ExecutionPolicy Bypass -Command `"[Net.ServicePointManager]::SecurityProtocol = 'Tls12'; irm '$ScriptUrl' | iex`""
+    }
+    try {
+        Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $argList | Out-Null
+    } catch {
+        Write-Host "  Elevation was cancelled. Nothing was changed." -ForegroundColor Red
+        if ($unattended) { $global:LASTEXITCODE = 1 }
+    }
+    Write-Host ""
+    return
+}
+
 # --------------------------------------------------------------------- main --
 try {
     Write-Log '=== Microsoft Office Installer (CLI) started ==='
@@ -449,11 +504,18 @@ try {
     }
     if (@($pre | Where-Object { $_.Level -eq 'block' }).Count -gt 0) {
         Info 'Fix the problem above and run the installer again. Nothing was changed.'
-        Wait-Exit
+        Write-Log 'Stopped by a blocking check'
+        if ($unattended) { $global:LASTEXITCODE = 1 } else { Wait-Exit }
         return
     }
     $fixKeys = @($pre | Where-Object { $_.Fix } | ForEach-Object { $_.Fix })
-    if ($fixKeys.Count -gt 0) {
+    if ($unattended -and -not $Force -and @($fixKeys | Where-Object { $_ -in 'remove', 'close' }).Count -gt 0) {
+        Fail 'Nothing was changed. Add -Force to close the Office programs and remove the installed Office.'
+        Write-Log 'Stopped: Office installed or open, and -Force was not given'
+        $global:LASTEXITCODE = 1
+        return
+    }
+    if ($fixKeys.Count -gt 0 -and -not $unattended) {
         Write-Host ''
         Color '  Continue with these changes? (y/n): ' 'White'
         $go = Read-Host
@@ -468,18 +530,24 @@ try {
     $doService = $fixKeys -contains 'service'
     if ($existing) { Dim "Using $arch-bit to match the installed Office."; Write-Host '' }
 
-    Show-Step 1 4 'Which version of Office?'
-    $ver = $versions[(Ask-Choice -Options @($versions | ForEach-Object { $_.Label }))]
-    Ok $ver.Label
+    if ($unattended) {
+        $ver = $opt.Ver; $lang = $opt.Lang; $selected = $opt.Apps
+        Info 'Unattended mode: no questions.'
+        Write-Log "Unattended: $($ver.Label), $lang, $($selected -join ','), Force=$Force, Silent=$Silent"
+    } else {
+        Show-Step 1 4 'Which version of Office?'
+        $ver = $versions[(Ask-Choice -Options @($versions | ForEach-Object { $_.Label }))]
+        Ok $ver.Label
 
-    Show-Step 2 4 'Which language?'
-    $langIndex = Ask-Choice -Options @($languages | ForEach-Object { "$($_.Name) ($($_.Code))" }) -Columns 2
-    $lang = $languages[$langIndex].Code
-    Ok $lang
+        Show-Step 2 4 'Which language?'
+        $langIndex = Ask-Choice -Options @($languages | ForEach-Object { "$($_.Name) ($($_.Code))" }) -Columns 2
+        $lang = $languages[$langIndex].Code
+        Ok $lang
 
-    Show-Step 3 4 'Which applications?'
-    $selected = Ask-Apps -NoPublisher:($ver.C -eq 'PerpetualVL2024')
-    foreach ($t in $selected) { Dim "+ $(($appCatalog | Where-Object { $_.Tag -eq $t }).Label)" }
+        Show-Step 3 4 'Which applications?'
+        $selected = Ask-Apps -NoPublisher:($ver.C -eq 'PerpetualVL2024')
+        foreach ($t in $selected) { Dim "+ $(($appCatalog | Where-Object { $_.Tag -eq $t }).Label)" }
+    }
 
     Write-Host ''
     Show-Box @(
@@ -490,9 +558,8 @@ try {
     )
     Dim 'Office is installed only. Activate it with your own license key.'
     Write-Host ''
-    Color '  Press Enter to start, or type n to cancel: ' 'White'
-    $ans = Read-Host
-    if ($ans -and $ans.Trim().ToLower() -in @('n', 'no')) {
+    if (-not $unattended) { Color '  Press Enter to start, or type n to cancel: ' 'White'; $ans = Read-Host }
+    if (-not $unattended -and $ans -and $ans.Trim().ToLower() -in @('n', 'no')) {
         Info 'Cancelled. Nothing was changed.'
         Write-Log 'Cancelled by the user'
         Wait-Exit
@@ -516,8 +583,8 @@ try {
         Ok 'Existing Office removed'
     }
 
-    $configPath = New-ConfigurationXml -Ver $ver -Lang $lang -Selected $selected -Arch $arch
-    Info 'Installing Office. The Office setup window will show the progress...'
+    $configPath = New-ConfigurationXml -Ver $ver -Lang $lang -Selected $selected -Arch $arch -Silent:$Silent
+    if ($Silent) { Info 'Installing Office in the background, with no setup window...' } else { Info 'Installing Office. The Office setup window will show the progress...' }
     Dim 'This can take 10-30 minutes depending on your connection.'
     Write-Log "Running setup.exe /configure $configPath"
 
@@ -526,18 +593,21 @@ try {
         Fail "Installation failed (exit code $($proc.ExitCode))."
         Dim "Office setup logs: $tempRoot (files named <PC name>-<date>.log)"
         Write-Log "setup.exe failed with exit code $($proc.ExitCode)"
+        $global:LASTEXITCODE = 1
     } else {
         Ok 'Office installed successfully.'
         Write-Log 'Office installed successfully'
+        $global:LASTEXITCODE = 0
     }
 } catch {
     Write-Host ''
     Fail "$($_.Exception.Message)"
     Write-Log "Error: $_"
     Dim "Log file: $logFile"
+    $global:LASTEXITCODE = 1
 } finally {
     Remove-Temp
     Write-Log '=== Microsoft Office Installer (CLI) finished ==='
 }
-Wait-Exit
+if (-not $unattended) { Wait-Exit }
 }

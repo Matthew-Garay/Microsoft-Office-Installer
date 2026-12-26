@@ -91,6 +91,30 @@ git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
 .\install-cli.ps1    # console edition
 ```
 
+### Option 3 · No questions (for technicians)
+
+The console edition can take the version, language and apps in the command and install without asking anything:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint
+```
+
+| Option | Values |
+| --- | --- |
+| `-Version` | `2024`, `2021`, `2019` or `2016` |
+| `-Language` | `en-US`, `es-ES`, `fr-FR`, `de-DE`, `pt-BR`, `it-IT`, `nl-NL`, `pl-PL`, `ru-RU` or `ja-JP` |
+| `-Apps` | `All`, or any of `Word`, `Excel`, `PowerPoint`, `Outlook`, `Access`, `Publisher`, `OneNote`, `SkypeForBusiness`, `Project`, `Visio` (Publisher is not available with 2024) |
+| `-Force` | Closes open Office programs and removes an installed Office. Without it, the installer stops and changes nothing. |
+| `-Silent` | Hides the Office setup window. |
+
+All three of `-Version`, `-Language` and `-Apps` are required. Everything is checked before anything changes, and a wrong value stops with a message that lists the valid ones. With a local copy, use `.\install-cli.ps1 -Version 2024 ...`.
+
+For deployment tools that read the exit code (0 = installed, 1 = failed or stopped), end the command with `; exit $LASTEXITCODE`:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps All -Force -Silent; exit $LASTEXITCODE"
+```
+
 > [!NOTE]
 > The tool installs Office only. It does not activate it. Activate Office afterwards with your own product key or licence.
 
@@ -161,9 +185,10 @@ Every step is written to a log file in your temp folder. The <a href="docs/troub
 ```text
 Microsoft-Office-Installer/
 ├── install-gui.ps1          Graphical installer (WinForms)
-├── install-cli.ps1          Console installer (step-by-step prompts)
+├── install-cli.ps1          Console installer (step-by-step prompts, or no questions)
 ├── index.html               Multilingual project page (GitHub Pages)
 ├── assets/                  Office and app logos, contact and requirement icons, screenshots, share image, favicon
+├── tests/                   Checks for the unattended options, run in CI
 ├── docs/                    Architecture, decision records (ADR), troubleshooting
 ├── .github/                 Issue and pull request templates, CI workflows
 ├── CHANGELOG.md             Version history

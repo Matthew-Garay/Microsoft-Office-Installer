@@ -25,3 +25,6 @@ jobs:
             [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f), [ref]$null, [ref]$errs) | Out-Null
             if ($errs) { $errs | ForEach-Object { Write-Error "$f : $($_.Message)" }; exit 1 }
           }
+      - name: Unattended mode checks
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests/cli-unattended.Tests.ps1

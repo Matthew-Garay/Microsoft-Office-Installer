@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- Unattended mode for technicians in the console edition: `-Version`, `-Language` and `-Apps` in the command install Office with no questions. `-Force` closes open Office programs and removes an installed Office; without it the installer stops and changes nothing. `-Silent` hides the Office setup window. Values are checked before anything changes (also before the administrator prompt), and `$LASTEXITCODE` is 0 on success and 1 on failure. The normal `irm | iex` command works as before.
+- A check of the unattended options (`tests/cli-unattended.Tests.ps1`) runs in CI.
+
 ## [2.3.0] - 2026-12-26
 
 ### Added
