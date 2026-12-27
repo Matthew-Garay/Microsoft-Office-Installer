@@ -47,22 +47,45 @@ Office LTSC 2024, 2021, 2019 and 2016 &nbsp;·&nbsp; Graphical and console editi
 
 ## How to Install
 
+<table>
+  <tr>
+    <td width="33%" valign="top"><a href="#option-1--one-command-recommended"><b>1 · One command</b></a><br><sub>For most people. Paste one line into PowerShell and choose everything in a window.</sub></td>
+    <td width="33%" valign="top"><a href="#option-2--run-a-local-copy"><b>2 · Local copy</b></a><br><sub>Read the script before you run it.</sub></td>
+    <td width="33%" valign="top"><a href="#option-3--no-questions-for-technicians"><b>3 · No questions</b></a><br><sub>For technicians: version, language and apps in the command, with no prompts.</sub></td>
+  </tr>
+</table>
+
 > [!IMPORTANT]
 > Run PowerShell **as Administrator**. The scripts stop if they are not elevated.
 
 ### Option 1 · One command (recommended)
 
-**1.** Open the **Start menu**, search for **PowerShell**, right-click it and choose **Run as administrator**.
+#### 1. Open PowerShell as administrator
 
-**2.** Only the first time, and only if Windows blocks scripts:
+Open the **Start menu**, search for **PowerShell**, right-click it and choose **Run as administrator**.
+
+#### 2. Allow scripts (first time only)
+
+Only if Windows blocks scripts:
 
 ```powershell
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
 ```
 
-**3.** Run the edition you want.
+#### 3. Run the edition you want
 
-**Graphical edition** · recommended
+<table>
+  <tr>
+    <th width="50%">Graphical edition · recommended</th>
+    <th width="50%">Console edition</th>
+  </tr>
+  <tr>
+    <td valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png"><img src="assets/screenshots/gui-light.png" alt="The graphical edition: version, language and apps in one window" width="400"></picture></td>
+    <td valign="top"><img src="assets/screenshots/cli.png" alt="The console edition asking which apps to install" width="400"></td>
+  </tr>
+</table>
+
+**Graphical edition · recommended**
 
 ```powershell
 irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
@@ -126,11 +149,40 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
 
 <table>
   <tr>
-    <td align="center" valign="top" width="20%"><img src="assets/requirements/windows.svg" alt="" width="48" height="48"><br><b>Windows 10 or 11</b><br><sub>32-bit or 64-bit</sub></td>
-    <td align="center" valign="top" width="20%"><img src="assets/requirements/powershell.svg" alt="" width="48" height="48"><br><b>PowerShell 5.1+</b><br><sub>Included with Windows</sub></td>
-    <td align="center" valign="top" width="20%"><img src="assets/requirements/admin.svg" alt="" width="48" height="48"><br><b>Administrator</b><br><sub>Office installs for all users</sub></td>
-    <td align="center" valign="top" width="20%"><img src="assets/requirements/disk.svg" alt="" width="48" height="48"><br><b>4 GB free</b><br><sub>On the system drive</sub></td>
-    <td align="center" valign="top" width="20%"><img src="assets/requirements/network.svg" alt="" width="48" height="48"><br><b>Internet</b><br><sub>To Microsoft's servers</sub></td>
+    <th></th>
+    <th align="left">Requirement</th>
+    <th align="left">Details</th>
+    <th align="left">How to check</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/requirements/windows.svg" alt="" width="32" height="32"></td>
+    <td><b>Windows 10 or 11</b></td>
+    <td>32-bit or 64-bit. If a 32-bit Office is already installed, the new one is 32-bit too.</td>
+    <td><code>winver</code></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/requirements/powershell.svg" alt="" width="32" height="32"></td>
+    <td><b>PowerShell 5.1 or later</b></td>
+    <td>Included with Windows 10 and 11.</td>
+    <td><code>$PSVersionTable.PSVersion</code></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/requirements/admin.svg" alt="" width="32" height="32"></td>
+    <td><b>Administrator rights</b></td>
+    <td>Office is installed for every user of the PC.</td>
+    <td>The PowerShell title starts with <i>Administrator:</i></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/requirements/disk.svg" alt="" width="32" height="32"></td>
+    <td><b>4 GB free</b></td>
+    <td>On the system drive, usually C:. Checked before anything is downloaded.</td>
+    <td><code>Get-PSDrive C</code></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/requirements/network.svg" alt="" width="32" height="32"></td>
+    <td><b>Internet connection</b></td>
+    <td>Office is downloaded straight from Microsoft's servers.</td>
+    <td>Open microsoft.com in a browser</td>
   </tr>
 </table>
 
@@ -184,22 +236,99 @@ Every step is written to a log file in your temp folder. The <a href="docs/troub
 
 ## Project Structure
 
-```text
-Microsoft-Office-Installer/
-├── install-gui.ps1          Graphical installer (WinForms)
-├── install-cli.ps1          Console installer (step-by-step prompts, or no questions)
-├── index.html               Multilingual project page (GitHub Pages)
-├── assets/                  Office and app logos, contact and requirement icons, screenshots, share image, favicon
-├── tests/                   Checks for the configuration file and the unattended options, run in CI
-├── docs/                    Architecture, decision records (ADR), troubleshooting
-├── .github/                 Issue and pull request templates, CI workflows
-├── CHANGELOG.md             Version history
-├── CONTRIBUTING.md          How to contribute
-├── SECURITY.md              How to report vulnerabilities
-├── CODE_OF_CONDUCT.md       Community guidelines
-├── LICENSE                  MIT License
-└── README.md                This file (README.es.md, README.fr.md and README.de.md in Spanish, French and German)
-```
+<table>
+  <tr>
+    <th colspan="2" align="left">Installers</th>
+  </tr>
+  <tr>
+    <td><a href="install-gui.ps1"><code>install-gui.ps1</code></a></td>
+    <td>Graphical edition: one window with the version, language and apps</td>
+  </tr>
+  <tr>
+    <td><a href="install-cli.ps1"><code>install-cli.ps1</code></a></td>
+    <td>Console edition: step by step, or with no questions</td>
+  </tr>
+  <tr>
+    <th colspan="2" align="left">Project page</th>
+  </tr>
+  <tr>
+    <td><a href="index.html"><code>index.html</code></a></td>
+    <td>The <a href="https://matthew-garay.github.io/Microsoft-Office-Installer/">project page</a> on GitHub Pages, in English, Spanish, French and German</td>
+  </tr>
+  <tr>
+    <td><a href="assets"><code>assets/</code></a></td>
+    <td>Office and app logos, screenshots, contact and requirement icons, share image, favicon</td>
+  </tr>
+  <tr>
+    <th colspan="2" align="left">Tests and CI</th>
+  </tr>
+  <tr>
+    <td><a href="tests/config-xml.Tests.ps1"><code>tests/config-xml.Tests.ps1</code></a></td>
+    <td>Checks the configuration file both editions send to Office setup</td>
+  </tr>
+  <tr>
+    <td><a href="tests/cli-unattended.Tests.ps1"><code>tests/cli-unattended.Tests.ps1</code></a></td>
+    <td>Checks the options of the no-questions mode</td>
+  </tr>
+  <tr>
+    <td><a href=".github/workflows/lint.yml"><code>.github/workflows/lint.yml</code></a></td>
+    <td>On every push: PSScriptAnalyzer, a syntax check and both tests</td>
+  </tr>
+  <tr>
+    <td><a href=".github/workflows/docs.yml"><code>.github/workflows/docs.yml</code></a></td>
+    <td>Markdown style and broken links</td>
+  </tr>
+  <tr>
+    <td><a href=".github/workflows/odt-check.yml"><code>.github/workflows/odt-check.yml</code></a></td>
+    <td>Every Monday: checks that Microsoft's Office Deployment Tool download still works</td>
+  </tr>
+  <tr>
+    <th colspan="2" align="left">Documentation</th>
+  </tr>
+  <tr>
+    <td><a href="README.md"><code>README.md</code></a></td>
+    <td>This guide, also in <a href="README.es.md">Spanish</a>, <a href="README.fr.md">French</a> and <a href="README.de.md">German</a></td>
+  </tr>
+  <tr>
+    <td><a href="docs/architecture.md"><code>docs/architecture.md</code></a></td>
+    <td>How the scripts are built, and where the logs are</td>
+  </tr>
+  <tr>
+    <td><a href="docs/troubleshooting.md"><code>docs/troubleshooting.md</code></a></td>
+    <td>Common errors and how to fix them</td>
+  </tr>
+  <tr>
+    <td><a href="docs/adr"><code>docs/adr/</code></a></td>
+    <td>The design decisions behind the project</td>
+  </tr>
+  <tr>
+    <td><a href="CHANGELOG.md"><code>CHANGELOG.md</code></a></td>
+    <td>What changed in each version</td>
+  </tr>
+  <tr>
+    <th colspan="2" align="left">Community</th>
+  </tr>
+  <tr>
+    <td><a href="CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a></td>
+    <td>How to contribute</td>
+  </tr>
+  <tr>
+    <td><a href="SECURITY.md"><code>SECURITY.md</code></a></td>
+    <td>How to report a vulnerability</td>
+  </tr>
+  <tr>
+    <td><a href="CODE_OF_CONDUCT.md"><code>CODE_OF_CONDUCT.md</code></a></td>
+    <td>Community guidelines</td>
+  </tr>
+  <tr>
+    <td><a href=".github/ISSUE_TEMPLATE"><code>.github/ISSUE_TEMPLATE/</code></a></td>
+    <td>Forms for bug reports and feature requests</td>
+  </tr>
+  <tr>
+    <td><a href="LICENSE"><code>LICENSE</code></a></td>
+    <td>MIT License</td>
+  </tr>
+</table>
 
 <br>
 
