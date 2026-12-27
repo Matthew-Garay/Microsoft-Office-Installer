@@ -1,16 +1,31 @@
+<div align="center">
+
+<img src="assets/logos/office.png" alt="Office logo" width="64" height="64">
+
 # Contributing
 
-Thanks for helping. Please read this before opening a PR.
+**Thanks for helping. Please read this before opening a pull request.**
 
-## Ground rules
+[Ground rules](#ground-rules) &nbsp;·&nbsp; [Setup](#setup) &nbsp;·&nbsp; [Workflow](#workflow) &nbsp;·&nbsp; [Code guidelines](#code-guidelines) &nbsp;·&nbsp; [Checks](#checks-before-a-pr) &nbsp;·&nbsp; [Releases](#releases)
 
-- This project installs Office through Microsoft's official tool. **PRs adding activation, cracks, key generators or unofficial download sources will be closed.**
-- Be respectful: see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
-- Security issues go through [SECURITY.md](SECURITY.md), not public issues.
+</div>
+
+<br>
+
+## Ground Rules
+
+> [!CAUTION]
+> This project installs Office through Microsoft's official tool. **Pull requests that add activation, cracks, key generators or unofficial download sources will be closed.**
+
+| Topic | Where it goes |
+|-------|---------------|
+| Behavior | Follow the [Code of Conduct](CODE_OF_CONDUCT.md) |
+| Security problems | Report them privately as described in [SECURITY.md](SECURITY.md), not in a public issue |
+| Bugs and ideas | Open an [issue](https://github.com/Matthew-Garay/Microsoft-Office-Installer/issues/new/choose) with the template |
 
 ## Setup
 
-Requirements: Windows 10/11, Windows PowerShell 5.1, and optionally [PSScriptAnalyzer](https://github.com/PowerShell/PSScriptAnalyzer).
+You need Windows 10 or 11 and Windows PowerShell 5.1. [PSScriptAnalyzer](https://github.com/PowerShell/PSScriptAnalyzer) is optional, for linting.
 
 ```powershell
 git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
@@ -23,19 +38,22 @@ Invoke-ScriptAnalyzer -Path . -Recurse
 
 The tests only build files and check them; they install nothing. CI runs them on every push.
 
-Test in a **virtual machine or disposable Windows install**, since the scripts really install Office.
+> [!WARNING]
+> Test in a **virtual machine or a disposable Windows install**. The scripts really install Office.
 
 ## Workflow
 
-1. Open an issue for anything bigger than a typo.
-2. Fork and create a branch: `feat/short-name`, `fix/short-name` or `docs/short-name`.
-3. Make focused changes.
-4. Run the checks below.
-5. Open a PR using the template.
+| Step | What to do |
+|:----:|------------|
+| **1** | Open an issue for anything bigger than a typo |
+| **2** | Fork and create a branch: `feat/short-name`, `fix/short-name` or `docs/short-name` |
+| **3** | Make focused changes |
+| **4** | Run the [checks](#checks-before-a-pr) |
+| **5** | Open a pull request using the template |
 
-## Code guidelines
+## Code Guidelines
 
-- **CLI and GUI share logic.** If you change the catalog (`$versions`, `$languages`, and the app list: `$appCatalog` in the CLI, `$apps` in the GUI), ODT download, or XML generation, change **both** scripts.
+- **The console and graphical editions share logic.** If you change the catalog (`$versions`, `$languages`, and the app list: `$appCatalog` in the console edition, `$apps` in the graphical one), the ODT download or the XML generation, change **both** scripts.
 - Keep the `& { ... }` wrapper and use `return`, never `exit`.
 - Keep `$ErrorActionPreference = 'Stop'` and clean up temp files in `finally`.
 - Do not add dependencies or download anything except the signed ODT from Microsoft.
@@ -43,21 +61,33 @@ Test in a **virtual machine or disposable Windows install**, since the scripts r
 - Log useful events with `Write-Log`.
 - Keep user-facing text in English; `index.html` carries the translations.
 
-## Checks before a PR
+## Checks Before a PR
 
 - [ ] `Invoke-ScriptAnalyzer -Path . -Recurse` shows no new errors
-- [ ] Ran the CLI and GUI on Windows (VM) with at least one version and language
+- [ ] Ran the console and graphical editions on Windows (VM) with at least one version and language
 - [ ] Tested both launch modes: local file and `irm | iex` (use your fork's raw URL)
 - [ ] Updated README, docs and `CHANGELOG.md` if behavior changed
 - [ ] Made the same README change in `README.es.md`, `README.fr.md` and `README.de.md` (or noted in the PR that a translation is needed)
 - [ ] If you changed a version or product ID, verified it against Microsoft's ODT product list
 
-## Commit messages
+## Commit Messages
 
-Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `refactor:`, `chore:`.
+Use [Conventional Commits](https://www.conventionalcommits.org/):
+
+| Prefix | Use it for |
+|--------|------------|
+| `feat:` | A new feature |
+| `fix:` | A bug fix |
+| `docs:` | Documentation only |
+| `refactor:` | Code changes that keep the same behavior |
+| `chore:` | Maintenance: CI, tooling, housekeeping |
 
 ## Releases
 
 Maintainers keep `CHANGELOG.md` up to date ([Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver.org/)). For each release: move the `[Unreleased]` entries under a new version heading, update the version in the footer of the four READMEs, commit, and tag the commit `vX.Y.Z` (for example `v2.0.0`).
 
-Use a major version when a change breaks existing use (for example, removing a command-line option), a minor version for new features, and a patch version for fixes.
+| Change | Version | Example |
+|--------|---------|---------|
+| Breaks existing use | **Major** | Removing a command-line option |
+| New feature | **Minor** | A new option or app |
+| Fix | **Patch** | Correcting a product ID |

@@ -36,12 +36,15 @@ Office LTSC 2024, 2021, 2019 and 2016 &nbsp;·&nbsp; Graphical and console editi
 
 <br>
 
-<p align="center">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png">
-<img src="assets/screenshots/gui-light.png" alt="The graphical edition: version, language and app choices in one window" width="760">
-</picture>
-</p>
+<table>
+  <tr>
+    <td colspan="2" align="center"><a href="https://matthew-garay.github.io/Microsoft-Office-Installer/"><img src="assets/screenshots/web.png" alt="The project page with the install command ready to copy" width="780"></a><br><sub><b>Project page</b> · copy the command, in four languages</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png"><img src="assets/screenshots/gui-light.png" alt="The graphical edition: version, language and apps in one window" width="380"></picture><br><sub><b>Graphical edition</b> · version, language and apps in one window</sub></td>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/cli.png" alt="The console edition asking which apps to install" width="380"><br><sub><b>Console edition</b> · step by step in PowerShell</sub></td>
+  </tr>
+</table>
 
 <br>
 
@@ -73,17 +76,6 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
 ```
 
 #### 3. Run the edition you want
-
-<table>
-  <tr>
-    <th width="50%">Graphical edition · recommended</th>
-    <th width="50%">Console edition</th>
-  </tr>
-  <tr>
-    <td valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png"><img src="assets/screenshots/gui-light.png" alt="The graphical edition: version, language and apps in one window" width="400"></picture></td>
-    <td valign="top"><img src="assets/screenshots/cli.png" alt="The console edition asking which apps to install" width="400"></td>
-  </tr>
-</table>
 
 **Graphical edition · recommended**
 

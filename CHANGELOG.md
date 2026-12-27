@@ -9,6 +9,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Changed
 
 - README, in all four languages: "How to Install" opens with the three options and who each is for, the steps have their own headings, and step 3 shows the graphical and console editions side by side with a screenshot each (new `assets/screenshots/cli.png`). System requirements are a table with what each one means and how to check it on your PC. The project structure is a table grouped by purpose (installers, project page, tests and CI, documentation, community), matching the repository today, with every file linked.
+- README, in all four languages: the top now shows the project page, the graphical edition and the console edition together (new `assets/screenshots/web.png`).
+- Code of conduct, contributing guide and security policy: new layout with tables and callouts. The code of conduct now spells out its standards and the four enforcement levels, and the security policy shows how to pin a tagged release.
 
 ## [2.4.2] - 2026-12-26
 

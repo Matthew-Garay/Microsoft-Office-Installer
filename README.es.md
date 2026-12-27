@@ -36,12 +36,15 @@ Office LTSC 2024, 2021, 2019 y 2016 &nbsp;·&nbsp; Versión gráfica y de consol
 
 <br>
 
-<p align="center">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png">
-<img src="assets/screenshots/gui-light.png" alt="La versión gráfica: versión, idioma y aplicaciones en una sola ventana" width="760">
-</picture>
-</p>
+<table>
+  <tr>
+    <td colspan="2" align="center"><a href="https://matthew-garay.github.io/Microsoft-Office-Installer/"><img src="assets/screenshots/web.png" alt="La página del proyecto con el comando de instalación listo para copiar" width="780"></a><br><sub><b>Página del proyecto</b> · copia el comando, en cuatro idiomas</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png"><img src="assets/screenshots/gui-light.png" alt="La versión gráfica: versión, idioma y aplicaciones en una sola ventana" width="380"></picture><br><sub><b>Versión gráfica</b> · versión, idioma y aplicaciones en una ventana</sub></td>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/cli.png" alt="La versión de consola preguntando qué aplicaciones instalar" width="380"><br><sub><b>Versión de consola</b> · paso a paso en PowerShell</sub></td>
+  </tr>
+</table>
 
 <br>
 
@@ -73,17 +76,6 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
 ```
 
 #### 3. Ejecuta la versión que quieras
-
-<table>
-  <tr>
-    <th width="50%">Versión gráfica · recomendada</th>
-    <th width="50%">Versión de consola</th>
-  </tr>
-  <tr>
-    <td valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png"><img src="assets/screenshots/gui-light.png" alt="La versión gráfica: versión, idioma y aplicaciones en una sola ventana" width="400"></picture></td>
-    <td valign="top"><img src="assets/screenshots/cli.png" alt="La versión de consola preguntando qué aplicaciones instalar" width="400"></td>
-  </tr>
-</table>
 
 **Versión gráfica · recomendada**
 

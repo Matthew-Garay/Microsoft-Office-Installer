@@ -36,12 +36,15 @@ Office LTSC 2024, 2021, 2019 et 2016 &nbsp;·&nbsp; Éditions graphique et conso
 
 <br>
 
-<p align="center">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png">
-<img src="assets/screenshots/gui-light.png" alt="L'édition graphique : version, langue et applications dans une seule fenêtre" width="760">
-</picture>
-</p>
+<table>
+  <tr>
+    <td colspan="2" align="center"><a href="https://matthew-garay.github.io/Microsoft-Office-Installer/"><img src="assets/screenshots/web.png" alt="La page du projet avec la commande d'installation prête à copier" width="780"></a><br><sub><b>Page du projet</b> · copiez la commande, en quatre langues</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png"><img src="assets/screenshots/gui-light.png" alt="L'édition graphique : version, langue et applications dans une seule fenêtre" width="380"></picture><br><sub><b>Édition graphique</b> · version, langue et applications dans une seule fenêtre</sub></td>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/cli.png" alt="L'édition console qui demande quelles applications installer" width="380"><br><sub><b>Édition console</b> · pas à pas dans PowerShell</sub></td>
+  </tr>
+</table>
 
 <br>
 
@@ -73,17 +76,6 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
 ```
 
 #### 3. Lancez l'édition de votre choix
-
-<table>
-  <tr>
-    <th width="50%">Édition graphique · recommandée</th>
-    <th width="50%">Édition console</th>
-  </tr>
-  <tr>
-    <td valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png"><img src="assets/screenshots/gui-light.png" alt="L'édition graphique : version, langue et applications dans une seule fenêtre" width="400"></picture></td>
-    <td valign="top"><img src="assets/screenshots/cli.png" alt="L'édition console qui demande quelles applications installer" width="400"></td>
-  </tr>
-</table>
 
 **Édition graphique · recommandée**
 

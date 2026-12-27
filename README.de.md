@@ -36,12 +36,15 @@ Office LTSC 2024, 2021, 2019 und 2016 &nbsp;·&nbsp; Grafische und Konsolen-Edit
 
 <br>
 
-<p align="center">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png">
-<img src="assets/screenshots/gui-light.png" alt="Die grafische Edition: Version, Sprache und Apps in einem Fenster" width="760">
-</picture>
-</p>
+<table>
+  <tr>
+    <td colspan="2" align="center"><a href="https://matthew-garay.github.io/Microsoft-Office-Installer/"><img src="assets/screenshots/web.png" alt="Die Projektseite mit dem Installationsbefehl zum Kopieren" width="780"></a><br><sub><b>Projektseite</b> · Befehl kopieren, in vier Sprachen</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png"><img src="assets/screenshots/gui-light.png" alt="Die grafische Edition: Version, Sprache und Apps in einem Fenster" width="380"></picture><br><sub><b>Grafische Edition</b> · Version, Sprache und Apps in einem Fenster</sub></td>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/cli.png" alt="Die Konsolen-Edition fragt, welche Apps installiert werden sollen" width="380"><br><sub><b>Konsolen-Edition</b> · Schritt für Schritt in PowerShell</sub></td>
+  </tr>
+</table>
 
 <br>
 
@@ -73,17 +76,6 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
 ```
 
 #### 3. Die gewünschte Edition starten
-
-<table>
-  <tr>
-    <th width="50%">Grafische Edition · empfohlen</th>
-    <th width="50%">Konsolen-Edition</th>
-  </tr>
-  <tr>
-    <td valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png"><img src="assets/screenshots/gui-light.png" alt="Die grafische Edition: Version, Sprache und Apps in einem Fenster" width="400"></picture></td>
-    <td valign="top"><img src="assets/screenshots/cli.png" alt="Die Konsolen-Edition fragt, welche Apps installiert werden sollen" width="400"></td>
-  </tr>
-</table>
 
 **Grafische Edition · empfohlen**
 
