@@ -116,13 +116,32 @@ Die Konsolen-Edition kann Version, Sprache und Apps im Befehl entgegennehmen und
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language de-DE -Apps Word,Excel,PowerPoint
 ```
 
-| Option | Werte |
-| --- | --- |
-| `-Version` | `2024`, `2021`, `2019` oder `2016` |
-| `-Language` | `en-US`, `es-ES`, `fr-FR`, `de-DE`, `pt-BR`, `it-IT`, `nl-NL`, `pl-PL`, `ru-RU` oder `ja-JP` |
-| `-Apps` | `All` oder beliebige aus `Word`, `Excel`, `PowerPoint`, `Outlook`, `Access`, `Publisher`, `OneNote`, `SkypeForBusiness`, `Project`, `Visio` (Publisher ist mit 2024 nicht verfügbar) |
-| `-Force` | Schließt geöffnete Office-Programme und entfernt ein installiertes Office. Ohne diese Option bricht der Installer ab und ändert nichts. |
-| `-Silent` | Blendet das Office-Setupfenster aus. |
+<table>
+  <tr>
+    <th align="left" width="130">Option</th>
+    <th align="left">Werte</th>
+  </tr>
+  <tr>
+    <td><code>-Version</code></td>
+    <td><code>2024</code>, <code>2021</code>, <code>2019</code> oder <code>2016</code></td>
+  </tr>
+  <tr>
+    <td><code>-Language</code></td>
+    <td><code>en-US</code>, <code>es-ES</code>, <code>fr-FR</code>, <code>de-DE</code>, <code>pt-BR</code>, <code>it-IT</code>, <code>nl-NL</code>, <code>pl-PL</code>, <code>ru-RU</code> oder <code>ja-JP</code></td>
+  </tr>
+  <tr>
+    <td><code>-Apps</code></td>
+    <td><code>All</code> oder beliebige aus <code>Word</code>, <code>Excel</code>, <code>PowerPoint</code>, <code>Outlook</code>, <code>Access</code>, <code>Publisher</code>, <code>OneNote</code>, <code>SkypeForBusiness</code>, <code>Project</code>, <code>Visio</code> (Publisher ist mit 2024 nicht verfügbar)</td>
+  </tr>
+  <tr>
+    <td><code>-Force</code></td>
+    <td>Schließt geöffnete Office-Programme und entfernt ein installiertes Office. Ohne diese Option bricht der Installer ab und ändert nichts.</td>
+  </tr>
+  <tr>
+    <td><code>-Silent</code></td>
+    <td>Blendet das Office-Setupfenster aus.</td>
+  </tr>
+</table>
 
 `-Version`, `-Language` und `-Apps` sind alle drei Pflicht. Alles wird geprüft, bevor sich etwas ändert, und ein falscher Wert bricht mit einer Meldung ab, die die gültigen Werte nennt. Mit einer lokalen Kopie verwenden Sie `.\install-cli.ps1 -Version 2024 ...`.
 
@@ -147,7 +166,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
     <th align="left">So prüfen Sie es</th>
   </tr>
   <tr>
-    <td align="center"><img src="assets/requirements/windows.svg" alt="" width="32" height="32"></td>
+    <td align="center" width="56"><img src="assets/requirements/windows.svg" alt="" width="32" height="32"></td>
     <td><b>Windows 10 oder 11</b></td>
     <td>32 oder 64 Bit. Ist bereits ein 32-Bit-Office installiert, wird auch das neue in 32 Bit installiert.</td>
     <td><code>winver</code></td>
@@ -233,7 +252,7 @@ Jeder Schritt wird in einer Protokolldatei in Ihrem Temp-Ordner gespeichert. Die
     <th colspan="2" align="left">Installer</th>
   </tr>
   <tr>
-    <td><a href="install-gui.ps1"><code>install-gui.ps1</code></a></td>
+    <td width="300"><a href="install-gui.ps1"><code>install-gui.ps1</code></a></td>
     <td>Grafische Edition: ein Fenster mit Version, Sprache und Apps</td>
   </tr>
   <tr>

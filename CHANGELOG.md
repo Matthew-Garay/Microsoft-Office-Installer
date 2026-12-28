@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
+- README, in all four languages: `-Language` no longer breaks over two lines in the options table, long file paths in the project structure stay on one line, and the requirement icons keep their size.
+
 ## [2.4.3] - 2026-12-27
 
 ### Changed
