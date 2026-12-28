@@ -84,7 +84,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/):
 
 ## Releases
 
-Maintainers keep `CHANGELOG.md` up to date ([Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver.org/)). For each release: move the `[Unreleased]` entries under a new version heading, update the version in the footer of the four READMEs, commit, and tag the commit `vX.Y.Z` (for example `v2.0.0`).
+Maintainers keep `CHANGELOG.md` up to date ([Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver.org/)). For each release: move the `[Unreleased]` entries under a new version heading, update the version in the footer of the four READMEs and in the pinned command of `SECURITY.md`, commit, and tag the commit `vX.Y.Z` (for example `v2.0.0`).
 
 | Change | Version | Example |
 |--------|---------|---------|

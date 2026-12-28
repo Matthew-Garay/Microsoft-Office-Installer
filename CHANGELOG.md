@@ -6,9 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.4.3] - 2026-12-27
+
 ### Changed
 
-- README, in all four languages: "How to Install" opens with the three options and who each is for, the steps have their own headings, and step 3 shows the graphical and console editions side by side with a screenshot each (new `assets/screenshots/cli.png`). System requirements are a table with what each one means and how to check it on your PC. The project structure is a table grouped by purpose (installers, project page, tests and CI, documentation, community), matching the repository today, with every file linked.
+- README, in all four languages: "How to Install" opens with the three options and who each is for, the steps have their own headings (new console screenshot, `assets/screenshots/cli.png`). System requirements are a table with what each one means and how to check it on your PC. The project structure is a table grouped by purpose (installers, project page, tests and CI, documentation, community), matching the repository today, with every file linked.
 - README, in all four languages: the top now shows the project page, the graphical edition and the console edition together (new `assets/screenshots/web.png`).
 - Code of conduct, contributing guide and security policy: new layout with tables and callouts. The code of conduct now spells out its standards and the four enforcement levels, and the security policy shows how to pin a tagged release.
 
@@ -172,7 +174,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Automatic elevation, existing-Office detection and temp-file cleanup.
 - Multilingual landing page (`index.html`).
 
-[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.4.2...HEAD
+[Unreleased]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.4.3...HEAD
+[2.4.3]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.4.2...v2.4.3
 [2.4.2]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.4.1...v2.4.2
 [2.4.1]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/Matthew-Garay/Microsoft-Office-Installer/compare/v2.3.0...v2.4.0

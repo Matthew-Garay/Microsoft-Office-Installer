@@ -337,6 +337,6 @@ Every step is written to a log file in your temp folder. The <a href="docs/troub
 ---
 
 <div align="center">
-  <sub><b>Microsoft Office Installer</b> &nbsp;·&nbsp; Version 2.4.2 &nbsp;·&nbsp; MIT License</sub><br>
+  <sub><b>Microsoft Office Installer</b> &nbsp;·&nbsp; Version 2.4.3 &nbsp;·&nbsp; MIT License</sub><br>
   <sub>App icons by <a href="https://icons8.com">Icons8</a>. Microsoft Office and its app names and logos are trademarks of Microsoft.</sub>
 </div>

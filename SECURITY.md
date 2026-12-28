@@ -71,8 +71,8 @@
 > [!WARNING]
 > `irm ... | iex` runs code from the internet with your privileges. Read the script first, or clone the repository and run it locally.
 
-If you need the same script every time, pin a tagged release instead of `main`. Replace `v2.4.2` with the [latest release](https://github.com/Matthew-Garay/Microsoft-Office-Installer/releases/latest):
+If you need the same script every time, pin a tagged release instead of `main`. Replace `v2.4.3` with the [latest release](https://github.com/Matthew-Garay/Microsoft-Office-Installer/releases/latest):
 
 ```powershell
-irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/v2.4.2/install-gui.ps1 | iex
+irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/v2.4.3/install-gui.ps1 | iex
 ```
