@@ -132,19 +132,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
 
 ### ![required](https://img.shields.io/badge/required-0078D4?style=flat-square) `-Version`
 
-**Values** &nbsp; `2024` `2021` `2019` `2016`
+**Values** &nbsp; ![2024](https://img.shields.io/badge/2024-5391FE?style=flat-square) ![2021](https://img.shields.io/badge/2021-5391FE?style=flat-square) ![2019](https://img.shields.io/badge/2019-5391FE?style=flat-square) ![2016](https://img.shields.io/badge/2016-5391FE?style=flat-square)
 
 The Office version to install.
 
 ### ![required](https://img.shields.io/badge/required-0078D4?style=flat-square) `-Language`
 
-**Values** &nbsp; `en-US` `es-ES` `fr-FR` `de-DE` `pt-BR` `it-IT` `nl-NL` `pl-PL` `ru-RU` `ja-JP`
+**Values** &nbsp; ![en-US](https://img.shields.io/badge/en--US-5391FE?style=flat-square) ![es-ES](https://img.shields.io/badge/es--ES-5391FE?style=flat-square) ![fr-FR](https://img.shields.io/badge/fr--FR-5391FE?style=flat-square) ![de-DE](https://img.shields.io/badge/de--DE-5391FE?style=flat-square) ![pt-BR](https://img.shields.io/badge/pt--BR-5391FE?style=flat-square) ![it-IT](https://img.shields.io/badge/it--IT-5391FE?style=flat-square) ![nl-NL](https://img.shields.io/badge/nl--NL-5391FE?style=flat-square) ![pl-PL](https://img.shields.io/badge/pl--PL-5391FE?style=flat-square) ![ru-RU](https://img.shields.io/badge/ru--RU-5391FE?style=flat-square) ![ja-JP](https://img.shields.io/badge/ja--JP-5391FE?style=flat-square)
 
 The language of the Office installation.
 
 ### ![required](https://img.shields.io/badge/required-0078D4?style=flat-square) `-Apps`
 
-**Values** &nbsp; `All` `Word` `Excel` `PowerPoint` `Outlook` `Access` `Publisher` `OneNote` `SkypeForBusiness` `Project` `Visio`
+**Values** &nbsp; ![All](https://img.shields.io/badge/All-5391FE?style=flat-square) ![Word](https://img.shields.io/badge/Word-5391FE?style=flat-square) ![Excel](https://img.shields.io/badge/Excel-5391FE?style=flat-square) ![PowerPoint](https://img.shields.io/badge/PowerPoint-5391FE?style=flat-square) ![Outlook](https://img.shields.io/badge/Outlook-5391FE?style=flat-square) ![Access](https://img.shields.io/badge/Access-5391FE?style=flat-square) ![Publisher](https://img.shields.io/badge/Publisher-5391FE?style=flat-square) ![OneNote](https://img.shields.io/badge/OneNote-5391FE?style=flat-square) ![SkypeForBusiness](https://img.shields.io/badge/SkypeForBusiness-5391FE?style=flat-square) ![Project](https://img.shields.io/badge/Project-5391FE?style=flat-square) ![Visio](https://img.shields.io/badge/Visio-5391FE?style=flat-square)
 
 Publisher is not available with 2024.
 
@@ -161,27 +161,27 @@ Hides the Office setup window.
 
 ## Requirements
 
-### <img src="assets/requirements/windows.svg" alt="" width="28" height="28"> Windows 10 or 11
+### <img src="assets/requirements/windows.svg" alt="" width="40" height="40"> Windows 10 or 11
 
 - 32-bit or 64-bit.
 - Check with `winver`.
 
-### <img src="assets/requirements/powershell.svg" alt="" width="28" height="28"> PowerShell 5.1 or later
+### <img src="assets/requirements/powershell.svg" alt="" width="40" height="40"> PowerShell 5.1 or later
 
 - Included with Windows 10 and 11.
 - Check with `$PSVersionTable.PSVersion`.
 
-### <img src="assets/requirements/admin.svg" alt="" width="28" height="28"> Administrator rights
+### <img src="assets/requirements/admin.svg" alt="" width="40" height="40"> Administrator rights
 
 - The PowerShell window title starts with *Administrator:*.
 - Office is installed for every user of the PC.
 
-### <img src="assets/requirements/disk.svg" alt="" width="28" height="28"> 4 GB free on the system drive
+### <img src="assets/requirements/disk.svg" alt="" width="40" height="40"> 4 GB free on the system drive
 
 - Usually `C:`. Checked before anything is downloaded.
 - Check with `Get-PSDrive C`.
 
-### <img src="assets/requirements/network.svg" alt="" width="28" height="28"> Internet connection
+### <img src="assets/requirements/network.svg" alt="" width="40" height="40"> Internet connection
 
 - Office is downloaded from Microsoft's servers.
 
@@ -262,10 +262,7 @@ Every step is logged in your temp folder. See the [troubleshooting guide](docs/t
 
 <div align="center">
 
-[![Project page](https://img.shields.io/badge/Project_page-0078D4?style=for-the-badge&logo=githubpages&logoColor=white)](https://matthew-garay.github.io/Microsoft-Office-Installer/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Matthew-Garay)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/matthewgarayperez/)
-[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:1911.garay.perez@gmail.com)
+<a href="https://matthew-garay.github.io/Microsoft-Office-Installer/" title="Project page"><img src="assets/contact/web.svg" alt="Project page" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/Matthew-Garay" title="GitHub"><img src="assets/contact/github.svg" alt="GitHub" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.linkedin.com/in/matthewgarayperez/" title="LinkedIn"><img src="assets/contact/linkedin.svg" alt="LinkedIn" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="mailto:1911.garay.perez@gmail.com" title="Gmail"><img src="assets/contact/gmail.svg" alt="Gmail" width="52" height="52"></a>
 
 <br>
 

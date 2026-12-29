@@ -145,19 +145,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
 
 ### ![अनिवार्य](https://img.shields.io/badge/%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF-0078D4?style=flat-square) `-Version`
 
-**मान** &nbsp; `2024` `2021` `2019` `2016`
+**मान** &nbsp; ![2024](https://img.shields.io/badge/2024-5391FE?style=flat-square) ![2021](https://img.shields.io/badge/2021-5391FE?style=flat-square) ![2019](https://img.shields.io/badge/2019-5391FE?style=flat-square) ![2016](https://img.shields.io/badge/2016-5391FE?style=flat-square)
 
 इंस्टॉल होने वाला Office संस्करण।
 
 ### ![अनिवार्य](https://img.shields.io/badge/%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF-0078D4?style=flat-square) `-Language`
 
-**मान** &nbsp; `en-US` `es-ES` `fr-FR` `de-DE` `pt-BR` `it-IT` `nl-NL` `pl-PL` `ru-RU` `ja-JP`
+**मान** &nbsp; ![en-US](https://img.shields.io/badge/en--US-5391FE?style=flat-square) ![es-ES](https://img.shields.io/badge/es--ES-5391FE?style=flat-square) ![fr-FR](https://img.shields.io/badge/fr--FR-5391FE?style=flat-square) ![de-DE](https://img.shields.io/badge/de--DE-5391FE?style=flat-square) ![pt-BR](https://img.shields.io/badge/pt--BR-5391FE?style=flat-square) ![it-IT](https://img.shields.io/badge/it--IT-5391FE?style=flat-square) ![nl-NL](https://img.shields.io/badge/nl--NL-5391FE?style=flat-square) ![pl-PL](https://img.shields.io/badge/pl--PL-5391FE?style=flat-square) ![ru-RU](https://img.shields.io/badge/ru--RU-5391FE?style=flat-square) ![ja-JP](https://img.shields.io/badge/ja--JP-5391FE?style=flat-square)
 
 Office इंस्टॉलेशन की भाषा।
 
 ### ![अनिवार्य](https://img.shields.io/badge/%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF-0078D4?style=flat-square) `-Apps`
 
-**मान** &nbsp; `All` `Word` `Excel` `PowerPoint` `Outlook` `Access` `Publisher` `OneNote` `SkypeForBusiness` `Project` `Visio`
+**मान** &nbsp; ![All](https://img.shields.io/badge/All-5391FE?style=flat-square) ![Word](https://img.shields.io/badge/Word-5391FE?style=flat-square) ![Excel](https://img.shields.io/badge/Excel-5391FE?style=flat-square) ![PowerPoint](https://img.shields.io/badge/PowerPoint-5391FE?style=flat-square) ![Outlook](https://img.shields.io/badge/Outlook-5391FE?style=flat-square) ![Access](https://img.shields.io/badge/Access-5391FE?style=flat-square) ![Publisher](https://img.shields.io/badge/Publisher-5391FE?style=flat-square) ![OneNote](https://img.shields.io/badge/OneNote-5391FE?style=flat-square) ![SkypeForBusiness](https://img.shields.io/badge/SkypeForBusiness-5391FE?style=flat-square) ![Project](https://img.shields.io/badge/Project-5391FE?style=flat-square) ![Visio](https://img.shields.io/badge/Visio-5391FE?style=flat-square)
 
 2024 के साथ Publisher उपलब्ध नहीं है।
 
@@ -174,27 +174,27 @@ Office सेटअप विंडो छिपाता है।
 
 ## सिस्टम आवश्यकताएँ
 
-### <img src="assets/requirements/windows.svg" alt="" width="28" height="28"> Windows 10 या 11
+### <img src="assets/requirements/windows.svg" alt="" width="40" height="40"> Windows 10 या 11
 
 - 32-bit या 64-bit।
 - `winver` से जाँचें।
 
-### <img src="assets/requirements/powershell.svg" alt="" width="28" height="28"> PowerShell 5.1 या उससे नया
+### <img src="assets/requirements/powershell.svg" alt="" width="40" height="40"> PowerShell 5.1 या उससे नया
 
 - Windows 10 और 11 में शामिल।
 - `$PSVersionTable.PSVersion` से जाँचें।
 
-### <img src="assets/requirements/admin.svg" alt="" width="28" height="28"> एडमिनिस्ट्रेटर अधिकार
+### <img src="assets/requirements/admin.svg" alt="" width="40" height="40"> एडमिनिस्ट्रेटर अधिकार
 
 - PowerShell विंडो का शीर्षक *Administrator:* से शुरू होता है।
 - Office पीसी के सभी उपयोगकर्ताओं के लिए इंस्टॉल होता है।
 
-### <img src="assets/requirements/disk.svg" alt="" width="28" height="28"> सिस्टम ड्राइव पर 4 GB खाली जगह
+### <img src="assets/requirements/disk.svg" alt="" width="40" height="40"> सिस्टम ड्राइव पर 4 GB खाली जगह
 
 - आमतौर पर `C:`। कुछ भी डाउनलोड होने से पहले जाँची जाती है।
 - `Get-PSDrive C` से जाँचें।
 
-### <img src="assets/requirements/network.svg" alt="" width="28" height="28"> इंटरनेट कनेक्शन
+### <img src="assets/requirements/network.svg" alt="" width="40" height="40"> इंटरनेट कनेक्शन
 
 - Office Microsoft के सर्वरों से डाउनलोड होता है।
 
@@ -275,10 +275,7 @@ Microsoft के [सपोर्ट समाप्ति पेज](https://le
 
 <div align="center">
 
-[![प्रोजेक्ट पेज](https://img.shields.io/badge/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%8B%E0%A4%9C%E0%A5%87%E0%A4%95%E0%A5%8D%E0%A4%9F_%E0%A4%AA%E0%A5%87%E0%A4%9C-0078D4?style=for-the-badge&logo=githubpages&logoColor=white)](https://matthew-garay.github.io/Microsoft-Office-Installer/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Matthew-Garay)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/matthewgarayperez/)
-[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:1911.garay.perez@gmail.com)
+<a href="https://matthew-garay.github.io/Microsoft-Office-Installer/" title="प्रोजेक्ट पेज"><img src="assets/contact/web.svg" alt="प्रोजेक्ट पेज" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/Matthew-Garay" title="GitHub"><img src="assets/contact/github.svg" alt="GitHub" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.linkedin.com/in/matthewgarayperez/" title="LinkedIn"><img src="assets/contact/linkedin.svg" alt="LinkedIn" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="mailto:1911.garay.perez@gmail.com" title="Gmail"><img src="assets/contact/gmail.svg" alt="Gmail" width="52" height="52"></a>
 
 <br>
 
