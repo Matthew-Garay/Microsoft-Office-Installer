@@ -10,11 +10,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - README in Chinese (`README.zh.md`) and Hindi (`README.hi.md`). All six READMEs link to each other under the title.
 - Project page in Chinese and Hindi. The language button is now a selector with all six languages, and the page opens in the visitor's language when it is one of them.
+- Project page: the language choice is remembered in the browser and used on the next visit.
+- Project page: links to read `install-gui.ps1`, `install-cli.ps1` and the changelog before running them.
+- Project page: the copy button announces "Copied" to screen readers.
 
 ### Changed
 
 - All READMEs and the contributing guide are shorter. The README has a full project tree. Commands and option names are unchanged.
-- Project page: the language menu shows a flag for each language. The flags are SVG files in `assets/flags/` (flag-icons, MIT).
+- Project page: the language menu shows a flag for each language. The flags are SVG files in `assets/flags/` (flag-icons, MIT). The Mexican flag is a simpler drawing (under 1 KB).
+- Project page: the support end dates are computed from today's date and written in each language, so "Ended" and "Supported" stay correct.
 
 ### Fixed
 

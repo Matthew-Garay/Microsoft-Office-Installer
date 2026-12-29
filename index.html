@@ -72,6 +72,8 @@ img { display: block; max-width: 100%; height: auto; }
 h1 { font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.025em; }
 .subtitle { color: #c4d0e4; font-size: 17px; max-width: 600px; line-height: 1.5; }
 .req { margin-top: 16px; font-size: 14px; color: var(--ps-dim); }
+.req a { color: #cfe0ff; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* PowerShell console: the command lives in a PowerShell window */
 .console { background: var(--ps); border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
@@ -231,6 +233,7 @@ h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; line-height: 1
           <button class="tab" id="tab-cli" role="tab" aria-selected="false" onclick="switchTab('cli')"></button>
         </div>
         <button class="copy-btn" id="btn-copy" onclick="copyCommand()">Copy</button>
+        <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
       </div>
       <div class="console-body" role="tabpanel">
         <div class="console-line"><span class="ps">PS C:\&gt; </span><code class="command-box" id="command"></code><span class="cursor" aria-hidden="true"></span></div>
@@ -238,6 +241,7 @@ h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; line-height: 1
       </div>
     </div>
     <p class="req" id="t-req"></p>
+    <p class="req"><span id="t-read"></span> <a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer/blob/main/install-gui.ps1">install-gui.ps1</a> · <a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer/blob/main/install-cli.ps1">install-cli.ps1</a> · <a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer/blob/main/CHANGELOG.md">CHANGELOG</a></p>
   </section>
 </div>
 </div>
@@ -364,13 +368,12 @@ const d = {
     "copied": "Copied",
     "t-note": "Paste it into PowerShell as Administrator and press Enter.",
     "t-req": "Windows 10 or 11 with PowerShell 5.1, which Windows already includes. Office is installed, not activated.",
+    "t-read": "Read the script before running it:",
     "t-vrs": "Versions",
     "v-h1": "Version",
     "v-h2": "Microsoft support",
-    "v-24": "Supported until October 2029",
-    "v-21": "Ended October 2026",
-    "v-19": "Ended October 2025",
-    "v-16": "Ended October 2025",
+    "v-supported": "Supported until {d}",
+    "v-ended": "Ended {d}",
     "v-note": "Pick 2024 unless you need an older one: it is the only one Microsoft still supports.",
     "t-inst": "How to install",
     "i1-t": "Open PowerShell as administrator",
@@ -422,13 +425,12 @@ const d = {
     "copied": "Copiado",
     "t-note": "Pégalo en PowerShell como Administrador y presiona Enter.",
     "t-req": "Windows 10 u 11 con PowerShell 5.1, que ya viene con Windows. Office se instala, no se activa.",
+    "t-read": "Lee el script antes de ejecutarlo:",
     "t-vrs": "Versiones",
     "v-h1": "Versión",
     "v-h2": "Soporte de Microsoft",
-    "v-24": "Con soporte hasta octubre de 2029",
-    "v-21": "Terminó en octubre de 2026",
-    "v-19": "Terminó en octubre de 2025",
-    "v-16": "Terminó en octubre de 2025",
+    "v-supported": "Con soporte hasta {d}",
+    "v-ended": "Terminó en {d}",
     "v-note": "Elige 2024 salvo que necesites una anterior: es la única que Microsoft sigue soportando.",
     "t-inst": "Cómo se instala",
     "i1-t": "Abre PowerShell como administrador",
@@ -480,13 +482,12 @@ const d = {
     "copied": "Copié",
     "t-note": "Collez-la dans PowerShell en administrateur et appuyez sur Entrée.",
     "t-req": "Windows 10 ou 11 avec PowerShell 5.1, déjà inclus dans Windows. Office est installé, pas activé.",
+    "t-read": "Lisez le script avant de l'exécuter :",
     "t-vrs": "Versions",
     "v-h1": "Version",
     "v-h2": "Support Microsoft",
-    "v-24": "Pris en charge jusqu'en octobre 2029",
-    "v-21": "Terminé en octobre 2026",
-    "v-19": "Terminé en octobre 2025",
-    "v-16": "Terminé en octobre 2025",
+    "v-supported": "Pris en charge jusqu'en {d}",
+    "v-ended": "Terminé en {d}",
     "v-note": "Choisissez 2024 sauf si vous avez besoin d'une version plus ancienne : c'est la seule encore prise en charge par Microsoft.",
     "t-inst": "Installation",
     "i1-t": "Ouvrez PowerShell en administrateur",
@@ -538,13 +539,12 @@ const d = {
     "copied": "Kopiert",
     "t-note": "In PowerShell als Administrator einfügen und Enter drücken.",
     "t-req": "Windows 10 oder 11 mit PowerShell 5.1, das in Windows bereits enthalten ist. Office wird installiert, nicht aktiviert.",
+    "t-read": "Lesen Sie das Skript vor dem Ausführen:",
     "t-vrs": "Versionen",
     "v-h1": "Version",
     "v-h2": "Microsoft-Support",
-    "v-24": "Unterstützt bis Oktober 2029",
-    "v-21": "Endete im Oktober 2026",
-    "v-19": "Endete im Oktober 2025",
-    "v-16": "Endete im Oktober 2025",
+    "v-supported": "Unterstützt bis {d}",
+    "v-ended": "Endete im {d}",
     "v-note": "Nehmen Sie 2024, wenn Sie keine ältere brauchen: Nur diese Version unterstützt Microsoft noch.",
     "t-inst": "Installation",
     "i1-t": "PowerShell als Administrator öffnen",
@@ -596,13 +596,12 @@ const d = {
     "copied": "已复制",
     "t-note": "以管理员身份粘贴到 PowerShell 中，然后按 Enter。",
     "t-req": "Windows 10 或 11，并带有 PowerShell 5.1（Windows 已自带）。Office 会被安装，但不会被激活。",
+    "t-read": "运行前请先阅读脚本：",
     "t-vrs": "版本",
     "v-h1": "版本",
     "v-h2": "微软支持",
-    "v-24": "支持至 2029 年 10 月",
-    "v-21": "2026 年 10 月结束",
-    "v-19": "2025 年 10 月结束",
-    "v-16": "2025 年 10 月结束",
+    "v-supported": "支持至 {d}",
+    "v-ended": "{d}结束",
     "v-note": "除非需要旧版本，否则选择 2024：它是微软目前仍支持的唯一版本。",
     "t-inst": "安装方法",
     "i1-t": "以管理员身份打开 PowerShell",
@@ -654,13 +653,12 @@ const d = {
     "copied": "कॉपी हो गया",
     "t-note": "इसे एडमिनिस्ट्रेटर के रूप में PowerShell में चिपकाएँ और Enter दबाएँ।",
     "t-req": "Windows 10 या 11 के साथ PowerShell 5.1, जो Windows में पहले से शामिल है। Office इंस्टॉल होता है, एक्टिवेट नहीं।",
+    "t-read": "चलाने से पहले स्क्रिप्ट पढ़ें:",
     "t-vrs": "संस्करण",
     "v-h1": "संस्करण",
     "v-h2": "Microsoft सहायता",
-    "v-24": "अक्टूबर 2029 तक समर्थित",
-    "v-21": "अक्टूबर 2026 में समाप्त",
-    "v-19": "अक्टूबर 2025 में समाप्त",
-    "v-16": "अक्टूबर 2025 में समाप्त",
+    "v-supported": "{d} तक समर्थित",
+    "v-ended": "{d} में समाप्त",
     "v-note": "जब तक पुराना संस्करण न चाहिए, 2024 चुनें: यही एक ऐसा संस्करण है जिसे Microsoft अब भी समर्थन देता है।",
     "t-inst": "इंस्टॉल कैसे करें",
     "i1-t": "PowerShell को एडमिनिस्ट्रेटर के रूप में खोलें",
@@ -706,6 +704,8 @@ const d = {
   }
 };
 
+// Microsoft's end-of-support dates for each version (the page shows them in the visitor's language).
+const versionEnds = { "v-24": new Date(2029, 9, 14), "v-21": new Date(2026, 9, 13), "v-19": new Date(2025, 9, 14), "v-16": new Date(2025, 9, 14) };
 const langKeys = Object.keys(d);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Start in the language the visitor chose last, else the browser's when the page has it, else English.
@@ -722,6 +722,12 @@ function applyLanguage() {
   document.getElementById("lbl-lang").textContent = current.textContent;
   document.getElementById("flag-icon").src = current.querySelector("img").src;
   document.querySelectorAll(".lang-list button").forEach(b => b.setAttribute("aria-current", String(b.dataset.lang === lang)));
+  // The wording follows today's date: supported or ended, with the month and year in the visitor's language.
+  const fmt = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric" });
+  for (const [id, end] of Object.entries(versionEnds)) {
+    const text = new Date() >= end ? tr["v-ended"] : tr["v-supported"];
+    document.getElementById(id).textContent = text.replace("{d}", fmt.format(end));
+  }
   document.getElementById("btn-copy").textContent = tr.copy;
   document.documentElement.lang = lang;
 }
@@ -776,12 +782,20 @@ function switchTab(tab) {
   }
 }
 
+// Screen readers read the status line; clearing it first makes a repeated copy announce again.
+function announce(message) {
+  const status = document.getElementById("copy-status");
+  status.textContent = "";
+  setTimeout(() => { status.textContent = message; }, 50);
+}
+
 function copyCommand() {
   const text = urls[currentTab];
   const btn = document.getElementById("btn-copy");
   const done = () => {
     btn.classList.add("copied-state");
     btn.textContent = t().copied + " ✓";
+    announce(t().copied);
     setTimeout(() => { btn.classList.remove("copied-state"); btn.textContent = t().copy; }, 1800);
   };
   // Clipboard API needs HTTPS or localhost; fall back for file:// and older browsers.
