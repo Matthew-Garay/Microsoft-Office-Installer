@@ -8,7 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
-- README in Chinese (`README.zh.md`) and Hindi (`README.hi.md`). All six READMEs link to each other under the title.
+- README in Chinese (`README.zh.md`), Hindi (`README.hi.md`) and Arabic (`README.ar.md`, right-to-left). All seven READMEs link to each other under the title.
+- README: a metadata and SEO section that states the project has one URL and gives the steps to add per-language URLs later.
 - Project page in Chinese and Hindi. The language button is now a selector with all six languages, and the page opens in the visitor's language when it is one of them.
 - Project page: the language choice is remembered in the browser and used on the next visit.
 - Project page: links to read `install-gui.ps1`, `install-cli.ps1` and the changelog before running them.
@@ -16,13 +17,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
-- All READMEs and the contributing guide are shorter. The README has a full project tree. Commands and option names are unchanged.
+- All READMEs and the contributing guide are shorter. Options and requirements are headed sections instead of tables, the project tree is grouped, and the FAQ comes after the tree. Commands and option names are unchanged.
 - Project page: the language menu shows a flag for each language. The flags are SVG files in `assets/flags/` (flag-icons, MIT). The Mexican flag is a simpler drawing (under 1 KB).
 - Project page: the support end dates are computed from today's date and written in each language, so "Ended" and "Supported" stay correct.
 
 ### Fixed
 
-- README, in all four languages: `-Language` no longer breaks over two lines in the options table, long file paths in the project structure stay on one line, and the requirement icons keep their size.
+- Project page: the Office 2024 end date is 10 October 2029, as on Microsoft's lifecycle page.
 
 ## [2.4.3] - 2026-12-27
 

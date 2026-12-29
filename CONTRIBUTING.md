@@ -41,7 +41,7 @@ Invoke-ScriptAnalyzer -Path . -Recurse
 
 - [ ] `Invoke-ScriptAnalyzer` shows no new errors
 - [ ] Tested in a VM: both editions, local file and `irm | iex`
-- [ ] README in all six languages, docs and `CHANGELOG.md` updated when behavior changes
+- [ ] README in all seven languages, docs and `CHANGELOG.md` updated when behavior changes
 
 ## Commits
 
@@ -49,4 +49,4 @@ Invoke-ScriptAnalyzer -Path . -Recurse
 
 ## Releases
 
-Move `[Unreleased]` in `CHANGELOG.md` under the new version, update the version in the footer of all six READMEs and in the pinned command of `SECURITY.md`, then tag `vX.Y.Z`.
+Move `[Unreleased]` in `CHANGELOG.md` under the new version, update the version in the footer of all seven READMEs and in the pinned command of `SECURITY.md`, then tag `vX.Y.Z`.

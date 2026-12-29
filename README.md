@@ -12,7 +12,7 @@
 
 <br>
 
-**English** &nbsp;·&nbsp; [中文](README.zh.md) &nbsp;·&nbsp; [हिन्दी](README.hi.md) &nbsp;·&nbsp; [Español](README.es.md) &nbsp;·&nbsp; [Français](README.fr.md) &nbsp;·&nbsp; [Deutsch](README.de.md)
+**English** &nbsp;·&nbsp; [Español](README.es.md) &nbsp;·&nbsp; [Français](README.fr.md) &nbsp;·&nbsp; [Deutsch](README.de.md) &nbsp;·&nbsp; [中文](README.zh.md) &nbsp;·&nbsp; [العربية](README.ar.md) &nbsp;·&nbsp; [हिन्दी](README.hi.md)
 
 <br>
 
@@ -53,196 +53,200 @@
 
 <br>
 
-## Quick start
+## Metadata and SEO
+
+- **Title:** Microsoft Office Installer
+- **Description:** Install Office 2024, 2021, 2019 or 2016 on Windows straight from Microsoft's servers with one PowerShell command, in a window or in the console.
+- **Canonical URL:** `https://matthew-garay.github.io/Microsoft-Office-Installer/` (`<link rel="canonical">` in `index.html`).
+- **Limit:** the metadata of the project page is in English only. The project has no URL per language, so search engines index one version. The other languages are reached through the language menu on the page.
+- **To scale to real i18n:** add one route per language (for example `/es/` or `/ar/`), add `<link rel="alternate" hreflang="…">` on every route pointing to all the others, and give each route its own canonical URL.
+
+## About the project
+
+Microsoft Office Installer downloads Office with Microsoft's official Office Deployment Tool and installs it on Windows with one PowerShell command. It has a graphical edition, a console edition and an unattended mode for technicians. It installs Office only. It does not activate it.
+
+## How to install
+
+<br>
 
 > [!IMPORTANT]
-> Open PowerShell **as Administrator** (Start → PowerShell → *Run as administrator*).
+> Run PowerShell **as Administrator**. The scripts stop if they are not elevated.
 
-### Graphical · recommended
+### Option 1 · One command (recommended)
+
+#### 1. Open PowerShell as administrator
+
+Open the **Start menu**, search for **PowerShell**, right-click it and choose **Run as administrator**.
+
+#### 2. Allow scripts (first time only)
+
+Only if Windows blocks scripts:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
+```
+
+#### 3. Run the edition you want
+
+**Graphical edition · recommended**
 
 ```powershell
 irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
 ```
 
-### Console
+**Console edition**
 
 ```powershell
 irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
 ```
 
-### Unattended · for technicians
+### Option 2 · Run a local copy
+
+Use this if you want to read the script before you run it.
+
+**1.** Download the repository with **Code → Download ZIP** and extract it, or clone it:
+
+```powershell
+git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
+```
+
+**2.** Open PowerShell as Administrator inside the folder.
+
+**3.** Run the edition you want:
+
+```powershell
+.\install-gui.ps1    # graphical edition
+.\install-cli.ps1    # console edition
+```
+
+### Option 3 · No questions (for technicians)
+
+The console edition can take the version, language and apps in the command and install without asking anything. The values are explained in [Options](#options).
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint
 ```
 
-### Local copy
+For deployment tools that read the exit code (0 = installed, 1 = failed or stopped), end the command with `; exit $LASTEXITCODE`:
 
 ```powershell
-git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
-cd Microsoft-Office-Installer
-.\install-gui.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps All -Force -Silent; exit $LASTEXITCODE"
 ```
 
-> [!TIP]
-> If Windows blocks scripts, run this once: `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass`
+> [!NOTE]
+> The tool installs Office only. It does not activate it. Activate Office afterwards with your own product key or licence.
 
 ## Options
 
-| Option | Values |
-|:--|:--|
-| `-Version` | `2024` · `2021` · `2019` · `2016` |
-| `-Language` | `en-US` · `es-ES` · `fr-FR` · `de-DE` · `pt-BR` · `it-IT` · `nl-NL` · `pl-PL` · `ru-RU` · `ja-JP` |
-| `-Apps` | `All`, or `Word` · `Excel` · `PowerPoint` · `Outlook` · `Access` · `Publisher` · `OneNote` · `SkypeForBusiness` · `Project` · `Visio` |
-| `-Force` | Closes Office and removes an installed Office. Without it, nothing changes. |
-| `-Silent` | Hides the Office setup window. |
+### `-Version` · required
+
+- Values: `2024` · `2021` · `2019` · `2016`
+- The Office version to install.
+
+### `-Language` · required
+
+- Values: `en-US` · `es-ES` · `fr-FR` · `de-DE` · `pt-BR` · `it-IT` · `nl-NL` · `pl-PL` · `ru-RU` · `ja-JP`
+- The language of the Office installation.
+
+### `-Apps` · required
+
+- `All`, or any of: `Word` · `Excel` · `PowerPoint` · `Outlook` · `Access` · `Publisher` · `OneNote` · `SkypeForBusiness` · `Project` · `Visio`
+- Publisher is not available with 2024.
+
+### `-Force` · optional
+
+- Closes open Office programs and removes an installed Office.
+- Without it, the installer stops and changes nothing.
+
+### `-Silent` · optional
+
+- Hides the Office setup window.
 
 > [!NOTE]
-> `-Version`, `-Language` and `-Apps` are required. Everything is checked before anything changes. Publisher is not available for 2024. For deployment tools, end the command with `; exit $LASTEXITCODE` (0 = installed, 1 = failed or stopped).
+> The three required options are checked before anything changes. A wrong value stops the installer with the list of valid values. With a local copy, use `.\install-cli.ps1 -Version 2024 ...`.
 
 ## Requirements
 
-| | Requirement | Details |
-|:-:|:--|:--|
-| <img src="assets/requirements/windows.svg" alt="" width="28" height="28"> | **Windows 10 or 11** | 32-bit or 64-bit |
-| <img src="assets/requirements/powershell.svg" alt="" width="28" height="28"> | **PowerShell 5.1+** | Included with Windows |
-| <img src="assets/requirements/admin.svg" alt="" width="28" height="28"> | **Administrator** | Office is installed for every user |
-| <img src="assets/requirements/disk.svg" alt="" width="28" height="28"> | **4 GB free** | On the system drive, usually C: |
-| <img src="assets/requirements/network.svg" alt="" width="28" height="28"> | **Internet** | Office comes from Microsoft's servers |
+### Windows 10 or 11
 
-## FAQ
+- 32-bit or 64-bit.
+- Check with `winver`.
 
-<details>
-<summary><b>Does it activate Office?</b></summary>
+### PowerShell 5.1 or later
 
-No. Activate it afterwards with your own product key or licence.
+- Included with Windows 10 and 11.
+- Check with `$PSVersionTable.PSVersion`.
 
-</details>
+### Administrator rights
 
-<details>
-<summary><b>Why does it need Administrator rights?</b></summary>
+- The PowerShell window title starts with *Administrator:*.
+- Office is installed for every user of the PC.
 
-Windows installs Office for every user only when run with administrator rights.
+### 4 GB free on the system drive
 
-</details>
+- Usually `C:`. Checked before anything is downloaded.
+- Check with `Get-PSDrive C`.
 
-<details>
-<summary><b>Office is already installed. What happens?</b></summary>
+### Internet connection
 
-The installer asks first. If you agree, it closes Office and removes the current version. Nothing is removed without your confirmation.
+- Office is downloaded from Microsoft's servers.
 
-</details>
+### Screen reader check (project page)
 
-<details>
-<summary><b>Why is Publisher missing for 2024?</b></summary>
-
-Microsoft retired Publisher from Office LTSC 2024. It is still available for 2021, 2019 and 2016.
-
-</details>
-
-<details>
-<summary><b>Something went wrong?</b></summary>
-
-Every step is logged in your temp folder. See the [troubleshooting guide](docs/troubleshooting.md).
-
-</details>
+- Pressing **Copy** on the project page announces "Copied" through an `aria-live` region.
+- Status: **PENDING**. The test with a screen reader (NVDA or Narrator) has not been recorded yet.
 
 ## Project structure
 
 ```text
 Microsoft-Office-Installer/
-├── install-gui.ps1                  # graphical edition
-├── install-cli.ps1                  # console edition
-├── index.html                       # project page (GitHub Pages)
-├── README.md
-├── README.zh.md
-├── README.hi.md
-├── README.es.md
-├── README.fr.md
-├── README.de.md
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-├── SECURITY.md
-├── LICENSE
-├── .gitignore
-├── .markdownlint.jsonc
-│
-├── assets/
-│   ├── contact/
-│   │   ├── github.svg
-│   │   ├── gmail.svg
-│   │   └── linkedin.svg
-│   ├── logos/
-│   │   ├── access.png
-│   │   ├── excel.png
-│   │   ├── office.png
-│   │   ├── onenote.png
-│   │   ├── outlook.png
-│   │   ├── powerpoint.png
-│   │   ├── project.png
-│   │   ├── publisher.png
-│   │   ├── skype.png
-│   │   ├── visio.png
-│   │   └── word.png
-│   ├── requirements/
-│   │   ├── admin.svg
-│   │   ├── disk.svg
-│   │   ├── network.svg
-│   │   ├── powershell.svg
-│   │   └── windows.svg
-│   ├── screenshots/
-│   │   ├── cli.png
-│   │   ├── gui-dark.png
-│   │   ├── gui-light.png
-│   │   └── web.png
-│   ├── flags/
-│   │   ├── cn.svg
-│   │   ├── de.svg
-│   │   ├── fr.svg
-│   │   ├── in.svg
-│   │   ├── mx.svg
-│   │   ├── us.svg
-│   │   └── LICENSE-flag-icons.txt
-│   ├── favicon.png
-│   └── social-card.png
-│
-├── docs/
-│   ├── adr/
-│   │   ├── 0001-use-official-office-deployment-tool.md
-│   │   ├── 0002-powershell-only-no-dependencies.md
-│   │   └── 0003-two-standalone-scripts.md
-│   ├── architecture.md
-│   └── troubleshooting.md
-│
-├── tests/
-│   ├── cli-unattended.Tests.ps1
-│   └── config-xml.Tests.ps1
-│
-└── .github/
-    ├── ISSUE_TEMPLATE/
-    │   ├── bug_report.md
-    │   └── feature_request.md
-    ├── workflows/
-    │   ├── docs.yml
-    │   ├── lint.yml
-    │   └── odt-check.yml
-    └── PULL_REQUEST_TEMPLATE.md
+├── install-gui.ps1 · install-cli.ps1   installers: graphical and console
+├── index.html                          project page (GitHub Pages)
+├── README*.md                          documentation in 7 languages
+├── assets/                             logos, screenshots, icons, flags
+├── docs/                               architecture, troubleshooting, decisions (ADR)
+├── tests/                              configuration tests
+└── .github/                            templates and CI workflows
 ```
+
+Root files: `CHANGELOG.md` · `CONTRIBUTING.md` · `CODE_OF_CONDUCT.md` · `SECURITY.md` · `LICENSE` · `.gitignore` · `.markdownlint.jsonc`
+
+## FAQ
+
+**Does it activate Office?**
+No. Activate it afterwards with your own product key or licence.
+
+**Why does it need Administrator rights?**
+Windows installs Office for every user only when the installer runs with administrator rights.
+
+**Office is already installed. What happens?**
+The installer asks first. If you agree, it closes Office and removes the current version. Nothing is removed without your confirmation.
+
+**Why is Publisher missing for 2024?**
+Microsoft retired Publisher from Office LTSC 2024. It is still available for 2021, 2019 and 2016.
+
+**Which versions are still supported?**
+Microsoft's [end-of-support page](https://learn.microsoft.com/en-us/microsoft-365-apps/end-of-support/resources) lists Office LTSC 2021 until October 13, 2026, and Office 2019 and 2016 until October 14, 2025. Office LTSC 2024 has a mainstream end date of 10/10/2029 06:59:59 PT on its [lifecycle page](https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2024).
+
+**Reminder:** review the Office 2024 information in this document before October 2029.
+
+**Where is the verification hash?**
+**PENDING.** The SHA-256 of the scripts is not published yet. Until it is, read the script before you run it (Option 2).
+
+**Something went wrong?**
+Every step is logged in your temp folder. See the [troubleshooting guide](docs/troubleshooting.md).
 
 ## Contact
 
 <div align="center">
 
-<a href="mailto:1911.garay.perez@gmail.com" title="Gmail"><img src="assets/contact/gmail.svg" alt="Gmail" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/Matthew-Garay" title="GitHub"><img src="assets/contact/github.svg" alt="GitHub" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.linkedin.com/in/matthewgarayperez/" title="LinkedIn"><img src="assets/contact/linkedin.svg" alt="LinkedIn" width="52" height="52"></a>
-
-</div>
+**[Project page](https://matthew-garay.github.io/Microsoft-Office-Installer/)** &nbsp;·&nbsp; [GitHub](https://github.com/Matthew-Garay) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/matthewgarayperez/) &nbsp;·&nbsp; [Gmail](mailto:1911.garay.perez@gmail.com)
 
 <br>
 
 ---
 
-<div align="center">
-  <sub><b>Microsoft Office Installer</b> &nbsp;·&nbsp; Version 2.4.3 &nbsp;·&nbsp; MIT License</sub><br>
-  <sub>Icons by <a href="https://icons8.com">Icons8</a>. Microsoft Office and its app names are trademarks of Microsoft.</sub>
+<sub><b>Microsoft Office Installer</b> &nbsp;·&nbsp; Version 2.4.3 &nbsp;·&nbsp; MIT License</sub><br>
+<sub>Icons by <a href="https://icons8.com">Icons8</a>. Microsoft Office and its app names are trademarks of Microsoft.</sub>
+
 </div>

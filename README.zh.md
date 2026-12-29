@@ -12,7 +12,7 @@
 
 <br>
 
-[English](README.md) &nbsp;·&nbsp; **中文** &nbsp;·&nbsp; [हिन्दी](README.hi.md) &nbsp;·&nbsp; [Español](README.es.md) &nbsp;·&nbsp; [Français](README.fr.md) &nbsp;·&nbsp; [Deutsch](README.de.md)
+[English](README.md) &nbsp;·&nbsp; [Español](README.es.md) &nbsp;·&nbsp; [Français](README.fr.md) &nbsp;·&nbsp; [Deutsch](README.de.md) &nbsp;·&nbsp; **中文** &nbsp;·&nbsp; [العربية](README.ar.md) &nbsp;·&nbsp; [हिन्दी](README.hi.md)
 
 <br>
 
@@ -53,196 +53,200 @@
 
 <br>
 
-## 快速开始
+## 元数据与 SEO
+
+- **标题：** Microsoft Office Installer
+- **描述：** 通过一条 PowerShell 命令，直接从微软服务器在 Windows 上安装 Office 2024、2021、2019 或 2016，可在窗口或控制台中操作。
+- **规范 URL：** `https://matthew-garay.github.io/Microsoft-Office-Installer/`（`index.html` 中的 `<link rel="canonical">`）。
+- **限制：** 项目页面的元数据只有英文。项目没有按语言划分的 URL，因此搜索引擎只会收录一个版本。其他语言需通过页面上的语言菜单切换。
+- **扩展为真正的 i18n：** 为每种语言建立一个路由（例如 `/zh/` 或 `/ar/`），在每个路由上添加指向所有其他路由的 `<link rel="alternate" hreflang="…">`，并为每个路由设置各自的规范 URL。
+
+## 项目简介
+
+Microsoft Office Installer 使用微软官方的 Office 部署工具（Office Deployment Tool）下载 Office，并通过一条 PowerShell 命令在 Windows 上安装。它提供图形界面版、控制台版，以及供技术人员使用的免询问模式。它只安装 Office，不会激活。
+
+## 安装方法
+
+<br>
 
 > [!IMPORTANT]
-> 请以**管理员身份**打开 PowerShell（开始菜单 → PowerShell → *以管理员身份运行*）。
+> 请以**管理员身份**运行 PowerShell。若未提升权限，脚本会停止。
 
-### 图形界面 · 推荐
+### 方式 1 · 一条命令（推荐）
+
+#### 1. 以管理员身份打开 PowerShell
+
+打开**开始菜单**，搜索 **PowerShell**，右键单击并选择**以管理员身份运行**。
+
+#### 2. 允许运行脚本（仅第一次）
+
+仅当 Windows 阻止脚本时执行：
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
+```
+
+#### 3. 运行您想要的版本
+
+**图形界面版 · 推荐**
 
 ```powershell
 irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
 ```
 
-### 控制台
+**控制台版**
 
 ```powershell
 irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
 ```
 
-### 无人值守 · 适合技术人员
+### 方式 2 · 使用本地副本
+
+如果您想在运行前先阅读脚本，请使用此方式。
+
+**1.** 通过 **Code → Download ZIP** 下载仓库并解压，或克隆它：
+
+```powershell
+git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
+```
+
+**2.** 在该文件夹中以管理员身份打开 PowerShell。
+
+**3.** 运行您想要的版本：
+
+```powershell
+.\install-gui.ps1    # 图形界面版
+.\install-cli.ps1    # 控制台版
+```
+
+### 方式 3 · 无需询问（适合技术人员）
+
+控制台版可以在命令中指定版本、语言和应用，并且无需任何询问即可安装。各参数的取值见 [参数](#参数)。
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint
 ```
 
-### 本地副本
+对于读取退出代码的部署工具（0 = 已安装，1 = 失败或已停止），请在命令末尾加上 `; exit $LASTEXITCODE`：
 
 ```powershell
-git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
-cd Microsoft-Office-Installer
-.\install-gui.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps All -Force -Silent; exit $LASTEXITCODE"
 ```
 
-> [!TIP]
-> 如果 Windows 阻止运行脚本，请先执行一次：`Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass`
+> [!NOTE]
+> 本工具只安装 Office，不会激活它。之后请使用您自己的产品密钥或许可证激活。
 
 ## 参数
 
-| 参数 | 可选值 |
-|:--|:--|
-| `-Version` | `2024` · `2021` · `2019` · `2016` |
-| `-Language` | `en-US` · `es-ES` · `fr-FR` · `de-DE` · `pt-BR` · `it-IT` · `nl-NL` · `pl-PL` · `ru-RU` · `ja-JP` |
-| `-Apps` | `All`，或 `Word` · `Excel` · `PowerPoint` · `Outlook` · `Access` · `Publisher` · `OneNote` · `SkypeForBusiness` · `Project` · `Visio` |
-| `-Force` | 关闭 Office，并卸载已安装的 Office。不加此参数则不做任何更改。 |
-| `-Silent` | 隐藏 Office 安装窗口。 |
+### `-Version` · 必填
+
+- 可选值：`2024` · `2021` · `2019` · `2016`
+- 要安装的 Office 版本。
+
+### `-Language` · 必填
+
+- 可选值：`en-US` · `es-ES` · `fr-FR` · `de-DE` · `pt-BR` · `it-IT` · `nl-NL` · `pl-PL` · `ru-RU` · `ja-JP`
+- Office 安装的语言。
+
+### `-Apps` · 必填
+
+- `All`，或以下任意组合：`Word` · `Excel` · `PowerPoint` · `Outlook` · `Access` · `Publisher` · `OneNote` · `SkypeForBusiness` · `Project` · `Visio`
+- 2024 版不提供 Publisher。
+
+### `-Force` · 可选
+
+- 关闭正在运行的 Office 程序，并卸载已安装的 Office。
+- 不加此参数时，安装程序会停止，不做任何更改。
+
+### `-Silent` · 可选
+
+- 隐藏 Office 安装窗口。
 
 > [!NOTE]
-> `-Version`、`-Language` 和 `-Apps` 为必填项。所有内容都会在更改前检查。2024 版不提供 Publisher。部署工具可在命令末尾加上 `; exit $LASTEXITCODE`（0 = 已安装，1 = 失败或已停止）。
+> 三个必填参数会在任何更改之前检查。取值错误时，安装程序会停止并列出有效值。使用本地副本时，请运行 `.\install-cli.ps1 -Version 2024 ...`。
 
 ## 系统要求
 
-| | 要求 | 说明 |
-|:-:|:--|:--|
-| <img src="assets/requirements/windows.svg" alt="" width="28" height="28"> | **Windows 10 或 11** | 32 位或 64 位 |
-| <img src="assets/requirements/powershell.svg" alt="" width="28" height="28"> | **PowerShell 5.1+** | Windows 自带 |
-| <img src="assets/requirements/admin.svg" alt="" width="28" height="28"> | **管理员权限** | Office 会为该电脑的所有用户安装 |
-| <img src="assets/requirements/disk.svg" alt="" width="28" height="28"> | **可用空间 4 GB** | 系统盘（通常为 C:） |
-| <img src="assets/requirements/network.svg" alt="" width="28" height="28"> | **互联网连接** | Office 从微软服务器下载 |
+### Windows 10 或 11
 
-## 常见问题
+- 32 位或 64 位。
+- 使用 `winver` 检查。
 
-<details>
-<summary><b>会激活 Office 吗？</b></summary>
+### PowerShell 5.1 或更高版本
 
-不会。之后请使用您自己的产品密钥或许可证激活。
+- Windows 10 和 11 已自带。
+- 使用 `$PSVersionTable.PSVersion` 检查。
 
-</details>
+### 管理员权限
 
-<details>
-<summary><b>为什么需要管理员权限？</b></summary>
+- PowerShell 窗口标题以 *Administrator:* 开头。
+- Office 会为该电脑的所有用户安装。
 
-只有以管理员权限运行，Windows 才会为所有用户安装 Office。
+### 系统盘可用空间 4 GB
 
-</details>
+- 通常为 `C:`。下载前会先检查。
+- 使用 `Get-PSDrive C` 检查。
 
-<details>
-<summary><b>已经安装了 Office，会怎样？</b></summary>
+### 互联网连接
 
-安装程序会先询问。若您同意，它会关闭 Office 并卸载当前版本。未经您确认，不会删除任何内容。
+- Office 从微软服务器下载。
 
-</details>
+### 屏幕阅读器测试（项目页面）
 
-<details>
-<summary><b>为什么 2024 版没有 Publisher？</b></summary>
-
-微软已将 Publisher 从 Office LTSC 2024 中移除。2021、2019 和 2016 版仍可使用。
-
-</details>
-
-<details>
-<summary><b>出错了怎么办？</b></summary>
-
-每个步骤都会记录在临时文件夹中。请参阅[故障排除指南](docs/troubleshooting.md)。
-
-</details>
+- 在项目页面点击**复制**后，会通过 `aria-live` 区域播报“已复制”。
+- 状态：**待定**。尚未记录使用屏幕阅读器（NVDA 或讲述人）的测试结果。
 
 ## 项目结构
 
 ```text
 Microsoft-Office-Installer/
-├── install-gui.ps1                  # 图形界面版
-├── install-cli.ps1                  # 控制台版
-├── index.html                       # 项目页面（GitHub Pages）
-├── README.md
-├── README.zh.md
-├── README.hi.md
-├── README.es.md
-├── README.fr.md
-├── README.de.md
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-├── SECURITY.md
-├── LICENSE
-├── .gitignore
-├── .markdownlint.jsonc
-│
-├── assets/
-│   ├── contact/
-│   │   ├── github.svg
-│   │   ├── gmail.svg
-│   │   └── linkedin.svg
-│   ├── logos/
-│   │   ├── access.png
-│   │   ├── excel.png
-│   │   ├── office.png
-│   │   ├── onenote.png
-│   │   ├── outlook.png
-│   │   ├── powerpoint.png
-│   │   ├── project.png
-│   │   ├── publisher.png
-│   │   ├── skype.png
-│   │   ├── visio.png
-│   │   └── word.png
-│   ├── requirements/
-│   │   ├── admin.svg
-│   │   ├── disk.svg
-│   │   ├── network.svg
-│   │   ├── powershell.svg
-│   │   └── windows.svg
-│   ├── screenshots/
-│   │   ├── cli.png
-│   │   ├── gui-dark.png
-│   │   ├── gui-light.png
-│   │   └── web.png
-│   ├── flags/
-│   │   ├── cn.svg
-│   │   ├── de.svg
-│   │   ├── fr.svg
-│   │   ├── in.svg
-│   │   ├── mx.svg
-│   │   ├── us.svg
-│   │   └── LICENSE-flag-icons.txt
-│   ├── favicon.png
-│   └── social-card.png
-│
-├── docs/
-│   ├── adr/
-│   │   ├── 0001-use-official-office-deployment-tool.md
-│   │   ├── 0002-powershell-only-no-dependencies.md
-│   │   └── 0003-two-standalone-scripts.md
-│   ├── architecture.md
-│   └── troubleshooting.md
-│
-├── tests/
-│   ├── cli-unattended.Tests.ps1
-│   └── config-xml.Tests.ps1
-│
-└── .github/
-    ├── ISSUE_TEMPLATE/
-    │   ├── bug_report.md
-    │   └── feature_request.md
-    ├── workflows/
-    │   ├── docs.yml
-    │   ├── lint.yml
-    │   └── odt-check.yml
-    └── PULL_REQUEST_TEMPLATE.md
+├── install-gui.ps1 · install-cli.ps1   安装程序：图形界面和控制台
+├── index.html                          项目页面（GitHub Pages）
+├── README*.md                          7 种语言的文档
+├── assets/                             标志、截图、图标、旗帜
+├── docs/                               架构、故障排除、设计决策（ADR）
+├── tests/                              配置测试
+└── .github/                            模板和 CI 工作流
 ```
+
+根目录文件：`CHANGELOG.md` · `CONTRIBUTING.md` · `CODE_OF_CONDUCT.md` · `SECURITY.md` · `LICENSE` · `.gitignore` · `.markdownlint.jsonc`
+
+## 常见问题
+
+**会激活 Office 吗？**
+不会。之后请使用您自己的产品密钥或许可证激活。
+
+**为什么需要管理员权限？**
+只有以管理员权限运行安装程序时，Windows 才会为所有用户安装 Office。
+
+**已经安装了 Office，会怎样？**
+安装程序会先询问。若您同意，它会关闭 Office 并卸载当前版本。未经您确认，不会删除任何内容。
+
+**为什么 2024 版没有 Publisher？**
+微软已将 Publisher 从 Office LTSC 2024 中移除。2021、2019 和 2016 版仍可使用。
+
+**哪些版本仍在支持期内？**
+微软的[支持终止页面](https://learn.microsoft.com/en-us/microsoft-365-apps/end-of-support/resources)列出：Office LTSC 2021 支持至 2026 年 10 月 13 日；Office 2019 和 2016 支持至 2025 年 10 月 14 日。Office LTSC 2024 在其[生命周期页面](https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2024)上的主流支持结束时间为 10/10/2029 06:59:59 PT。
+
+**提醒：** 请在 2029 年 10 月之前复查本文档中关于 Office 2024 的信息。
+
+**校验哈希在哪里？**
+**待定。** 脚本的 SHA-256 尚未发布。在此之前，请先阅读脚本再运行（方式 2）。
+
+**出错了怎么办？**
+每个步骤都会记录在临时文件夹中。请参阅[故障排除指南](docs/troubleshooting.md)。
 
 ## 联系方式
 
 <div align="center">
 
-<a href="mailto:1911.garay.perez@gmail.com" title="Gmail"><img src="assets/contact/gmail.svg" alt="Gmail" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/Matthew-Garay" title="GitHub"><img src="assets/contact/github.svg" alt="GitHub" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.linkedin.com/in/matthewgarayperez/" title="LinkedIn"><img src="assets/contact/linkedin.svg" alt="LinkedIn" width="52" height="52"></a>
-
-</div>
+**[项目页面](https://matthew-garay.github.io/Microsoft-Office-Installer/)** &nbsp;·&nbsp; [GitHub](https://github.com/Matthew-Garay) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/matthewgarayperez/) &nbsp;·&nbsp; [Gmail](mailto:1911.garay.perez@gmail.com)
 
 <br>
 
 ---
 
-<div align="center">
-  <sub><b>Microsoft Office Installer</b> &nbsp;·&nbsp; 版本 2.4.3 &nbsp;·&nbsp; MIT 许可证</sub><br>
-  <sub>图标来自 <a href="https://icons8.com">Icons8</a>。Microsoft Office 及其应用名称和标志是微软的商标。</sub>
+<sub><b>Microsoft Office Installer</b> &nbsp;·&nbsp; 版本 2.4.3 &nbsp;·&nbsp; MIT 许可证</sub><br>
+<sub>图标来自 <a href="https://icons8.com">Icons8</a>。Microsoft Office 及其应用名称和标志是微软的商标。</sub>
+
 </div>
