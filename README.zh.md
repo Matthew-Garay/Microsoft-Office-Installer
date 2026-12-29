@@ -126,7 +126,7 @@ git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
 
 ### 方式 3 · 无需询问（适合技术人员）
 
-控制台版可以在命令中指定版本、语言和应用，并且无需任何询问即可安装。各参数的取值见 [参数](#参数)。
+控制台版可以在命令中指定版本、语言和应用，并且无需任何询问即可安装。
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint
@@ -141,62 +141,30 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
 > [!NOTE]
 > 本工具只安装 Office，不会激活它。之后请使用您自己的产品密钥或许可证激活。
 
-## 参数
-
-### ![必填](https://img.shields.io/badge/%E5%BF%85%E5%A1%AB-0078D4?style=flat-square) `-Version`
-
-**可选值** &nbsp; ![2024](https://img.shields.io/badge/2024-5391FE?style=flat-square) ![2021](https://img.shields.io/badge/2021-5391FE?style=flat-square) ![2019](https://img.shields.io/badge/2019-5391FE?style=flat-square) ![2016](https://img.shields.io/badge/2016-5391FE?style=flat-square)
-
-要安装的 Office 版本。
-
-### ![必填](https://img.shields.io/badge/%E5%BF%85%E5%A1%AB-0078D4?style=flat-square) `-Language`
-
-**可选值** &nbsp; ![en-US](https://img.shields.io/badge/en--US-5391FE?style=flat-square) ![es-ES](https://img.shields.io/badge/es--ES-5391FE?style=flat-square) ![fr-FR](https://img.shields.io/badge/fr--FR-5391FE?style=flat-square) ![de-DE](https://img.shields.io/badge/de--DE-5391FE?style=flat-square) ![pt-BR](https://img.shields.io/badge/pt--BR-5391FE?style=flat-square) ![it-IT](https://img.shields.io/badge/it--IT-5391FE?style=flat-square) ![nl-NL](https://img.shields.io/badge/nl--NL-5391FE?style=flat-square) ![pl-PL](https://img.shields.io/badge/pl--PL-5391FE?style=flat-square) ![ru-RU](https://img.shields.io/badge/ru--RU-5391FE?style=flat-square) ![ja-JP](https://img.shields.io/badge/ja--JP-5391FE?style=flat-square)
-
-Office 安装的语言。
-
-### ![必填](https://img.shields.io/badge/%E5%BF%85%E5%A1%AB-0078D4?style=flat-square) `-Apps`
-
-**可选值** &nbsp; ![All](https://img.shields.io/badge/All-5391FE?style=flat-square) ![Word](https://img.shields.io/badge/Word-5391FE?style=flat-square) ![Excel](https://img.shields.io/badge/Excel-5391FE?style=flat-square) ![PowerPoint](https://img.shields.io/badge/PowerPoint-5391FE?style=flat-square) ![Outlook](https://img.shields.io/badge/Outlook-5391FE?style=flat-square) ![Access](https://img.shields.io/badge/Access-5391FE?style=flat-square) ![Publisher](https://img.shields.io/badge/Publisher-5391FE?style=flat-square) ![OneNote](https://img.shields.io/badge/OneNote-5391FE?style=flat-square) ![SkypeForBusiness](https://img.shields.io/badge/SkypeForBusiness-5391FE?style=flat-square) ![Project](https://img.shields.io/badge/Project-5391FE?style=flat-square) ![Visio](https://img.shields.io/badge/Visio-5391FE?style=flat-square)
-
-2024 版不提供 Publisher。
-
-### ![可选](https://img.shields.io/badge/%E5%8F%AF%E9%80%89-6E7681?style=flat-square) `-Force`
-
-关闭正在运行的 Office 程序，并卸载已安装的 Office。 不加此参数时，安装程序会停止，不做任何更改。
-
-### ![可选](https://img.shields.io/badge/%E5%8F%AF%E9%80%89-6E7681?style=flat-square) `-Silent`
-
-隐藏 Office 安装窗口。
-
-> [!NOTE]
-> 三个必填参数会在任何更改之前检查。取值错误时，安装程序会停止并列出有效值。使用本地副本时，请运行 `.\install-cli.ps1 -Version 2024 ...`。
-
 ## 系统要求
 
-### <img src="assets/requirements/windows.svg" alt="" width="40" height="40"> Windows 10 或 11
-
-- 32 位或 64 位。
-- 使用 `winver` 检查。
-
-### <img src="assets/requirements/powershell.svg" alt="" width="40" height="40"> PowerShell 5.1 或更高版本
-
-- Windows 10 和 11 已自带。
-- 使用 `$PSVersionTable.PSVersion` 检查。
-
-### <img src="assets/requirements/admin.svg" alt="" width="40" height="40"> 管理员权限
-
-- PowerShell 窗口标题以 *Administrator:* 开头。
-- Office 会为该电脑的所有用户安装。
-
-### <img src="assets/requirements/disk.svg" alt="" width="40" height="40"> 系统盘可用空间 4 GB
-
-- 通常为 `C:`。下载前会先检查。
-- 使用 `Get-PSDrive C` 检查。
-
-### <img src="assets/requirements/network.svg" alt="" width="40" height="40"> 互联网连接
-
-- Office 从微软服务器下载。
+<table>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/windows.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>Windows 10 或 11</b><br><sub>32 位或 64 位。</sub><br><sub>使用 <code>winver</code> 检查。</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/powershell.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>PowerShell 5.1 或更高版本</b><br><sub>Windows 10 和 11 已自带。</sub><br><sub>使用 <code>$PSVersionTable.PSVersion</code> 检查。</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/admin.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>管理员权限</b><br><sub>PowerShell 窗口标题以 <i>Administrator:</i> 开头。</sub><br><sub>Office 会为该电脑的所有用户安装。</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/disk.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>系统盘可用空间 4 GB</b><br><sub>通常为 <code>C:</code>。下载前会先检查。</sub><br><sub>使用 <code>Get-PSDrive C</code> 检查。</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/network.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>互联网连接</b><br><sub>Office 从微软服务器下载。</sub></td>
+  </tr>
+</table>
 
 ### 屏幕阅读器测试（项目页面）
 

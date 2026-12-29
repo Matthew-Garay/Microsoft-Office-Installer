@@ -152,7 +152,7 @@ git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
 
 ### الخيار 3 · بدون أسئلة (للفنيين)
 
-تستطيع نسخة الوحدة الطرفية استقبال الإصدار واللغة والتطبيقات داخل الأمر، ثم التثبيت دون أي سؤال. تُشرح القيم في [الخيارات](#الخيارات).
+تستطيع نسخة الوحدة الطرفية استقبال الإصدار واللغة والتطبيقات داخل الأمر، ثم التثبيت دون أي سؤال.
 
 <div dir="ltr" align="left">
 
@@ -175,62 +175,30 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
 > [!NOTE]
 > هذه الأداة تثبّت Office فقط ولا تفعّله. فعّله لاحقاً بمفتاح المنتج أو الترخيص الخاص بك.
 
-## الخيارات
-
-### ![إلزامي](https://img.shields.io/badge/%D8%A5%D9%84%D8%B2%D8%A7%D9%85%D9%8A-0078D4?style=flat-square) `-Version`
-
-**القيم** &nbsp; ![2024](https://img.shields.io/badge/2024-5391FE?style=flat-square) ![2021](https://img.shields.io/badge/2021-5391FE?style=flat-square) ![2019](https://img.shields.io/badge/2019-5391FE?style=flat-square) ![2016](https://img.shields.io/badge/2016-5391FE?style=flat-square)
-
-إصدار Office المراد تثبيته.
-
-### ![إلزامي](https://img.shields.io/badge/%D8%A5%D9%84%D8%B2%D8%A7%D9%85%D9%8A-0078D4?style=flat-square) `-Language`
-
-**القيم** &nbsp; ![en-US](https://img.shields.io/badge/en--US-5391FE?style=flat-square) ![es-ES](https://img.shields.io/badge/es--ES-5391FE?style=flat-square) ![fr-FR](https://img.shields.io/badge/fr--FR-5391FE?style=flat-square) ![de-DE](https://img.shields.io/badge/de--DE-5391FE?style=flat-square) ![pt-BR](https://img.shields.io/badge/pt--BR-5391FE?style=flat-square) ![it-IT](https://img.shields.io/badge/it--IT-5391FE?style=flat-square) ![nl-NL](https://img.shields.io/badge/nl--NL-5391FE?style=flat-square) ![pl-PL](https://img.shields.io/badge/pl--PL-5391FE?style=flat-square) ![ru-RU](https://img.shields.io/badge/ru--RU-5391FE?style=flat-square) ![ja-JP](https://img.shields.io/badge/ja--JP-5391FE?style=flat-square)
-
-لغة تثبيت Office.
-
-### ![إلزامي](https://img.shields.io/badge/%D8%A5%D9%84%D8%B2%D8%A7%D9%85%D9%8A-0078D4?style=flat-square) `-Apps`
-
-**القيم** &nbsp; ![All](https://img.shields.io/badge/All-5391FE?style=flat-square) ![Word](https://img.shields.io/badge/Word-5391FE?style=flat-square) ![Excel](https://img.shields.io/badge/Excel-5391FE?style=flat-square) ![PowerPoint](https://img.shields.io/badge/PowerPoint-5391FE?style=flat-square) ![Outlook](https://img.shields.io/badge/Outlook-5391FE?style=flat-square) ![Access](https://img.shields.io/badge/Access-5391FE?style=flat-square) ![Publisher](https://img.shields.io/badge/Publisher-5391FE?style=flat-square) ![OneNote](https://img.shields.io/badge/OneNote-5391FE?style=flat-square) ![SkypeForBusiness](https://img.shields.io/badge/SkypeForBusiness-5391FE?style=flat-square) ![Project](https://img.shields.io/badge/Project-5391FE?style=flat-square) ![Visio](https://img.shields.io/badge/Visio-5391FE?style=flat-square)
-
-برنامج Publisher غير متوفر مع الإصدار 2024.
-
-### ![اختياري](https://img.shields.io/badge/%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%D9%8A-6E7681?style=flat-square) `-Force`
-
-يغلق برامج Office المفتوحة ويزيل Office المثبّت. بدونه يتوقف المثبّت ولا يغيّر شيئاً.
-
-### ![اختياري](https://img.shields.io/badge/%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%D9%8A-6E7681?style=flat-square) `-Silent`
-
-يخفي نافذة إعداد Office.
-
-> [!NOTE]
-> تُفحص الخيارات الثلاثة الإلزامية قبل أي تغيير. القيمة الخاطئة توقف المثبّت وتعرض القيم الصحيحة. مع النسخة المحلية استخدم `.\install-cli.ps1 -Version 2024 ...`.
-
 ## المتطلبات
 
-### <img src="assets/requirements/windows.svg" alt="" width="40" height="40"> Windows 10 أو 11
-
-- 32 أو 64 بت.
-- تحقّق بالأمر `winver`.
-
-### <img src="assets/requirements/powershell.svg" alt="" width="40" height="40"> PowerShell 5.1 أو أحدث
-
-- مضمّن في Windows 10 و11.
-- تحقّق بالأمر `$PSVersionTable.PSVersion`.
-
-### <img src="assets/requirements/admin.svg" alt="" width="40" height="40"> صلاحيات المسؤول
-
-- يبدأ عنوان نافذة PowerShell بـ *Administrator:*.
-- يُثبَّت Office لكل مستخدمي الجهاز.
-
-### <img src="assets/requirements/disk.svg" alt="" width="40" height="40"> 4 GB مساحة حرة على قرص النظام
-
-- عادةً `C:`. تُفحص قبل أي تنزيل.
-- تحقّق بالأمر `Get-PSDrive C`.
-
-### <img src="assets/requirements/network.svg" alt="" width="40" height="40"> اتصال بالإنترنت
-
-- يُنزَّل Office من خوادم Microsoft.
+<table>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/windows.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>Windows 10 أو 11</b><br><sub>32 أو 64 بت.</sub><br><sub>تحقّق بالأمر <code>winver</code>.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/powershell.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>PowerShell 5.1 أو أحدث</b><br><sub>مضمّن في Windows 10 و11.</sub><br><sub>تحقّق بالأمر <code>$PSVersionTable.PSVersion</code>.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/admin.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>صلاحيات المسؤول</b><br><sub>يبدأ عنوان نافذة PowerShell بـ <i>Administrator:</i>.</sub><br><sub>يُثبَّت Office لكل مستخدمي الجهاز.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/disk.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>4 GB مساحة حرة على قرص النظام</b><br><sub>عادةً <code>C:</code>. تُفحص قبل أي تنزيل.</sub><br><sub>تحقّق بالأمر <code>Get-PSDrive C</code>.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/network.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>اتصال بالإنترنت</b><br><sub>يُنزَّل Office من خوادم Microsoft.</sub></td>
+  </tr>
+</table>
 
 ### اختبار قارئ الشاشة (صفحة المشروع)
 

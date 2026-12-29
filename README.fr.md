@@ -126,7 +126,7 @@ git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
 
 ### Option 3 · Sans questions (pour les techniciens)
 
-L'édition console peut recevoir la version, la langue et les applications dans la commande et installer sans rien demander. Les valeurs sont expliquées dans [Options](#options).
+L'édition console peut recevoir la version, la langue et les applications dans la commande et installer sans rien demander.
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language fr-FR -Apps Word,Excel,PowerPoint
@@ -141,62 +141,30 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
 > [!NOTE]
 > L'outil installe seulement Office. Il ne l'active pas. Activez ensuite Office avec votre propre clé de produit ou licence.
 
-## Options
-
-### ![obligatoire](https://img.shields.io/badge/obligatoire-0078D4?style=flat-square) `-Version`
-
-**Valeurs** &nbsp; ![2024](https://img.shields.io/badge/2024-5391FE?style=flat-square) ![2021](https://img.shields.io/badge/2021-5391FE?style=flat-square) ![2019](https://img.shields.io/badge/2019-5391FE?style=flat-square) ![2016](https://img.shields.io/badge/2016-5391FE?style=flat-square)
-
-La version d'Office à installer.
-
-### ![obligatoire](https://img.shields.io/badge/obligatoire-0078D4?style=flat-square) `-Language`
-
-**Valeurs** &nbsp; ![en-US](https://img.shields.io/badge/en--US-5391FE?style=flat-square) ![es-ES](https://img.shields.io/badge/es--ES-5391FE?style=flat-square) ![fr-FR](https://img.shields.io/badge/fr--FR-5391FE?style=flat-square) ![de-DE](https://img.shields.io/badge/de--DE-5391FE?style=flat-square) ![pt-BR](https://img.shields.io/badge/pt--BR-5391FE?style=flat-square) ![it-IT](https://img.shields.io/badge/it--IT-5391FE?style=flat-square) ![nl-NL](https://img.shields.io/badge/nl--NL-5391FE?style=flat-square) ![pl-PL](https://img.shields.io/badge/pl--PL-5391FE?style=flat-square) ![ru-RU](https://img.shields.io/badge/ru--RU-5391FE?style=flat-square) ![ja-JP](https://img.shields.io/badge/ja--JP-5391FE?style=flat-square)
-
-La langue de l'installation d'Office.
-
-### ![obligatoire](https://img.shields.io/badge/obligatoire-0078D4?style=flat-square) `-Apps`
-
-**Valeurs** &nbsp; ![All](https://img.shields.io/badge/All-5391FE?style=flat-square) ![Word](https://img.shields.io/badge/Word-5391FE?style=flat-square) ![Excel](https://img.shields.io/badge/Excel-5391FE?style=flat-square) ![PowerPoint](https://img.shields.io/badge/PowerPoint-5391FE?style=flat-square) ![Outlook](https://img.shields.io/badge/Outlook-5391FE?style=flat-square) ![Access](https://img.shields.io/badge/Access-5391FE?style=flat-square) ![Publisher](https://img.shields.io/badge/Publisher-5391FE?style=flat-square) ![OneNote](https://img.shields.io/badge/OneNote-5391FE?style=flat-square) ![SkypeForBusiness](https://img.shields.io/badge/SkypeForBusiness-5391FE?style=flat-square) ![Project](https://img.shields.io/badge/Project-5391FE?style=flat-square) ![Visio](https://img.shields.io/badge/Visio-5391FE?style=flat-square)
-
-Publisher n'est pas disponible avec 2024.
-
-### ![facultatif](https://img.shields.io/badge/facultatif-6E7681?style=flat-square) `-Force`
-
-Ferme les programmes Office ouverts et supprime l'Office installé. Sans cette option, l'installateur s'arrête et ne change rien.
-
-### ![facultatif](https://img.shields.io/badge/facultatif-6E7681?style=flat-square) `-Silent`
-
-Masque la fenêtre d'installation d'Office.
-
-> [!NOTE]
-> Les trois options obligatoires sont vérifiées avant tout changement. Une valeur incorrecte arrête l'installateur et affiche les valeurs valides. Avec une copie locale, utilisez `.\install-cli.ps1 -Version 2024 ...`.
-
 ## Configuration requise
 
-### <img src="assets/requirements/windows.svg" alt="" width="40" height="40"> Windows 10 ou 11
-
-- 32 ou 64 bits.
-- Vérifiez avec `winver`.
-
-### <img src="assets/requirements/powershell.svg" alt="" width="40" height="40"> PowerShell 5.1 ou ultérieur
-
-- Inclus dans Windows 10 et 11.
-- Vérifiez avec `$PSVersionTable.PSVersion`.
-
-### <img src="assets/requirements/admin.svg" alt="" width="40" height="40"> Droits administrateur
-
-- Le titre de la fenêtre PowerShell commence par *Administrateur :*.
-- Office est installé pour tous les utilisateurs du PC.
-
-### <img src="assets/requirements/disk.svg" alt="" width="40" height="40"> 4 Go libres sur le lecteur système
-
-- Généralement `C:`. Vérifié avant tout téléchargement.
-- Vérifiez avec `Get-PSDrive C`.
-
-### <img src="assets/requirements/network.svg" alt="" width="40" height="40"> Connexion Internet
-
-- Office est téléchargé depuis les serveurs de Microsoft.
+<table>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/windows.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>Windows 10 ou 11</b><br><sub>32 ou 64 bits.</sub><br><sub>Vérifiez avec <code>winver</code>.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/powershell.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>PowerShell 5.1 ou ultérieur</b><br><sub>Inclus dans Windows 10 et 11.</sub><br><sub>Vérifiez avec <code>$PSVersionTable.PSVersion</code>.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/admin.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>Droits administrateur</b><br><sub>Le titre de la fenêtre PowerShell commence par <i>Administrateur :</i>.</sub><br><sub>Office est installé pour tous les utilisateurs du PC.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/disk.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>4 Go libres sur le lecteur système</b><br><sub>Généralement <code>C:</code>. Vérifié avant tout téléchargement.</sub><br><sub>Vérifiez avec <code>Get-PSDrive C</code>.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/network.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>Connexion Internet</b><br><sub>Office est téléchargé depuis les serveurs de Microsoft.</sub></td>
+  </tr>
+</table>
 
 ### Test avec lecteur d'écran (page du projet)
 

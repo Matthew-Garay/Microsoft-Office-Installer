@@ -126,7 +126,7 @@ git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
 
 ### Option 3 · Ohne Rückfragen (für Techniker)
 
-Die Konsolen-Edition kann Version, Sprache und Apps im Befehl entgegennehmen und ohne Rückfragen installieren. Die Werte sind unter [Optionen](#optionen) erklärt.
+Die Konsolen-Edition kann Version, Sprache und Apps im Befehl entgegennehmen und ohne Rückfragen installieren.
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language de-DE -Apps Word,Excel,PowerPoint
@@ -141,62 +141,30 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
 > [!NOTE]
 > Das Tool installiert Office nur. Es aktiviert Office nicht. Aktivieren Sie Office danach mit Ihrem eigenen Produktschlüssel oder Ihrer Lizenz.
 
-## Optionen
-
-### ![Pflicht](https://img.shields.io/badge/Pflicht-0078D4?style=flat-square) `-Version`
-
-**Werte** &nbsp; ![2024](https://img.shields.io/badge/2024-5391FE?style=flat-square) ![2021](https://img.shields.io/badge/2021-5391FE?style=flat-square) ![2019](https://img.shields.io/badge/2019-5391FE?style=flat-square) ![2016](https://img.shields.io/badge/2016-5391FE?style=flat-square)
-
-Die zu installierende Office-Version.
-
-### ![Pflicht](https://img.shields.io/badge/Pflicht-0078D4?style=flat-square) `-Language`
-
-**Werte** &nbsp; ![en-US](https://img.shields.io/badge/en--US-5391FE?style=flat-square) ![es-ES](https://img.shields.io/badge/es--ES-5391FE?style=flat-square) ![fr-FR](https://img.shields.io/badge/fr--FR-5391FE?style=flat-square) ![de-DE](https://img.shields.io/badge/de--DE-5391FE?style=flat-square) ![pt-BR](https://img.shields.io/badge/pt--BR-5391FE?style=flat-square) ![it-IT](https://img.shields.io/badge/it--IT-5391FE?style=flat-square) ![nl-NL](https://img.shields.io/badge/nl--NL-5391FE?style=flat-square) ![pl-PL](https://img.shields.io/badge/pl--PL-5391FE?style=flat-square) ![ru-RU](https://img.shields.io/badge/ru--RU-5391FE?style=flat-square) ![ja-JP](https://img.shields.io/badge/ja--JP-5391FE?style=flat-square)
-
-Die Sprache der Office-Installation.
-
-### ![Pflicht](https://img.shields.io/badge/Pflicht-0078D4?style=flat-square) `-Apps`
-
-**Werte** &nbsp; ![All](https://img.shields.io/badge/All-5391FE?style=flat-square) ![Word](https://img.shields.io/badge/Word-5391FE?style=flat-square) ![Excel](https://img.shields.io/badge/Excel-5391FE?style=flat-square) ![PowerPoint](https://img.shields.io/badge/PowerPoint-5391FE?style=flat-square) ![Outlook](https://img.shields.io/badge/Outlook-5391FE?style=flat-square) ![Access](https://img.shields.io/badge/Access-5391FE?style=flat-square) ![Publisher](https://img.shields.io/badge/Publisher-5391FE?style=flat-square) ![OneNote](https://img.shields.io/badge/OneNote-5391FE?style=flat-square) ![SkypeForBusiness](https://img.shields.io/badge/SkypeForBusiness-5391FE?style=flat-square) ![Project](https://img.shields.io/badge/Project-5391FE?style=flat-square) ![Visio](https://img.shields.io/badge/Visio-5391FE?style=flat-square)
-
-Publisher ist mit 2024 nicht verfügbar.
-
-### ![optional](https://img.shields.io/badge/optional-6E7681?style=flat-square) `-Force`
-
-Schließt geöffnete Office-Programme und entfernt ein installiertes Office. Ohne diese Option bricht der Installer ab und ändert nichts.
-
-### ![optional](https://img.shields.io/badge/optional-6E7681?style=flat-square) `-Silent`
-
-Blendet das Office-Setupfenster aus.
-
-> [!NOTE]
-> Die drei Pflichtoptionen werden geprüft, bevor sich etwas ändert. Ein falscher Wert bricht den Installer mit der Liste der gültigen Werte ab. Mit einer lokalen Kopie verwenden Sie `.\install-cli.ps1 -Version 2024 ...`.
-
 ## Systemanforderungen
 
-### <img src="assets/requirements/windows.svg" alt="" width="40" height="40"> Windows 10 oder 11
-
-- 32- oder 64-Bit.
-- Prüfen mit `winver`.
-
-### <img src="assets/requirements/powershell.svg" alt="" width="40" height="40"> PowerShell 5.1 oder neuer
-
-- In Windows 10 und 11 enthalten.
-- Prüfen mit `$PSVersionTable.PSVersion`.
-
-### <img src="assets/requirements/admin.svg" alt="" width="40" height="40"> Administratorrechte
-
-- Der Titel des PowerShell-Fensters beginnt mit *Administrator:*.
-- Office wird für alle Benutzer des PCs installiert.
-
-### <img src="assets/requirements/disk.svg" alt="" width="40" height="40"> 4 GB freier Speicher auf dem Systemlaufwerk
-
-- Meist `C:`. Wird vor jedem Download geprüft.
-- Prüfen mit `Get-PSDrive C`.
-
-### <img src="assets/requirements/network.svg" alt="" width="40" height="40"> Internetverbindung
-
-- Office wird von den Servern von Microsoft geladen.
+<table>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/windows.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>Windows 10 oder 11</b><br><sub>32- oder 64-Bit.</sub><br><sub>Prüfen mit <code>winver</code>.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/powershell.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>PowerShell 5.1 oder neuer</b><br><sub>In Windows 10 und 11 enthalten.</sub><br><sub>Prüfen mit <code>$PSVersionTable.PSVersion</code>.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/admin.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>Administratorrechte</b><br><sub>Der Titel des PowerShell-Fensters beginnt mit <i>Administrator:</i>.</sub><br><sub>Office wird für alle Benutzer des PCs installiert.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/disk.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>4 GB freier Speicher auf dem Systemlaufwerk</b><br><sub>Meist <code>C:</code>. Wird vor jedem Download geprüft.</sub><br><sub>Prüfen mit <code>Get-PSDrive C</code>.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/network.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>Internetverbindung</b><br><sub>Office wird von den Servern von Microsoft geladen.</sub></td>
+  </tr>
+</table>
 
 ### Test mit Screenreader (Projektseite)
 

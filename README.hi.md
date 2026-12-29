@@ -126,7 +126,7 @@ git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
 
 ### विकल्प 3 · बिना प्रश्नों के (तकनीशियनों के लिए)
 
-कंसोल संस्करण कमांड में संस्करण, भाषा और ऐप ले सकता है और बिना कुछ पूछे इंस्टॉल कर सकता है। मान [विकल्प](#विकल्प) में समझाए गए हैं।
+कंसोल संस्करण कमांड में संस्करण, भाषा और ऐप ले सकता है और बिना कुछ पूछे इंस्टॉल कर सकता है।
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint
@@ -141,62 +141,30 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
 > [!NOTE]
 > यह टूल केवल Office इंस्टॉल करता है। यह उसे एक्टिवेट नहीं करता। बाद में अपनी प्रोडक्ट की या लाइसेंस से Office एक्टिवेट करें।
 
-## विकल्प
-
-### ![अनिवार्य](https://img.shields.io/badge/%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF-0078D4?style=flat-square) `-Version`
-
-**मान** &nbsp; ![2024](https://img.shields.io/badge/2024-5391FE?style=flat-square) ![2021](https://img.shields.io/badge/2021-5391FE?style=flat-square) ![2019](https://img.shields.io/badge/2019-5391FE?style=flat-square) ![2016](https://img.shields.io/badge/2016-5391FE?style=flat-square)
-
-इंस्टॉल होने वाला Office संस्करण।
-
-### ![अनिवार्य](https://img.shields.io/badge/%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF-0078D4?style=flat-square) `-Language`
-
-**मान** &nbsp; ![en-US](https://img.shields.io/badge/en--US-5391FE?style=flat-square) ![es-ES](https://img.shields.io/badge/es--ES-5391FE?style=flat-square) ![fr-FR](https://img.shields.io/badge/fr--FR-5391FE?style=flat-square) ![de-DE](https://img.shields.io/badge/de--DE-5391FE?style=flat-square) ![pt-BR](https://img.shields.io/badge/pt--BR-5391FE?style=flat-square) ![it-IT](https://img.shields.io/badge/it--IT-5391FE?style=flat-square) ![nl-NL](https://img.shields.io/badge/nl--NL-5391FE?style=flat-square) ![pl-PL](https://img.shields.io/badge/pl--PL-5391FE?style=flat-square) ![ru-RU](https://img.shields.io/badge/ru--RU-5391FE?style=flat-square) ![ja-JP](https://img.shields.io/badge/ja--JP-5391FE?style=flat-square)
-
-Office इंस्टॉलेशन की भाषा।
-
-### ![अनिवार्य](https://img.shields.io/badge/%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF-0078D4?style=flat-square) `-Apps`
-
-**मान** &nbsp; ![All](https://img.shields.io/badge/All-5391FE?style=flat-square) ![Word](https://img.shields.io/badge/Word-5391FE?style=flat-square) ![Excel](https://img.shields.io/badge/Excel-5391FE?style=flat-square) ![PowerPoint](https://img.shields.io/badge/PowerPoint-5391FE?style=flat-square) ![Outlook](https://img.shields.io/badge/Outlook-5391FE?style=flat-square) ![Access](https://img.shields.io/badge/Access-5391FE?style=flat-square) ![Publisher](https://img.shields.io/badge/Publisher-5391FE?style=flat-square) ![OneNote](https://img.shields.io/badge/OneNote-5391FE?style=flat-square) ![SkypeForBusiness](https://img.shields.io/badge/SkypeForBusiness-5391FE?style=flat-square) ![Project](https://img.shields.io/badge/Project-5391FE?style=flat-square) ![Visio](https://img.shields.io/badge/Visio-5391FE?style=flat-square)
-
-2024 के साथ Publisher उपलब्ध नहीं है।
-
-### ![वैकल्पिक](https://img.shields.io/badge/%E0%A4%B5%E0%A5%88%E0%A4%95%E0%A4%B2%E0%A5%8D%E0%A4%AA%E0%A4%BF%E0%A4%95-6E7681?style=flat-square) `-Force`
-
-खुले Office प्रोग्राम बंद करता है और इंस्टॉल किया हुआ Office हटाता है। इसके बिना इंस्टॉलर रुकता है और कुछ नहीं बदलता।
-
-### ![वैकल्पिक](https://img.shields.io/badge/%E0%A4%B5%E0%A5%88%E0%A4%95%E0%A4%B2%E0%A5%8D%E0%A4%AA%E0%A4%BF%E0%A4%95-6E7681?style=flat-square) `-Silent`
-
-Office सेटअप विंडो छिपाता है।
-
-> [!NOTE]
-> तीनों अनिवार्य विकल्पों की कुछ बदलने से पहले जाँच होती है। गलत मान पर इंस्टॉलर रुक जाता है और मान्य मानों की सूची दिखाता है। स्थानीय प्रति के साथ `.\install-cli.ps1 -Version 2024 ...` इस्तेमाल करें।
-
 ## सिस्टम आवश्यकताएँ
 
-### <img src="assets/requirements/windows.svg" alt="" width="40" height="40"> Windows 10 या 11
-
-- 32-bit या 64-bit।
-- `winver` से जाँचें।
-
-### <img src="assets/requirements/powershell.svg" alt="" width="40" height="40"> PowerShell 5.1 या उससे नया
-
-- Windows 10 और 11 में शामिल।
-- `$PSVersionTable.PSVersion` से जाँचें।
-
-### <img src="assets/requirements/admin.svg" alt="" width="40" height="40"> एडमिनिस्ट्रेटर अधिकार
-
-- PowerShell विंडो का शीर्षक *Administrator:* से शुरू होता है।
-- Office पीसी के सभी उपयोगकर्ताओं के लिए इंस्टॉल होता है।
-
-### <img src="assets/requirements/disk.svg" alt="" width="40" height="40"> सिस्टम ड्राइव पर 4 GB खाली जगह
-
-- आमतौर पर `C:`। कुछ भी डाउनलोड होने से पहले जाँची जाती है।
-- `Get-PSDrive C` से जाँचें।
-
-### <img src="assets/requirements/network.svg" alt="" width="40" height="40"> इंटरनेट कनेक्शन
-
-- Office Microsoft के सर्वरों से डाउनलोड होता है।
+<table>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/windows.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>Windows 10 या 11</b><br><sub>32-bit या 64-bit।</sub><br><sub><code>winver</code> से जाँचें।</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/powershell.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>PowerShell 5.1 या उससे नया</b><br><sub>Windows 10 और 11 में शामिल।</sub><br><sub><code>$PSVersionTable.PSVersion</code> से जाँचें।</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/admin.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>एडमिनिस्ट्रेटर अधिकार</b><br><sub>PowerShell विंडो का शीर्षक <i>Administrator:</i> से शुरू होता है।</sub><br><sub>Office पीसी के सभी उपयोगकर्ताओं के लिए इंस्टॉल होता है।</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/disk.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>सिस्टम ड्राइव पर 4 GB खाली जगह</b><br><sub>आमतौर पर <code>C:</code>। कुछ भी डाउनलोड होने से पहले जाँची जाती है।</sub><br><sub><code>Get-PSDrive C</code> से जाँचें।</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="56"><img src="assets/requirements/network.svg" alt="" width="40" height="40"></td>
+    <td valign="top"><b>इंटरनेट कनेक्शन</b><br><sub>Office Microsoft के सर्वरों से डाउनलोड होता है।</sub></td>
+  </tr>
+</table>
 
 ### स्क्रीन रीडर जाँच (प्रोजेक्ट पेज)
 
