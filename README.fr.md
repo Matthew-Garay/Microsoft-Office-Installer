@@ -64,6 +64,14 @@ Microsoft Office Installer télécharge Office avec l'outil officiel de déploie
 
 ## Installation
 
+<table>
+  <tr>
+    <td width="33%" valign="top"><a href="#option-1--une-seule-commande-recommandée"><b>1 · Une seule commande</b></a><br><sub>Pour la plupart des gens. Collez une ligne dans PowerShell et choisissez tout dans une fenêtre.</sub></td>
+    <td width="33%" valign="top"><a href="#option-2--utiliser-une-copie-locale"><b>2 · Copie locale</b></a><br><sub>Lisez le script avant de le lancer.</sub></td>
+    <td width="33%" valign="top"><a href="#option-3--sans-questions-pour-les-techniciens"><b>3 · Sans questions</b></a><br><sub>Pour les techniciens : version, langue et applications dans la commande, sans invite.</sub></td>
+  </tr>
+</table>
+
 <br>
 
 > [!IMPORTANT]
@@ -166,27 +174,27 @@ Masque la fenêtre d'installation d'Office.
 
 ## Configuration requise
 
-### Windows 10 ou 11
+### <img src="assets/requirements/windows.svg" alt="" width="28" height="28"> Windows 10 ou 11
 
 - 32 ou 64 bits.
 - Vérifiez avec `winver`.
 
-### PowerShell 5.1 ou ultérieur
+### <img src="assets/requirements/powershell.svg" alt="" width="28" height="28"> PowerShell 5.1 ou ultérieur
 
 - Inclus dans Windows 10 et 11.
 - Vérifiez avec `$PSVersionTable.PSVersion`.
 
-### Droits administrateur
+### <img src="assets/requirements/admin.svg" alt="" width="28" height="28"> Droits administrateur
 
 - Le titre de la fenêtre PowerShell commence par *Administrateur :*.
 - Office est installé pour tous les utilisateurs du PC.
 
-### 4 Go libres sur le lecteur système
+### <img src="assets/requirements/disk.svg" alt="" width="28" height="28"> 4 Go libres sur le lecteur système
 
 - Généralement `C:`. Vérifié avant tout téléchargement.
 - Vérifiez avec `Get-PSDrive C`.
 
-### Connexion Internet
+### <img src="assets/requirements/network.svg" alt="" width="28" height="28"> Connexion Internet
 
 - Office est téléchargé depuis les serveurs de Microsoft.
 

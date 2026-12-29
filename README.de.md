@@ -64,6 +64,14 @@ Microsoft Office Installer lädt Office mit dem offiziellen Office Deployment To
 
 ## Installation
 
+<table>
+  <tr>
+    <td width="33%" valign="top"><a href="#option-1--ein-einziger-befehl-empfohlen"><b>1 · Ein Befehl</b></a><br><sub>Für die meisten. Eine Zeile in PowerShell einfügen und alles im Fenster wählen.</sub></td>
+    <td width="33%" valign="top"><a href="#option-2--eine-lokale-kopie-verwenden"><b>2 · Lokale Kopie</b></a><br><sub>Das Skript vor dem Start lesen.</sub></td>
+    <td width="33%" valign="top"><a href="#option-3--ohne-rückfragen-für-techniker"><b>3 · Ohne Rückfragen</b></a><br><sub>Für Techniker: Version, Sprache und Apps im Befehl, ohne Abfragen.</sub></td>
+  </tr>
+</table>
+
 <br>
 
 > [!IMPORTANT]
@@ -166,27 +174,27 @@ Blendet das Office-Setupfenster aus.
 
 ## Systemanforderungen
 
-### Windows 10 oder 11
+### <img src="assets/requirements/windows.svg" alt="" width="28" height="28"> Windows 10 oder 11
 
 - 32- oder 64-Bit.
 - Prüfen mit `winver`.
 
-### PowerShell 5.1 oder neuer
+### <img src="assets/requirements/powershell.svg" alt="" width="28" height="28"> PowerShell 5.1 oder neuer
 
 - In Windows 10 und 11 enthalten.
 - Prüfen mit `$PSVersionTable.PSVersion`.
 
-### Administratorrechte
+### <img src="assets/requirements/admin.svg" alt="" width="28" height="28"> Administratorrechte
 
 - Der Titel des PowerShell-Fensters beginnt mit *Administrator:*.
 - Office wird für alle Benutzer des PCs installiert.
 
-### 4 GB freier Speicher auf dem Systemlaufwerk
+### <img src="assets/requirements/disk.svg" alt="" width="28" height="28"> 4 GB freier Speicher auf dem Systemlaufwerk
 
 - Meist `C:`. Wird vor jedem Download geprüft.
 - Prüfen mit `Get-PSDrive C`.
 
-### Internetverbindung
+### <img src="assets/requirements/network.svg" alt="" width="28" height="28"> Internetverbindung
 
 - Office wird von den Servern von Microsoft geladen.
 

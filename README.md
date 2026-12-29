@@ -63,6 +63,14 @@ Microsoft Office Installer downloads Office with Microsoft's official Office Dep
 
 ## How to install
 
+<table>
+  <tr>
+    <td width="33%" valign="top"><a href="#option-1--one-command-recommended"><b>1 · One command</b></a><br><sub>For most people. Paste one line into PowerShell and choose everything in a window.</sub></td>
+    <td width="33%" valign="top"><a href="#option-2--run-a-local-copy"><b>2 · Local copy</b></a><br><sub>Read the script before you run it.</sub></td>
+    <td width="33%" valign="top"><a href="#option-3--no-questions-for-technicians"><b>3 · No questions</b></a><br><sub>For technicians: version, language and apps in the command, with no prompts.</sub></td>
+  </tr>
+</table>
+
 <br>
 
 > [!IMPORTANT]
@@ -165,27 +173,27 @@ Hides the Office setup window.
 
 ## Requirements
 
-### Windows 10 or 11
+### <img src="assets/requirements/windows.svg" alt="" width="28" height="28"> Windows 10 or 11
 
 - 32-bit or 64-bit.
 - Check with `winver`.
 
-### PowerShell 5.1 or later
+### <img src="assets/requirements/powershell.svg" alt="" width="28" height="28"> PowerShell 5.1 or later
 
 - Included with Windows 10 and 11.
 - Check with `$PSVersionTable.PSVersion`.
 
-### Administrator rights
+### <img src="assets/requirements/admin.svg" alt="" width="28" height="28"> Administrator rights
 
 - The PowerShell window title starts with *Administrator:*.
 - Office is installed for every user of the PC.
 
-### 4 GB free on the system drive
+### <img src="assets/requirements/disk.svg" alt="" width="28" height="28"> 4 GB free on the system drive
 
 - Usually `C:`. Checked before anything is downloaded.
 - Check with `Get-PSDrive C`.
 
-### Internet connection
+### <img src="assets/requirements/network.svg" alt="" width="28" height="28"> Internet connection
 
 - Office is downloaded from Microsoft's servers.
 

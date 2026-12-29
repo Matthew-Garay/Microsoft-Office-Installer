@@ -64,6 +64,14 @@ Microsoft Office Installer, Microsoft के आधिकारिक Office Dep
 
 ## इंस्टॉल कैसे करें
 
+<table>
+  <tr>
+    <td width="33%" valign="top"><a href="#वकलप-1--एक-ह-कमड-अनशसत"><b>1 · एक कमांड</b></a><br><sub>ज़्यादातर लोगों के लिए। PowerShell में एक पंक्ति चिपकाएँ और विंडो में सब चुनें।</sub></td>
+    <td width="33%" valign="top"><a href="#वकलप-2--सथनय-परत-चलए"><b>2 · स्थानीय प्रति</b></a><br><sub>चलाने से पहले स्क्रिप्ट पढ़ें।</sub></td>
+    <td width="33%" valign="top"><a href="#वकलप-3--बन-परशन-क-तकनशयन-क-लए"><b>3 · बिना प्रश्नों के</b></a><br><sub>तकनीशियनों के लिए: कमांड में संस्करण, भाषा और ऐप, बिना किसी प्रश्न के।</sub></td>
+  </tr>
+</table>
+
 <br>
 
 > [!IMPORTANT]
@@ -166,27 +174,27 @@ Office सेटअप विंडो छिपाता है।
 
 ## सिस्टम आवश्यकताएँ
 
-### Windows 10 या 11
+### <img src="assets/requirements/windows.svg" alt="" width="28" height="28"> Windows 10 या 11
 
 - 32-bit या 64-bit।
 - `winver` से जाँचें।
 
-### PowerShell 5.1 या उससे नया
+### <img src="assets/requirements/powershell.svg" alt="" width="28" height="28"> PowerShell 5.1 या उससे नया
 
 - Windows 10 और 11 में शामिल।
 - `$PSVersionTable.PSVersion` से जाँचें।
 
-### एडमिनिस्ट्रेटर अधिकार
+### <img src="assets/requirements/admin.svg" alt="" width="28" height="28"> एडमिनिस्ट्रेटर अधिकार
 
 - PowerShell विंडो का शीर्षक *Administrator:* से शुरू होता है।
 - Office पीसी के सभी उपयोगकर्ताओं के लिए इंस्टॉल होता है।
 
-### सिस्टम ड्राइव पर 4 GB खाली जगह
+### <img src="assets/requirements/disk.svg" alt="" width="28" height="28"> सिस्टम ड्राइव पर 4 GB खाली जगह
 
 - आमतौर पर `C:`। कुछ भी डाउनलोड होने से पहले जाँची जाती है।
 - `Get-PSDrive C` से जाँचें।
 
-### इंटरनेट कनेक्शन
+### <img src="assets/requirements/network.svg" alt="" width="28" height="28"> इंटरनेट कनेक्शन
 
 - Office Microsoft के सर्वरों से डाउनलोड होता है।
 

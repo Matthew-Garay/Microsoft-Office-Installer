@@ -64,6 +64,14 @@ Microsoft Office Installer 使用微软官方的 Office 部署工具（Office De
 
 ## 安装方法
 
+<table>
+  <tr>
+    <td width="33%" valign="top"><a href="#方式-1--一条命令推荐"><b>1 · 一条命令</b></a><br><sub>适合大多数人。在 PowerShell 中粘贴一行命令，并在窗口中完成所有选择。</sub></td>
+    <td width="33%" valign="top"><a href="#方式-2--使用本地副本"><b>2 · 本地副本</b></a><br><sub>运行前先阅读脚本。</sub></td>
+    <td width="33%" valign="top"><a href="#方式-3--无需询问适合技术人员"><b>3 · 无需询问</b></a><br><sub>适合技术人员：在命令中指定版本、语言和应用，无需提示。</sub></td>
+  </tr>
+</table>
+
 <br>
 
 > [!IMPORTANT]
@@ -166,27 +174,27 @@ Office 安装的语言。
 
 ## 系统要求
 
-### Windows 10 或 11
+### <img src="assets/requirements/windows.svg" alt="" width="28" height="28"> Windows 10 或 11
 
 - 32 位或 64 位。
 - 使用 `winver` 检查。
 
-### PowerShell 5.1 或更高版本
+### <img src="assets/requirements/powershell.svg" alt="" width="28" height="28"> PowerShell 5.1 或更高版本
 
 - Windows 10 和 11 已自带。
 - 使用 `$PSVersionTable.PSVersion` 检查。
 
-### 管理员权限
+### <img src="assets/requirements/admin.svg" alt="" width="28" height="28"> 管理员权限
 
 - PowerShell 窗口标题以 *Administrator:* 开头。
 - Office 会为该电脑的所有用户安装。
 
-### 系统盘可用空间 4 GB
+### <img src="assets/requirements/disk.svg" alt="" width="28" height="28"> 系统盘可用空间 4 GB
 
 - 通常为 `C:`。下载前会先检查。
 - 使用 `Get-PSDrive C` 检查。
 
-### 互联网连接
+### <img src="assets/requirements/network.svg" alt="" width="28" height="28"> 互联网连接
 
 - Office 从微软服务器下载。
 

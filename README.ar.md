@@ -70,6 +70,14 @@
 
 ## طريقة التثبيت
 
+<table>
+  <tr>
+    <td width="33%" valign="top"><a href="#الخيار-1--أمر-واحد-موصى-به"><b>1 · أمر واحد</b></a><br><sub>للأغلبية. الصق سطراً واحداً في PowerShell واختر كل شيء من نافذة.</sub></td>
+    <td width="33%" valign="top"><a href="#الخيار-2--استخدام-نسخة-محلية"><b>2 · نسخة محلية</b></a><br><sub>اقرأ السكربت قبل تشغيله.</sub></td>
+    <td width="33%" valign="top"><a href="#الخيار-3--بدون-أسئلة-للفنيين"><b>3 · بدون أسئلة</b></a><br><sub>للفنيين: الإصدار واللغة والتطبيقات داخل الأمر، دون أي أسئلة.</sub></td>
+  </tr>
+</table>
+
 <br>
 
 > [!IMPORTANT]
@@ -200,27 +208,27 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
 
 ## المتطلبات
 
-### Windows 10 أو 11
+### <img src="assets/requirements/windows.svg" alt="" width="28" height="28"> Windows 10 أو 11
 
 - 32 أو 64 بت.
 - تحقّق بالأمر `winver`.
 
-### PowerShell 5.1 أو أحدث
+### <img src="assets/requirements/powershell.svg" alt="" width="28" height="28"> PowerShell 5.1 أو أحدث
 
 - مضمّن في Windows 10 و11.
 - تحقّق بالأمر `$PSVersionTable.PSVersion`.
 
-### صلاحيات المسؤول
+### <img src="assets/requirements/admin.svg" alt="" width="28" height="28"> صلاحيات المسؤول
 
 - يبدأ عنوان نافذة PowerShell بـ *Administrator:*.
 - يُثبَّت Office لكل مستخدمي الجهاز.
 
-### 4 GB مساحة حرة على قرص النظام
+### <img src="assets/requirements/disk.svg" alt="" width="28" height="28"> 4 GB مساحة حرة على قرص النظام
 
 - عادةً `C:`. تُفحص قبل أي تنزيل.
 - تحقّق بالأمر `Get-PSDrive C`.
 
-### اتصال بالإنترنت
+### <img src="assets/requirements/network.svg" alt="" width="28" height="28"> اتصال بالإنترنت
 
 - يُنزَّل Office من خوادم Microsoft.
 

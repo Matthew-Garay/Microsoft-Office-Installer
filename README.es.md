@@ -64,6 +64,14 @@ Microsoft Office Installer descarga Office con la herramienta oficial de desplie
 
 ## Cómo se instala
 
+<table>
+  <tr>
+    <td width="33%" valign="top"><a href="#opción-1--un-solo-comando-recomendada"><b>1 · Un solo comando</b></a><br><sub>Para la mayoría. Pega una línea en PowerShell y elige todo en una ventana.</sub></td>
+    <td width="33%" valign="top"><a href="#opción-2--usar-una-copia-local"><b>2 · Copia local</b></a><br><sub>Lee el script antes de ejecutarlo.</sub></td>
+    <td width="33%" valign="top"><a href="#opción-3--sin-preguntas-para-técnicos"><b>3 · Sin preguntas</b></a><br><sub>Para técnicos: versión, idioma y apps en el comando, sin preguntas.</sub></td>
+  </tr>
+</table>
+
 <br>
 
 > [!IMPORTANT]
@@ -166,27 +174,27 @@ Oculta la ventana de instalación de Office.
 
 ## Requisitos
 
-### Windows 10 u 11
+### <img src="assets/requirements/windows.svg" alt="" width="28" height="28"> Windows 10 u 11
 
 - 32 o 64 bits.
 - Compruébalo con `winver`.
 
-### PowerShell 5.1 o posterior
+### <img src="assets/requirements/powershell.svg" alt="" width="28" height="28"> PowerShell 5.1 o posterior
 
 - Incluido en Windows 10 y 11.
 - Compruébalo con `$PSVersionTable.PSVersion`.
 
-### Derechos de administrador
+### <img src="assets/requirements/admin.svg" alt="" width="28" height="28"> Derechos de administrador
 
 - El título de la ventana de PowerShell empieza por *Administrador:*.
 - Office se instala para todos los usuarios del equipo.
 
-### 4 GB libres en la unidad del sistema
+### <img src="assets/requirements/disk.svg" alt="" width="28" height="28"> 4 GB libres en la unidad del sistema
 
 - Normalmente `C:`. Se comprueba antes de descargar nada.
 - Compruébalo con `Get-PSDrive C`.
 
-### Conexión a Internet
+### <img src="assets/requirements/network.svg" alt="" width="28" height="28"> Conexión a Internet
 
 - Office se descarga desde los servidores de Microsoft.
 
