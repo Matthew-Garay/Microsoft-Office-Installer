@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- README in Chinese (`README.zh.md`) and Hindi (`README.hi.md`). All six READMEs link to each other under the title.
+
+### Changed
+
+- All READMEs and the contributing guide are shorter. The README has a full project tree. Commands and option names are unchanged.
+
 ### Fixed
 
 - README, in all four languages: `-Language` no longer breaks over two lines in the options table, long file paths in the project structure stay on one line, and the requirement icons keep their size.
