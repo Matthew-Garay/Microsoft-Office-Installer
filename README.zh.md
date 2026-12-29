@@ -13,36 +13,34 @@
 
 <br>
 
-<img src="assets/logos/word.png" alt="Word" title="Microsoft Word" width="40" height="40">
-&nbsp;&nbsp;
-<img src="assets/logos/excel.png" alt="Excel" title="Microsoft Excel" width="40" height="40">
-&nbsp;&nbsp;
-<img src="assets/logos/powerpoint.png" alt="PowerPoint" title="Microsoft PowerPoint" width="40" height="40">
-&nbsp;&nbsp;
-<img src="assets/logos/outlook.png" alt="Outlook" title="Microsoft Outlook" width="40" height="40">
-&nbsp;&nbsp;
-<img src="assets/logos/access.png" alt="Access" title="Microsoft Access" width="40" height="40">
-&nbsp;&nbsp;
-<img src="assets/logos/publisher.png" alt="Publisher" title="Microsoft Publisher" width="40" height="40">
-&nbsp;&nbsp;
-<img src="assets/logos/onenote.png" alt="OneNote" title="Microsoft OneNote" width="40" height="40">
-&nbsp;&nbsp;
-<img src="assets/logos/skype.png" alt="Skype" title="Skype for Business" width="40" height="40">
-&nbsp;&nbsp;
-<img src="assets/logos/project.png" alt="Project" title="Microsoft Project" width="40" height="40">
-&nbsp;&nbsp;
-<img src="assets/logos/visio.png" alt="Visio" title="Microsoft Visio" width="40" height="40">
+<table>
+  <tr>
+    <td align="center" valign="top" width="96"><img src="assets/logos/word.png" alt="Word" width="48" height="48"><br><sub>Word</sub></td>
+    <td align="center" valign="top" width="96"><img src="assets/logos/excel.png" alt="Excel" width="48" height="48"><br><sub>Excel</sub></td>
+    <td align="center" valign="top" width="96"><img src="assets/logos/powerpoint.png" alt="PowerPoint" width="48" height="48"><br><sub>PowerPoint</sub></td>
+    <td align="center" valign="top" width="96"><img src="assets/logos/outlook.png" alt="Outlook" width="48" height="48"><br><sub>Outlook</sub></td>
+    <td align="center" valign="top" width="96"><img src="assets/logos/access.png" alt="Access" width="48" height="48"><br><sub>Access</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="96"><img src="assets/logos/publisher.png" alt="Publisher" width="48" height="48"><br><sub>Publisher</sub></td>
+    <td align="center" valign="top" width="96"><img src="assets/logos/onenote.png" alt="OneNote" width="48" height="48"><br><sub>OneNote</sub></td>
+    <td align="center" valign="top" width="96"><img src="assets/logos/skype.png" alt="Skype for Business" width="48" height="48"><br><sub>Skype for Business</sub></td>
+    <td align="center" valign="top" width="96"><img src="assets/logos/project.png" alt="Project" width="48" height="48"><br><sub>Project</sub></td>
+    <td align="center" valign="top" width="96"><img src="assets/logos/visio.png" alt="Visio" width="48" height="48"><br><sub>Visio</sub></td>
+  </tr>
+</table>
 
 <br>
-<br>
+
+<p align="center">
+  <a href="https://matthew-garay.github.io/Microsoft-Office-Installer/"><img src="assets/screenshots/web.png" alt="项目页面" width="900"></a><br>
+  <sub><b>项目页面</b> · 一键复制安装命令</sub>
+</p>
 
 <table>
   <tr>
-    <td colspan="2" align="center"><a href="https://matthew-garay.github.io/Microsoft-Office-Installer/"><img src="assets/screenshots/web.png" alt="项目页面" width="780"></a></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png"><img src="assets/screenshots/gui-light.png" alt="图形界面版" width="380"></picture><br><sub><b>图形界面</b></sub></td>
-    <td width="50%" align="center" valign="top"><img src="assets/screenshots/cli.png" alt="控制台版" width="380"><br><sub><b>控制台</b></sub></td>
+    <td width="50%" align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gui-dark.png"><img src="assets/screenshots/gui-light.png" alt="图形界面版" width="480"></picture><br><sub><b>图形界面版</b> · 在一个窗口中选择版本、语言和应用</sub></td>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/cli.png" alt="控制台版" width="480"><br><sub><b>控制台版</b> · 在 PowerShell 中逐步完成</sub></td>
   </tr>
 </table>
 
