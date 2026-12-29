@@ -708,8 +708,10 @@ const d = {
 
 const langKeys = Object.keys(d);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-// Start in the visitor's language when the page has it, otherwise in English.
-const preferred = (navigator.language || "en").slice(0, 2).toLowerCase();
+// Start in the language the visitor chose last, else the browser's when the page has it, else English.
+let saved = null;
+try { saved = localStorage.getItem("lang"); } catch (e) {}
+const preferred = saved || (navigator.language || "en").slice(0, 2).toLowerCase();
 let currentLangIdx = Math.max(0, langKeys.indexOf(preferred)), currentTab = "gui", typingTimer = null;
 const t = () => d[langKeys[currentLangIdx]];
 
@@ -728,6 +730,7 @@ function setLanguage(lang) {
   currentLangIdx = langKeys.indexOf(lang);
   applyLanguage();
   document.getElementById("lang-menu").open = false;
+  try { localStorage.setItem("lang", lang); } catch (e) {}
 }
 
 // Close the language list on a click outside it, or with Escape.
