@@ -66,8 +66,6 @@
 
 ### Option 1 · One command (recommended)
 >
-> [!TIP]
->
 > #### 1. Open PowerShell as administrator
 >
 > Open the **Start menu**, search for **PowerShell**, right-click it and choose **Run as administrator**.
@@ -96,7 +94,6 @@
 >
 ### Option 2 · Run a local copy
 >
-> [!TIP]
 > Use this if you want to read the script before you run it.
 >
 > **1.** Download the repository with **Code → Download ZIP** and extract it, or clone it:
@@ -116,7 +113,6 @@
 >
 ### Option 3 · No questions (for technicians)
 >
-> [!TIP]
 > The console edition can take the version, language and apps in the command and install without asking anything.
 >
 > ```powershell

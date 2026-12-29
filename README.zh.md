@@ -82,8 +82,6 @@ Microsoft Office Installer 使用微软官方的 Office 部署工具（Office De
 
 ### 方式 1 · 一条命令（推荐）
 >
-> [!TIP]
->
 > #### 1. 以管理员身份打开 PowerShell
 >
 > 打开**开始菜单**，搜索 **PowerShell**，右键单击并选择**以管理员身份运行**。
@@ -112,7 +110,6 @@ Microsoft Office Installer 使用微软官方的 Office 部署工具（Office De
 >
 ### 方式 2 · 使用本地副本
 >
-> [!TIP]
 > 如果您想在运行前先阅读脚本，请使用此方式。
 >
 > **1.** 通过 **Code → Download ZIP** 下载仓库并解压，或克隆它：
@@ -132,7 +129,6 @@ Microsoft Office Installer 使用微软官方的 Office 部署工具（Office De
 >
 ### 方式 3 · 无需询问（适合技术人员）
 >
-> [!TIP]
 > 控制台版可以在命令中指定版本、语言和应用，并且无需任何询问即可安装。
 >
 > ```powershell

@@ -82,8 +82,6 @@ Microsoft Office Installer lädt Office mit dem offiziellen Office Deployment To
 
 ### Option 1 · Ein einziger Befehl (empfohlen)
 >
-> [!TIP]
->
 > #### 1. PowerShell als Administrator öffnen
 >
 > Öffnen Sie das **Startmenü**, suchen Sie nach **PowerShell**, klicken Sie mit der rechten Maustaste darauf und wählen Sie **Als Administrator ausführen**.
@@ -112,7 +110,6 @@ Microsoft Office Installer lädt Office mit dem offiziellen Office Deployment To
 >
 ### Option 2 · Eine lokale Kopie verwenden
 >
-> [!TIP]
 > Nutzen Sie diese Option, wenn Sie das Skript vor dem Start lesen möchten.
 >
 > **1.** Laden Sie das Repository über **Code → Download ZIP** herunter und entpacken Sie es, oder klonen Sie es:
@@ -132,7 +129,6 @@ Microsoft Office Installer lädt Office mit dem offiziellen Office Deployment To
 >
 ### Option 3 · Ohne Rückfragen (für Techniker)
 >
-> [!TIP]
 > Die Konsolen-Edition kann Version, Sprache und Apps im Befehl entgegennehmen und ohne Rückfragen installieren.
 >
 > ```powershell

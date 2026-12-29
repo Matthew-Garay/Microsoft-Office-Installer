@@ -82,8 +82,6 @@ Microsoft Office Installer descarga Office con la herramienta oficial de desplie
 
 ### Opción 1 · Un solo comando (recomendada)
 >
-> [!TIP]
->
 > #### 1. Abre PowerShell como administrador
 >
 > Abre el **menú Inicio**, busca **PowerShell**, haz clic derecho y elige **Ejecutar como administrador**.
@@ -112,7 +110,6 @@ Microsoft Office Installer descarga Office con la herramienta oficial de desplie
 >
 ### Opción 2 · Usar una copia local
 >
-> [!TIP]
 > Úsala si quieres leer el script antes de ejecutarlo.
 >
 > **1.** Descarga el repositorio con **Code → Download ZIP** y descomprímelo, o clónalo:
@@ -132,7 +129,6 @@ Microsoft Office Installer descarga Office con la herramienta oficial de desplie
 >
 ### Opción 3 · Sin preguntas (para técnicos)
 >
-> [!TIP]
 > La versión de consola puede recibir la versión, el idioma y las aplicaciones en el comando e instalar sin preguntar nada.
 >
 > ```powershell
