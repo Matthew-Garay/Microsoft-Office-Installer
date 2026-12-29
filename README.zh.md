@@ -81,66 +81,65 @@ Microsoft Office Installer 使用微软官方的 Office 部署工具（Office De
 > 请以**管理员身份**运行 PowerShell。若未提升权限，脚本会停止。
 
 ### 方式 1 · 一条命令（推荐）
->
-> #### 1. 以管理员身份打开 PowerShell
->
-> 打开**开始菜单**，搜索 **PowerShell**，右键单击并选择**以管理员身份运行**。
->
-> #### 2. 允许运行脚本（仅第一次）
->
-> 仅当 Windows 阻止脚本时执行：
->
-> ```powershell
-> Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
-> ```
->
-> #### 3. 运行您想要的版本
->
-> **图形界面版 · 推荐**
->
-> ```powershell
-> irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
-> ```
->
-> **控制台版**
->
-> ```powershell
-> irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
-> ```
->
+
+#### 1. 以管理员身份打开 PowerShell
+
+打开**开始菜单**，搜索 **PowerShell**，右键单击并选择**以管理员身份运行**。
+
+#### 2. 允许运行脚本（仅第一次）
+
+仅当 Windows 阻止脚本时执行：
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
+```
+
+#### 3. 运行您想要的版本
+
+**图形界面版 · 推荐**
+
+```powershell
+irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
+```
+
+**控制台版**
+
+```powershell
+irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
+```
+
 ### 方式 2 · 使用本地副本
->
-> 如果您想在运行前先阅读脚本，请使用此方式。
->
-> **1.** 通过 **Code → Download ZIP** 下载仓库并解压，或克隆它：
->
-> ```powershell
-> git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
-> ```
->
-> **2.** 在该文件夹中以管理员身份打开 PowerShell。
->
-> **3.** 运行您想要的版本：
->
-> ```powershell
-> .\install-gui.ps1    # 图形界面版
-> .\install-cli.ps1    # 控制台版
-> ```
->
+
+如果您想在运行前先阅读脚本，请使用此方式。
+
+**1.** 通过 **Code → Download ZIP** 下载仓库并解压，或克隆它：
+
+```powershell
+git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
+```
+
+**2.** 在该文件夹中以管理员身份打开 PowerShell。
+
+**3.** 运行您想要的版本：
+
+```powershell
+.\install-gui.ps1    # 图形界面版
+.\install-cli.ps1    # 控制台版
+```
+
 ### 方式 3 · 无需询问（适合技术人员）
->
-> 控制台版可以在命令中指定版本、语言和应用，并且无需任何询问即可安装。
->
-> ```powershell
-> & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint
-> ```
->
-> 对于读取退出代码的部署工具（0 = 已安装，1 = 失败或已停止），请在命令末尾加上 `; exit $LASTEXITCODE`：
->
-> ```powershell
-> powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps All -Force -Silent; exit $LASTEXITCODE"
-> ```
->
+
+控制台版可以在命令中指定版本、语言和应用，并且无需任何询问即可安装。
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint
+```
+
+对于读取退出代码的部署工具（0 = 已安装，1 = 失败或已停止），请在命令末尾加上 `; exit $LASTEXITCODE`：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps All -Force -Silent; exit $LASTEXITCODE"
+```
 
 ## 系统要求
 

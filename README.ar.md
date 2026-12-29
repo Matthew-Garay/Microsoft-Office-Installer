@@ -87,94 +87,93 @@
 > شغّل PowerShell **كمسؤول**. تتوقف السكربتات إذا لم تُشغَّل بصلاحيات مرتفعة.
 
 ### الخيار 1 · أمر واحد (موصى به)
->
-> #### 1. افتح PowerShell كمسؤول
->
-> افتح **قائمة ابدأ**، وابحث عن **PowerShell**، ثم انقر عليه بالزر الأيمن واختر **تشغيل كمسؤول (Run as administrator)**.
->
-> #### 2. اسمح بتشغيل السكربتات (مرة واحدة فقط)
->
-> فقط إذا حجبها Windows:
->
-> <div dir="ltr" align="left">
->
-> ```powershell
-> Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
-> ```
->
-> </div>
->
-> #### 3. شغّل النسخة التي تريدها
->
-> **النسخة الرسومية · موصى بها**
->
-> <div dir="ltr" align="left">
->
-> ```powershell
-> irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
-> ```
->
-> </div>
->
-> **نسخة الوحدة الطرفية**
->
-> <div dir="ltr" align="left">
->
-> ```powershell
-> irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
-> ```
->
-> </div>
->
+
+#### 1. افتح PowerShell كمسؤول
+
+افتح **قائمة ابدأ**، وابحث عن **PowerShell**، ثم انقر عليه بالزر الأيمن واختر **تشغيل كمسؤول (Run as administrator)**.
+
+#### 2. اسمح بتشغيل السكربتات (مرة واحدة فقط)
+
+فقط إذا حجبها Windows:
+
+<div dir="ltr" align="left">
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
+```
+
+</div>
+
+#### 3. شغّل النسخة التي تريدها
+
+**النسخة الرسومية · موصى بها**
+
+<div dir="ltr" align="left">
+
+```powershell
+irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
+```
+
+</div>
+
+**نسخة الوحدة الطرفية**
+
+<div dir="ltr" align="left">
+
+```powershell
+irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
+```
+
+</div>
+
 ### الخيار 2 · استخدام نسخة محلية
->
-> استخدمه إذا أردت قراءة السكربت قبل تشغيله.
->
-> **1.** نزّل المستودع عبر **Code → Download ZIP** وفك ضغطه، أو استنسخه:
->
-> <div dir="ltr" align="left">
->
-> ```powershell
-> git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
-> ```
->
-> </div>
->
-> **2.** افتح PowerShell كمسؤول داخل المجلد.
->
-> **3.** شغّل النسخة التي تريدها:
->
-> <div dir="ltr" align="left">
->
-> ```powershell
-> .\install-gui.ps1    # النسخة الرسومية
-> .\install-cli.ps1    # نسخة الوحدة الطرفية
-> ```
->
-> </div>
->
+
+استخدمه إذا أردت قراءة السكربت قبل تشغيله.
+
+**1.** نزّل المستودع عبر **Code → Download ZIP** وفك ضغطه، أو استنسخه:
+
+<div dir="ltr" align="left">
+
+```powershell
+git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
+```
+
+</div>
+
+**2.** افتح PowerShell كمسؤول داخل المجلد.
+
+**3.** شغّل النسخة التي تريدها:
+
+<div dir="ltr" align="left">
+
+```powershell
+.\install-gui.ps1    # النسخة الرسومية
+.\install-cli.ps1    # نسخة الوحدة الطرفية
+```
+
+</div>
+
 ### الخيار 3 · بدون أسئلة (للفنيين)
->
-> تستطيع نسخة الوحدة الطرفية استقبال الإصدار واللغة والتطبيقات داخل الأمر، ثم التثبيت دون أي سؤال.
->
-> <div dir="ltr" align="left">
->
-> ```powershell
-> & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint
-> ```
->
-> </div>
->
-> لأدوات النشر التي تقرأ رمز الخروج (0 = تم التثبيت، 1 = فشل أو توقف)، أنهِ الأمر بـ `; exit $LASTEXITCODE`:
->
-> <div dir="ltr" align="left">
->
-> ```powershell
-> powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps All -Force -Silent; exit $LASTEXITCODE"
-> ```
->
-> </div>
->
+
+تستطيع نسخة الوحدة الطرفية استقبال الإصدار واللغة والتطبيقات داخل الأمر، ثم التثبيت دون أي سؤال.
+
+<div dir="ltr" align="left">
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint
+```
+
+</div>
+
+لأدوات النشر التي تقرأ رمز الخروج (0 = تم التثبيت، 1 = فشل أو توقف)، أنهِ الأمر بـ `; exit $LASTEXITCODE`:
+
+<div dir="ltr" align="left">
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps All -Force -Silent; exit $LASTEXITCODE"
+```
+
+</div>
 
 ## المتطلبات
 

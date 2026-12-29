@@ -81,66 +81,65 @@ Microsoft Office Installer descarga Office con la herramienta oficial de desplie
 > Ejecuta PowerShell **como administrador**. Los scripts se detienen si no tienen permisos de administrador.
 
 ### Opción 1 · Un solo comando (recomendada)
->
-> #### 1. Abre PowerShell como administrador
->
-> Abre el **menú Inicio**, busca **PowerShell**, haz clic derecho y elige **Ejecutar como administrador**.
->
-> #### 2. Permite scripts (solo la primera vez)
->
-> Solo si Windows bloquea los scripts:
->
-> ```powershell
-> Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
-> ```
->
-> #### 3. Ejecuta la versión que quieras
->
-> **Versión gráfica · recomendada**
->
-> ```powershell
-> irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
-> ```
->
-> **Versión de consola**
->
-> ```powershell
-> irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
-> ```
->
+
+#### 1. Abre PowerShell como administrador
+
+Abre el **menú Inicio**, busca **PowerShell**, haz clic derecho y elige **Ejecutar como administrador**.
+
+#### 2. Permite scripts (solo la primera vez)
+
+Solo si Windows bloquea los scripts:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
+```
+
+#### 3. Ejecuta la versión que quieras
+
+**Versión gráfica · recomendada**
+
+```powershell
+irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
+```
+
+**Versión de consola**
+
+```powershell
+irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
+```
+
 ### Opción 2 · Usar una copia local
->
-> Úsala si quieres leer el script antes de ejecutarlo.
->
-> **1.** Descarga el repositorio con **Code → Download ZIP** y descomprímelo, o clónalo:
->
-> ```powershell
-> git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
-> ```
->
-> **2.** Abre PowerShell como administrador dentro de la carpeta.
->
-> **3.** Ejecuta la versión que quieras:
->
-> ```powershell
-> .\install-gui.ps1    # versión gráfica
-> .\install-cli.ps1    # versión de consola
-> ```
->
+
+Úsala si quieres leer el script antes de ejecutarlo.
+
+**1.** Descarga el repositorio con **Code → Download ZIP** y descomprímelo, o clónalo:
+
+```powershell
+git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
+```
+
+**2.** Abre PowerShell como administrador dentro de la carpeta.
+
+**3.** Ejecuta la versión que quieras:
+
+```powershell
+.\install-gui.ps1    # versión gráfica
+.\install-cli.ps1    # versión de consola
+```
+
 ### Opción 3 · Sin preguntas (para técnicos)
->
-> La versión de consola puede recibir la versión, el idioma y las aplicaciones en el comando e instalar sin preguntar nada.
->
-> ```powershell
-> & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language es-ES -Apps Word,Excel,PowerPoint
-> ```
->
-> Para herramientas de despliegue que leen el código de salida (0 = instalado, 1 = falló o se detuvo), termina el comando con `; exit $LASTEXITCODE`:
->
-> ```powershell
-> powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language es-ES -Apps All -Force -Silent; exit $LASTEXITCODE"
-> ```
->
+
+La versión de consola puede recibir la versión, el idioma y las aplicaciones en el comando e instalar sin preguntar nada.
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language es-ES -Apps Word,Excel,PowerPoint
+```
+
+Para herramientas de despliegue que leen el código de salida (0 = instalado, 1 = falló o se detuvo), termina el comando con `; exit $LASTEXITCODE`:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language es-ES -Apps All -Force -Silent; exit $LASTEXITCODE"
+```
 
 ## Requisitos
 

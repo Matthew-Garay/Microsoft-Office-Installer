@@ -65,66 +65,65 @@
 > Run PowerShell **as Administrator**. The scripts stop if they are not elevated.
 
 ### Option 1 · One command (recommended)
->
-> #### 1. Open PowerShell as administrator
->
-> Open the **Start menu**, search for **PowerShell**, right-click it and choose **Run as administrator**.
->
-> #### 2. Allow scripts (first time only)
->
-> Only if Windows blocks scripts:
->
-> ```powershell
-> Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
-> ```
->
-> #### 3. Run the edition you want
->
-> **Graphical edition · recommended**
->
-> ```powershell
-> irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
-> ```
->
-> **Console edition**
->
-> ```powershell
-> irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
-> ```
->
+
+#### 1. Open PowerShell as administrator
+
+Open the **Start menu**, search for **PowerShell**, right-click it and choose **Run as administrator**.
+
+#### 2. Allow scripts (first time only)
+
+Only if Windows blocks scripts:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
+```
+
+#### 3. Run the edition you want
+
+**Graphical edition · recommended**
+
+```powershell
+irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
+```
+
+**Console edition**
+
+```powershell
+irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
+```
+
 ### Option 2 · Run a local copy
->
-> Use this if you want to read the script before you run it.
->
-> **1.** Download the repository with **Code → Download ZIP** and extract it, or clone it:
->
-> ```powershell
-> git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
-> ```
->
-> **2.** Open PowerShell as Administrator inside the folder.
->
-> **3.** Run the edition you want:
->
-> ```powershell
-> .\install-gui.ps1    # graphical edition
-> .\install-cli.ps1    # console edition
-> ```
->
+
+Use this if you want to read the script before you run it.
+
+**1.** Download the repository with **Code → Download ZIP** and extract it, or clone it:
+
+```powershell
+git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
+```
+
+**2.** Open PowerShell as Administrator inside the folder.
+
+**3.** Run the edition you want:
+
+```powershell
+.\install-gui.ps1    # graphical edition
+.\install-cli.ps1    # console edition
+```
+
 ### Option 3 · No questions (for technicians)
->
-> The console edition can take the version, language and apps in the command and install without asking anything.
->
-> ```powershell
-> & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint
-> ```
->
-> For deployment tools that read the exit code (0 = installed, 1 = failed or stopped), end the command with `; exit $LASTEXITCODE`:
->
-> ```powershell
-> powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps All -Force -Silent; exit $LASTEXITCODE"
-> ```
->
+
+The console edition can take the version, language and apps in the command and install without asking anything.
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint
+```
+
+For deployment tools that read the exit code (0 = installed, 1 = failed or stopped), end the command with `; exit $LASTEXITCODE`:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps All -Force -Silent; exit $LASTEXITCODE"
+```
 
 ## Requirements
 
