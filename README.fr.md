@@ -78,66 +78,66 @@ Microsoft Office Installer télécharge Office avec l'outil officiel de déploie
 > Lancez PowerShell **en tant qu'administrateur**. Les scripts s'arrêtent sans droits d'administrateur.
 
 ### Option 1 · Une seule commande (recommandée)
-
-#### 1. Ouvrez PowerShell en administrateur
-
-Ouvrez le **menu Démarrer**, cherchez **PowerShell**, faites un clic droit et choisissez **Exécuter en tant qu'administrateur**.
-
-#### 2. Autorisez les scripts (la première fois)
-
-Seulement si Windows bloque les scripts :
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
-```
-
-#### 3. Lancez l'édition de votre choix
-
-**Édition graphique · recommandée**
-
-```powershell
-irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
-```
-
-**Édition console**
-
-```powershell
-irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
-```
-
+>
+> #### 1. Ouvrez PowerShell en administrateur
+>
+> Ouvrez le **menu Démarrer**, cherchez **PowerShell**, faites un clic droit et choisissez **Exécuter en tant qu'administrateur**.
+>
+> #### 2. Autorisez les scripts (la première fois)
+>
+> Seulement si Windows bloque les scripts :
+>
+> ```powershell
+> Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
+> ```
+>
+> #### 3. Lancez l'édition de votre choix
+>
+> **Édition graphique · recommandée**
+>
+> ```powershell
+> irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
+> ```
+>
+> **Édition console**
+>
+> ```powershell
+> irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
+> ```
+>
 ### Option 2 · Utiliser une copie locale
-
-Choisissez cette option si vous voulez lire le script avant de le lancer.
-
-**1.** Téléchargez le dépôt avec **Code → Download ZIP** et décompressez-le, ou clonez-le :
-
-```powershell
-git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
-```
-
-**2.** Ouvrez PowerShell en administrateur dans le dossier.
-
-**3.** Lancez l'édition de votre choix :
-
-```powershell
-.\install-gui.ps1    # édition graphique
-.\install-cli.ps1    # édition console
-```
-
+>
+> Choisissez cette option si vous voulez lire le script avant de le lancer.
+>
+> **1.** Téléchargez le dépôt avec **Code → Download ZIP** et décompressez-le, ou clonez-le :
+>
+> ```powershell
+> git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
+> ```
+>
+> **2.** Ouvrez PowerShell en administrateur dans le dossier.
+>
+> **3.** Lancez l'édition de votre choix :
+>
+> ```powershell
+> .\install-gui.ps1    # édition graphique
+> .\install-cli.ps1    # édition console
+> ```
+>
 ### Option 3 · Sans questions (pour les techniciens)
-
-L'édition console peut recevoir la version, la langue et les applications dans la commande et installer sans rien demander.
-
-```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language fr-FR -Apps Word,Excel,PowerPoint
-```
-
-Pour les outils de déploiement qui lisent le code de sortie (0 = installé, 1 = échec ou arrêt), terminez la commande par `; exit $LASTEXITCODE` :
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language fr-FR -Apps All -Force -Silent; exit $LASTEXITCODE"
-```
-
+>
+> L'édition console peut recevoir la version, la langue et les applications dans la commande et installer sans rien demander.
+>
+> ```powershell
+> & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language fr-FR -Apps Word,Excel,PowerPoint
+> ```
+>
+> Pour les outils de déploiement qui lisent le code de sortie (0 = installé, 1 = échec ou arrêt), terminez la commande par `; exit $LASTEXITCODE` :
+>
+> ```powershell
+> powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language fr-FR -Apps All -Force -Silent; exit $LASTEXITCODE"
+> ```
+>
 > [!NOTE]
 > L'outil installe seulement Office. Il ne l'active pas. Activez ensuite Office avec votre propre clé de produit ou licence.
 

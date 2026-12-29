@@ -78,66 +78,66 @@ Microsoft Office Installer, Microsoft के आधिकारिक Office Dep
 > PowerShell को **एडमिनिस्ट्रेटर के रूप में** चलाएँ। यदि इसे एलिवेटेड अनुमति न मिली हो, तो स्क्रिप्ट रुक जाती हैं।
 
 ### विकल्प 1 · एक ही कमांड (अनुशंसित)
-
-#### 1. PowerShell को एडमिनिस्ट्रेटर के रूप में खोलें
-
-**Start मेनू** खोलें, **PowerShell** खोजें, उस पर राइट-क्लिक करें और **Run as administrator** चुनें।
-
-#### 2. स्क्रिप्ट्स की अनुमति दें (केवल पहली बार)
-
-केवल तभी जब Windows स्क्रिप्ट्स को ब्लॉक करे:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
-```
-
-#### 3. जो संस्करण चाहिए, वह चलाएँ
-
-**ग्राफ़िकल संस्करण · अनुशंसित**
-
-```powershell
-irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
-```
-
-**कंसोल संस्करण**
-
-```powershell
-irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
-```
-
+>
+> #### 1. PowerShell को एडमिनिस्ट्रेटर के रूप में खोलें
+>
+> **Start मेनू** खोलें, **PowerShell** खोजें, उस पर राइट-क्लिक करें और **Run as administrator** चुनें।
+>
+> #### 2. स्क्रिप्ट्स की अनुमति दें (केवल पहली बार)
+>
+> केवल तभी जब Windows स्क्रिप्ट्स को ब्लॉक करे:
+>
+> ```powershell
+> Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Bypass
+> ```
+>
+> #### 3. जो संस्करण चाहिए, वह चलाएँ
+>
+> **ग्राफ़िकल संस्करण · अनुशंसित**
+>
+> ```powershell
+> irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-gui.ps1 | iex
+> ```
+>
+> **कंसोल संस्करण**
+>
+> ```powershell
+> irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1 | iex
+> ```
+>
 ### विकल्प 2 · स्थानीय प्रति चलाएँ
-
-इसका उपयोग करें यदि आप चलाने से पहले स्क्रिप्ट पढ़ना चाहते हैं।
-
-**1.** **Code → Download ZIP** से रिपॉज़िटरी डाउनलोड करें और उसे निकालें, या उसे क्लोन करें:
-
-```powershell
-git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
-```
-
-**2.** उस फ़ोल्डर के अंदर एडमिनिस्ट्रेटर के रूप में PowerShell खोलें।
-
-**3.** जो संस्करण चाहिए, वह चलाएँ:
-
-```powershell
-.\install-gui.ps1    # ग्राफ़िकल संस्करण
-.\install-cli.ps1    # कंसोल संस्करण
-```
-
+>
+> इसका उपयोग करें यदि आप चलाने से पहले स्क्रिप्ट पढ़ना चाहते हैं।
+>
+> **1.** **Code → Download ZIP** से रिपॉज़िटरी डाउनलोड करें और उसे निकालें, या उसे क्लोन करें:
+>
+> ```powershell
+> git clone https://github.com/Matthew-Garay/Microsoft-Office-Installer.git
+> ```
+>
+> **2.** उस फ़ोल्डर के अंदर एडमिनिस्ट्रेटर के रूप में PowerShell खोलें।
+>
+> **3.** जो संस्करण चाहिए, वह चलाएँ:
+>
+> ```powershell
+> .\install-gui.ps1    # ग्राफ़िकल संस्करण
+> .\install-cli.ps1    # कंसोल संस्करण
+> ```
+>
 ### विकल्प 3 · बिना प्रश्नों के (तकनीशियनों के लिए)
-
-कंसोल संस्करण कमांड में संस्करण, भाषा और ऐप ले सकता है और बिना कुछ पूछे इंस्टॉल कर सकता है।
-
-```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint
-```
-
-डिप्लॉयमेंट टूल्स के लिए, जो एग्ज़िट कोड पढ़ते हैं (0 = इंस्टॉल हो गया, 1 = विफल या रुका हुआ), कमांड के अंत में `; exit $LASTEXITCODE` जोड़ें:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps All -Force -Silent; exit $LASTEXITCODE"
-```
-
+>
+> कंसोल संस्करण कमांड में संस्करण, भाषा और ऐप ले सकता है और बिना कुछ पूछे इंस्टॉल कर सकता है।
+>
+> ```powershell
+> & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps Word,Excel,PowerPoint
+> ```
+>
+> डिप्लॉयमेंट टूल्स के लिए, जो एग्ज़िट कोड पढ़ते हैं (0 = इंस्टॉल हो गया, 1 = विफल या रुका हुआ), कमांड के अंत में `; exit $LASTEXITCODE` जोड़ें:
+>
+> ```powershell
+> powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps All -Force -Silent; exit $LASTEXITCODE"
+> ```
+>
 > [!NOTE]
 > यह टूल केवल Office इंस्टॉल करता है। यह उसे एक्टिवेट नहीं करता। बाद में अपनी प्रोडक्ट की या लाइसेंस से Office एक्टिवेट करें।
 
