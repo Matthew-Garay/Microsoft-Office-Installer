@@ -112,7 +112,7 @@ Microsoft Office Installer 使用微软官方的 Office 部署工具（Office De
 >
 ### 方式 2 · 使用本地副本
 >
-> [!NOTE]
+> [!TIP]
 > 如果您想在运行前先阅读脚本，请使用此方式。
 >
 > **1.** 通过 **Code → Download ZIP** 下载仓库并解压，或克隆它：
@@ -132,7 +132,7 @@ Microsoft Office Installer 使用微软官方的 Office 部署工具（Office De
 >
 ### 方式 3 · 无需询问（适合技术人员）
 >
-> [!NOTE]
+> [!TIP]
 > 控制台版可以在命令中指定版本、语言和应用，并且无需任何询问即可安装。
 >
 > ```powershell
@@ -145,8 +145,6 @@ Microsoft Office Installer 使用微软官方的 Office 部署工具（Office De
 > powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps All -Force -Silent; exit $LASTEXITCODE"
 > ```
 >
-> [!NOTE]
-> 本工具只安装 Office，不会激活它。之后请使用您自己的产品密钥或许可证激活。
 
 ## 系统要求
 

@@ -112,7 +112,7 @@ Microsoft Office Installer, Microsoft के आधिकारिक Office Dep
 >
 ### विकल्प 2 · स्थानीय प्रति चलाएँ
 >
-> [!NOTE]
+> [!TIP]
 > इसका उपयोग करें यदि आप चलाने से पहले स्क्रिप्ट पढ़ना चाहते हैं।
 >
 > **1.** **Code → Download ZIP** से रिपॉज़िटरी डाउनलोड करें और उसे निकालें, या उसे क्लोन करें:
@@ -132,7 +132,7 @@ Microsoft Office Installer, Microsoft के आधिकारिक Office Dep
 >
 ### विकल्प 3 · बिना प्रश्नों के (तकनीशियनों के लिए)
 >
-> [!NOTE]
+> [!TIP]
 > कंसोल संस्करण कमांड में संस्करण, भाषा और ऐप ले सकता है और बिना कुछ पूछे इंस्टॉल कर सकता है।
 >
 > ```powershell
@@ -145,8 +145,6 @@ Microsoft Office Installer, Microsoft के आधिकारिक Office Dep
 > powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps All -Force -Silent; exit $LASTEXITCODE"
 > ```
 >
-> [!NOTE]
-> यह टूल केवल Office इंस्टॉल करता है। यह उसे एक्टिवेट नहीं करता। बाद में अपनी प्रोडक्ट की या लाइसेंस से Office एक्टिवेट करें।
 
 ## सिस्टम आवश्यकताएँ
 

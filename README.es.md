@@ -112,7 +112,7 @@ Microsoft Office Installer descarga Office con la herramienta oficial de desplie
 >
 ### Opción 2 · Usar una copia local
 >
-> [!NOTE]
+> [!TIP]
 > Úsala si quieres leer el script antes de ejecutarlo.
 >
 > **1.** Descarga el repositorio con **Code → Download ZIP** y descomprímelo, o clónalo:
@@ -132,7 +132,7 @@ Microsoft Office Installer descarga Office con la herramienta oficial de desplie
 >
 ### Opción 3 · Sin preguntas (para técnicos)
 >
-> [!NOTE]
+> [!TIP]
 > La versión de consola puede recibir la versión, el idioma y las aplicaciones en el comando e instalar sin preguntar nada.
 >
 > ```powershell
@@ -145,8 +145,6 @@ Microsoft Office Installer descarga Office con la herramienta oficial de desplie
 > powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language es-ES -Apps All -Force -Silent; exit $LASTEXITCODE"
 > ```
 >
-> [!NOTE]
-> La herramienta solo instala Office. No lo activa. Actívalo después con tu propia clave de producto o licencia.
 
 ## Requisitos
 

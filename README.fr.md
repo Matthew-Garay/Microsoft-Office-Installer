@@ -112,7 +112,7 @@ Microsoft Office Installer télécharge Office avec l'outil officiel de déploie
 >
 ### Option 2 · Utiliser une copie locale
 >
-> [!NOTE]
+> [!TIP]
 > Choisissez cette option si vous voulez lire le script avant de le lancer.
 >
 > **1.** Téléchargez le dépôt avec **Code → Download ZIP** et décompressez-le, ou clonez-le :
@@ -132,7 +132,7 @@ Microsoft Office Installer télécharge Office avec l'outil officiel de déploie
 >
 ### Option 3 · Sans questions (pour les techniciens)
 >
-> [!NOTE]
+> [!TIP]
 > L'édition console peut recevoir la version, la langue et les applications dans la commande et installer sans rien demander.
 >
 > ```powershell
@@ -145,8 +145,6 @@ Microsoft Office Installer télécharge Office avec l'outil officiel de déploie
 > powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language fr-FR -Apps All -Force -Silent; exit $LASTEXITCODE"
 > ```
 >
-> [!NOTE]
-> L'outil installe seulement Office. Il ne l'active pas. Activez ensuite Office avec votre propre clé de produit ou licence.
 
 ## Configuration requise
 

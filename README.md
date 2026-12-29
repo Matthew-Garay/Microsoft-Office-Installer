@@ -96,7 +96,7 @@
 >
 ### Option 2 · Run a local copy
 >
-> [!NOTE]
+> [!TIP]
 > Use this if you want to read the script before you run it.
 >
 > **1.** Download the repository with **Code → Download ZIP** and extract it, or clone it:
@@ -116,7 +116,7 @@
 >
 ### Option 3 · No questions (for technicians)
 >
-> [!NOTE]
+> [!TIP]
 > The console edition can take the version, language and apps in the command and install without asking anything.
 >
 > ```powershell
@@ -129,8 +129,6 @@
 > powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language en-US -Apps All -Force -Silent; exit $LASTEXITCODE"
 > ```
 >
-> [!NOTE]
-> The tool installs Office only. It does not activate it. Activate Office afterwards with your own product key or licence.
 
 ## Requirements
 

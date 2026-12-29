@@ -112,7 +112,7 @@ Microsoft Office Installer lädt Office mit dem offiziellen Office Deployment To
 >
 ### Option 2 · Eine lokale Kopie verwenden
 >
-> [!NOTE]
+> [!TIP]
 > Nutzen Sie diese Option, wenn Sie das Skript vor dem Start lesen möchten.
 >
 > **1.** Laden Sie das Repository über **Code → Download ZIP** herunter und entpacken Sie es, oder klonen Sie es:
@@ -132,7 +132,7 @@ Microsoft Office Installer lädt Office mit dem offiziellen Office Deployment To
 >
 ### Option 3 · Ohne Rückfragen (für Techniker)
 >
-> [!NOTE]
+> [!TIP]
 > Die Konsolen-Edition kann Version, Sprache und Apps im Befehl entgegennehmen und ohne Rückfragen installieren.
 >
 > ```powershell
@@ -145,8 +145,6 @@ Microsoft Office Installer lädt Office mit dem offiziellen Office Deployment To
 > powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Matthew-Garay/Microsoft-Office-Installer/main/install-cli.ps1))) -Version 2024 -Language de-DE -Apps All -Force -Silent; exit $LASTEXITCODE"
 > ```
 >
-> [!NOTE]
-> Das Tool installiert Office nur. Es aktiviert Office nicht. Aktivieren Sie Office danach mit Ihrem eigenen Produktschlüssel oder Ihrer Lizenz.
 
 ## Systemanforderungen
 
