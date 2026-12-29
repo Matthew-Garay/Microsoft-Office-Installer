@@ -4,7 +4,7 @@
 
 # Microsoft Office Installer
 
-**Install Office 2024, 2021, 2019 or 2016 on Windows straight from Microsoft's servers with one PowerShell command, in a window or in the console.**
+**Microsoft Office Installer downloads Office with Microsoft's official Office Deployment Tool and installs it on Windows with one PowerShell command. It has a graphical edition, a console edition and an unattended mode for technicians. It installs Office only. It does not activate it.**
 
 <br>
 
@@ -48,26 +48,16 @@
 </div>
 
 <br>
-
-## Metadata and SEO
-
-- **Title:** Microsoft Office Installer
-- **Description:** Install Office 2024, 2021, 2019 or 2016 on Windows straight from Microsoft's servers with one PowerShell command, in a window or in the console.
-- **Canonical URL:** `https://matthew-garay.github.io/Microsoft-Office-Installer/` (`<link rel="canonical">` in `index.html`).
-- **Limit:** the metadata of the project page is in English only. The project has no URL per language, so search engines index one version. The other languages are reached through the language menu on the page.
-- **To scale to real i18n:** add one route per language (for example `/es/` or `/ar/`), add `<link rel="alternate" hreflang="…">` on every route pointing to all the others, and give each route its own canonical URL.
-
-## About the project
-
-Microsoft Office Installer downloads Office with Microsoft's official Office Deployment Tool and installs it on Windows with one PowerShell command. It has a graphical edition, a console edition and an unattended mode for technicians. It installs Office only. It does not activate it.
-
 ## How to install
 
 <table>
   <tr>
-    <td width="33%" valign="top"><a href="#option-1--one-command-recommended"><b>1 · One command</b></a><br><sub>For most people. Paste one line into PowerShell and choose everything in a window.</sub></td>
-    <td width="33%" valign="top"><a href="#option-2--run-a-local-copy"><b>2 · Local copy</b></a><br><sub>Read the script before you run it.</sub></td>
-    <td width="33%" valign="top"><a href="#option-3--no-questions-for-technicians"><b>3 · No questions</b></a><br><sub>For technicians: version, language and apps in the command, with no prompts.</sub></td>
+    <td width="33%" valign="top"><a href="#option-1--one-command-recommended
+"><b>1 · One command</b></a><br><sub>For most people. Paste one line into PowerShell and choose everything in a window.</sub></td>
+    <td width="33%" valign="top"><a href="#option-2--run-a-local-copy
+"><b>2 · Local copy</b></a><br><sub>Read the script before you run it.</sub></td>
+    <td width="33%" valign="top"><a href="#option-3--no-questions-for-technicians
+"><b>3 · No questions</b></a><br><sub>For technicians: version, language and apps in the command, with no prompts.</sub></td>
   </tr>
 </table>
 
