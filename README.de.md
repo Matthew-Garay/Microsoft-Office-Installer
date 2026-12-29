@@ -66,9 +66,12 @@ Microsoft Office Installer lädt Office mit dem offiziellen Office Deployment To
 
 <table>
   <tr>
-    <td width="33%" valign="top"><a href="#option-1--ein-einziger-befehl-empfohlen"><b>1 · Ein Befehl</b></a><br><sub>Für die meisten. Eine Zeile in PowerShell einfügen und alles im Fenster wählen.</sub></td>
-    <td width="33%" valign="top"><a href="#option-2--eine-lokale-kopie-verwenden"><b>2 · Lokale Kopie</b></a><br><sub>Das Skript vor dem Start lesen.</sub></td>
-    <td width="33%" valign="top"><a href="#option-3--ohne-rückfragen-für-techniker"><b>3 · Ohne Rückfragen</b></a><br><sub>Für Techniker: Version, Sprache und Apps im Befehl, ohne Abfragen.</sub></td>
+    <td width="33%" valign="top"><a href="#option-1--ein-einziger-befehl-empfohlen
+"><b>1 · Ein Befehl</b></a><br><sub>Für die meisten. Eine Zeile in PowerShell einfügen und alles im Fenster wählen.</sub></td>
+    <td width="33%" valign="top"><a href="#option-2--eine-lokale-kopie-verwenden
+"><b>2 · Lokale Kopie</b></a><br><sub>Das Skript vor dem Start lesen.</sub></td>
+    <td width="33%" valign="top"><a href="#option-3--ohne-rückfragen-für-techniker
+"><b>3 · Ohne Rückfragen</b></a><br><sub>Für Techniker: Version, Sprache und Apps im Befehl, ohne Abfragen.</sub></td>
   </tr>
 </table>
 
@@ -78,6 +81,8 @@ Microsoft Office Installer lädt Office mit dem offiziellen Office Deployment To
 > Starten Sie PowerShell **als Administrator**. Die Skripte brechen ab, wenn sie nicht erhöht laufen.
 
 ### Option 1 · Ein einziger Befehl (empfohlen)
+>
+> [!TIP]
 >
 > #### 1. PowerShell als Administrator öffnen
 >
@@ -107,6 +112,7 @@ Microsoft Office Installer lädt Office mit dem offiziellen Office Deployment To
 >
 ### Option 2 · Eine lokale Kopie verwenden
 >
+> [!NOTE]
 > Nutzen Sie diese Option, wenn Sie das Skript vor dem Start lesen möchten.
 >
 > **1.** Laden Sie das Repository über **Code → Download ZIP** herunter und entpacken Sie es, oder klonen Sie es:
@@ -126,6 +132,7 @@ Microsoft Office Installer lädt Office mit dem offiziellen Office Deployment To
 >
 ### Option 3 · Ohne Rückfragen (für Techniker)
 >
+> [!NOTE]
 > Die Konsolen-Edition kann Version, Sprache und Apps im Befehl entgegennehmen und ohne Rückfragen installieren.
 >
 > ```powershell

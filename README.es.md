@@ -66,9 +66,12 @@ Microsoft Office Installer descarga Office con la herramienta oficial de desplie
 
 <table>
   <tr>
-    <td width="33%" valign="top"><a href="#opción-1--un-solo-comando-recomendada"><b>1 · Un solo comando</b></a><br><sub>Para la mayoría. Pega una línea en PowerShell y elige todo en una ventana.</sub></td>
-    <td width="33%" valign="top"><a href="#opción-2--usar-una-copia-local"><b>2 · Copia local</b></a><br><sub>Lee el script antes de ejecutarlo.</sub></td>
-    <td width="33%" valign="top"><a href="#opción-3--sin-preguntas-para-técnicos"><b>3 · Sin preguntas</b></a><br><sub>Para técnicos: versión, idioma y apps en el comando, sin preguntas.</sub></td>
+    <td width="33%" valign="top"><a href="#opción-1--un-solo-comando-recomendada
+"><b>1 · Un solo comando</b></a><br><sub>Para la mayoría. Pega una línea en PowerShell y elige todo en una ventana.</sub></td>
+    <td width="33%" valign="top"><a href="#opción-2--usar-una-copia-local
+"><b>2 · Copia local</b></a><br><sub>Lee el script antes de ejecutarlo.</sub></td>
+    <td width="33%" valign="top"><a href="#opción-3--sin-preguntas-para-técnicos
+"><b>3 · Sin preguntas</b></a><br><sub>Para técnicos: versión, idioma y apps en el comando, sin preguntas.</sub></td>
   </tr>
 </table>
 
@@ -78,6 +81,8 @@ Microsoft Office Installer descarga Office con la herramienta oficial de desplie
 > Ejecuta PowerShell **como administrador**. Los scripts se detienen si no tienen permisos de administrador.
 
 ### Opción 1 · Un solo comando (recomendada)
+>
+> [!TIP]
 >
 > #### 1. Abre PowerShell como administrador
 >
@@ -107,6 +112,7 @@ Microsoft Office Installer descarga Office con la herramienta oficial de desplie
 >
 ### Opción 2 · Usar una copia local
 >
+> [!NOTE]
 > Úsala si quieres leer el script antes de ejecutarlo.
 >
 > **1.** Descarga el repositorio con **Code → Download ZIP** y descomprímelo, o clónalo:
@@ -126,6 +132,7 @@ Microsoft Office Installer descarga Office con la herramienta oficial de desplie
 >
 ### Opción 3 · Sin preguntas (para técnicos)
 >
+> [!NOTE]
 > La versión de consola puede recibir la versión, el idioma y las aplicaciones en el comando e instalar sin preguntar nada.
 >
 > ```powershell

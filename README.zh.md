@@ -66,9 +66,12 @@ Microsoft Office Installer 使用微软官方的 Office 部署工具（Office De
 
 <table>
   <tr>
-    <td width="33%" valign="top"><a href="#方式-1--一条命令推荐"><b>1 · 一条命令</b></a><br><sub>适合大多数人。在 PowerShell 中粘贴一行命令，并在窗口中完成所有选择。</sub></td>
-    <td width="33%" valign="top"><a href="#方式-2--使用本地副本"><b>2 · 本地副本</b></a><br><sub>运行前先阅读脚本。</sub></td>
-    <td width="33%" valign="top"><a href="#方式-3--无需询问适合技术人员"><b>3 · 无需询问</b></a><br><sub>适合技术人员：在命令中指定版本、语言和应用，无需提示。</sub></td>
+    <td width="33%" valign="top"><a href="#方式-1--一条命令推荐
+"><b>1 · 一条命令</b></a><br><sub>适合大多数人。在 PowerShell 中粘贴一行命令，并在窗口中完成所有选择。</sub></td>
+    <td width="33%" valign="top"><a href="#方式-2--使用本地副本
+"><b>2 · 本地副本</b></a><br><sub>运行前先阅读脚本。</sub></td>
+    <td width="33%" valign="top"><a href="#方式-3--无需询问适合技术人员
+"><b>3 · 无需询问</b></a><br><sub>适合技术人员：在命令中指定版本、语言和应用，无需提示。</sub></td>
   </tr>
 </table>
 
@@ -78,6 +81,8 @@ Microsoft Office Installer 使用微软官方的 Office 部署工具（Office De
 > 请以**管理员身份**运行 PowerShell。若未提升权限，脚本会停止。
 
 ### 方式 1 · 一条命令（推荐）
+>
+> [!TIP]
 >
 > #### 1. 以管理员身份打开 PowerShell
 >
@@ -107,6 +112,7 @@ Microsoft Office Installer 使用微软官方的 Office 部署工具（Office De
 >
 ### 方式 2 · 使用本地副本
 >
+> [!NOTE]
 > 如果您想在运行前先阅读脚本，请使用此方式。
 >
 > **1.** 通过 **Code → Download ZIP** 下载仓库并解压，或克隆它：
@@ -126,6 +132,7 @@ Microsoft Office Installer 使用微软官方的 Office 部署工具（Office De
 >
 ### 方式 3 · 无需询问（适合技术人员）
 >
+> [!NOTE]
 > 控制台版可以在命令中指定版本、语言和应用，并且无需任何询问即可安装。
 >
 > ```powershell

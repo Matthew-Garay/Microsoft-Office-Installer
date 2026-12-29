@@ -66,9 +66,12 @@ Microsoft Office Installer télécharge Office avec l'outil officiel de déploie
 
 <table>
   <tr>
-    <td width="33%" valign="top"><a href="#option-1--une-seule-commande-recommandée"><b>1 · Une seule commande</b></a><br><sub>Pour la plupart des gens. Collez une ligne dans PowerShell et choisissez tout dans une fenêtre.</sub></td>
-    <td width="33%" valign="top"><a href="#option-2--utiliser-une-copie-locale"><b>2 · Copie locale</b></a><br><sub>Lisez le script avant de le lancer.</sub></td>
-    <td width="33%" valign="top"><a href="#option-3--sans-questions-pour-les-techniciens"><b>3 · Sans questions</b></a><br><sub>Pour les techniciens : version, langue et applications dans la commande, sans invite.</sub></td>
+    <td width="33%" valign="top"><a href="#option-1--une-seule-commande-recommandée
+"><b>1 · Une seule commande</b></a><br><sub>Pour la plupart des gens. Collez une ligne dans PowerShell et choisissez tout dans une fenêtre.</sub></td>
+    <td width="33%" valign="top"><a href="#option-2--utiliser-une-copie-locale
+"><b>2 · Copie locale</b></a><br><sub>Lisez le script avant de le lancer.</sub></td>
+    <td width="33%" valign="top"><a href="#option-3--sans-questions-pour-les-techniciens
+"><b>3 · Sans questions</b></a><br><sub>Pour les techniciens : version, langue et applications dans la commande, sans invite.</sub></td>
   </tr>
 </table>
 
@@ -78,6 +81,8 @@ Microsoft Office Installer télécharge Office avec l'outil officiel de déploie
 > Lancez PowerShell **en tant qu'administrateur**. Les scripts s'arrêtent sans droits d'administrateur.
 
 ### Option 1 · Une seule commande (recommandée)
+>
+> [!TIP]
 >
 > #### 1. Ouvrez PowerShell en administrateur
 >
@@ -107,6 +112,7 @@ Microsoft Office Installer télécharge Office avec l'outil officiel de déploie
 >
 ### Option 2 · Utiliser une copie locale
 >
+> [!NOTE]
 > Choisissez cette option si vous voulez lire le script avant de le lancer.
 >
 > **1.** Téléchargez le dépôt avec **Code → Download ZIP** et décompressez-le, ou clonez-le :
@@ -126,6 +132,7 @@ Microsoft Office Installer télécharge Office avec l'outil officiel de déploie
 >
 ### Option 3 · Sans questions (pour les techniciens)
 >
+> [!NOTE]
 > L'édition console peut recevoir la version, la langue et les applications dans la commande et installer sans rien demander.
 >
 > ```powershell
