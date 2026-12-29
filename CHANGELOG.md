@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 
 - README in Chinese (`README.zh.md`) and Hindi (`README.hi.md`). All six READMEs link to each other under the title.
+- Project page in Chinese and Hindi. The language button is now a selector with all six languages, and the page opens in the visitor's language when it is one of them.
 
 ### Changed
 

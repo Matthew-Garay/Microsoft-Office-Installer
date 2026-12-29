@@ -25,7 +25,7 @@
   --text: #1f2328; --text-dim: #59636e;
   --accent: #0969da;
   --success: #1a7f37;
-  --font: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", "Nirmala UI", sans-serif;
   --mono: "Cascadia Mono", Consolas, ui-monospace, SFMono-Regular, monospace;
   /* PowerShell console and the installer's sidebar */
   --ps: #012456; --ps-text: #eeedf0; --ps-yellow: #f2e28c; --ps-cyan: #8fd3fe; --ps-dim: #8a9cc0; --ps-green: #8fd694;
@@ -49,18 +49,10 @@ img { display: block; max-width: 100%; height: auto; }
 .marca { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #fff; }
 .marca img { width: 22px; height: 22px; }
 .marca small { color: var(--ps-dim); font-weight: 400; font-size: 14px; }
-.lang-btn { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); color: #fff; font: 600 12px var(--font); padding: 6px 12px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-.lang-btn:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
+.lang-select { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); color: #fff; font: 600 12px var(--font); padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+.lang-select:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
+.lang-select option { color: #1f2328; }
 .top :focus-visible, .foot :focus-visible { outline-color: #fff; }
-
-/* CSS flags for the language button */
-.mini-flag { display: inline-block; width: 22px; height: 15px; border-radius: 2px; vertical-align: -2px; border: 1px solid rgba(0,0,0,0.2); position: relative; overflow: hidden; background-repeat: no-repeat; flex: none; }
-.flag-us { background: repeating-linear-gradient(180deg, #b22234 0 7.69%, #fff 7.69% 15.38%); }
-.flag-us::after { content: ""; position: absolute; top: 0; left: 0; width: 45%; height: 53.84%; background-color: #3c3b6e; }
-.flag-mx { background: linear-gradient(90deg, #006847 33.3%, #fff 33.3% 66.6%, #ce1126 66.6%); }
-.flag-mx::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 5px; height: 5px; background: #8b5a2b; border-radius: 50%; box-shadow: 0 0 0 1px #006847; }
-.flag-fr { background: linear-gradient(90deg, #002395 33.3%, #fff 33.3% 66.6%, #ed2939 66.6%); }
-.flag-de { background: linear-gradient(180deg, #000 33.3%, #dd0000 33.3% 66.6%, #ffcc00 66.6%); }
 
 .content { flex: 1; width: 100%; max-width: 920px; margin: 0 auto; padding: 0 32px; }
 
@@ -201,7 +193,14 @@ h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; line-height: 1
     <img src="assets/logos/office.png" alt="">
     <span>Microsoft Office Installer <small>by Matthew Garay</small></span>
   </div>
-  <button class="lang-btn" id="btn-lang" onclick="toggleLanguage()" aria-label="Change language"><span class="mini-flag flag-us" id="flag-icon"></span> <span id="lbl-lang">EN</span></button>
+  <select class="lang-select" id="sel-lang" aria-label="Language" onchange="setLanguage(this.value)">
+    <option value="en">English</option>
+    <option value="zh">中文</option>
+    <option value="hi">हिन्दी</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+    <option value="de">Deutsch</option>
+  </select>
 </nav>
 <div class="top-in">
 
@@ -352,7 +351,6 @@ const d = {
     "copied": "Copied",
     "t-note": "Paste it into PowerShell as Administrator and press Enter.",
     "t-req": "Windows 10 or 11 with PowerShell 5.1, which Windows already includes. Office is installed, not activated.",
-    "flag": "flag-us",
     "t-vrs": "Versions",
     "v-h1": "Version",
     "v-h2": "Microsoft support",
@@ -411,7 +409,6 @@ const d = {
     "copied": "Copiado",
     "t-note": "Pégalo en PowerShell como Administrador y presiona Enter.",
     "t-req": "Windows 10 u 11 con PowerShell 5.1, que ya viene con Windows. Office se instala, no se activa.",
-    "flag": "flag-mx",
     "t-vrs": "Versiones",
     "v-h1": "Versión",
     "v-h2": "Soporte de Microsoft",
@@ -470,7 +467,6 @@ const d = {
     "copied": "Copié",
     "t-note": "Collez-la dans PowerShell en administrateur et appuyez sur Entrée.",
     "t-req": "Windows 10 ou 11 avec PowerShell 5.1, déjà inclus dans Windows. Office est installé, pas activé.",
-    "flag": "flag-fr",
     "t-vrs": "Versions",
     "v-h1": "Version",
     "v-h2": "Support Microsoft",
@@ -529,7 +525,6 @@ const d = {
     "copied": "Kopiert",
     "t-note": "In PowerShell als Administrator einfügen und Enter drücken.",
     "t-req": "Windows 10 oder 11 mit PowerShell 5.1, das in Windows bereits enthalten ist. Office wird installiert, nicht aktiviert.",
-    "flag": "flag-de",
     "t-vrs": "Versionen",
     "v-h1": "Version",
     "v-h2": "Microsoft-Support",
@@ -579,25 +574,142 @@ const d = {
     "t-contact": "Kontakt",
     "d-contact": "Einen Fehler gefunden oder eine Idee? Schreiben Sie mir.",
     "t-by": "Erstellt von"
+  },
+  "zh": {
+    "t-sub": "直接从微软服务器安装 Office 2024、2021、2019 或 2016。在 PowerShell 中粘贴一条命令，然后选择版本、语言和应用。",
+    "tab-gui": "窗口 / GUI",
+    "tab-cli": "控制台 / CLI",
+    "copy": "复制",
+    "copied": "已复制",
+    "t-note": "以管理员身份粘贴到 PowerShell 中，然后按 Enter。",
+    "t-req": "Windows 10 或 11，并带有 PowerShell 5.1（Windows 已自带）。Office 会被安装，但不会被激活。",
+    "t-vrs": "版本",
+    "v-h1": "版本",
+    "v-h2": "微软支持",
+    "v-24": "支持至 2029 年 10 月",
+    "v-21": "2026 年 10 月结束",
+    "v-19": "2025 年 10 月结束",
+    "v-16": "2025 年 10 月结束",
+    "v-note": "除非需要旧版本，否则选择 2024：它是微软目前仍支持的唯一版本。",
+    "t-inst": "安装方法",
+    "i1-t": "以管理员身份打开 PowerShell",
+    "i1-d": "在开始菜单中搜索 PowerShell，右键单击并选择“以管理员身份运行”。",
+    "i2-t": "允许运行脚本（仅第一次）",
+    "i2-d": "如果这台电脑从未运行过 PowerShell 脚本，请执行一次以下命令：",
+    "i3-t": "粘贴命令",
+    "i3-d": "复制页面顶部的图形界面或控制台命令，粘贴到 PowerShell 中，然后按 Enter。",
+    "t-pkg": "可选择的应用",
+    "t-addon": "Project 和 Visio 是独立产品，与 Office 一起安装。Teams 和 OneDrive 从不会被安装。",
+    "t-prev": "安装程序窗口",
+    "t-prev-note": "使用 Office LTSC 2024 的图形界面版。它会跟随 Windows 的浅色或深色主题。",
+    "t-chk": "安装前检查的内容",
+    "c1-t": "Windows 和磁盘空间",
+    "c1-d": "检查是否为 Windows 10 或 11，以及系统盘是否至少有 4 GB 可用空间。",
+    "c2-t": "待处理的重启",
+    "c2-d": "如果 Windows 正在等待重启，安装程序会停止并要求您先重启。",
+    "c3-t": "旧版 Office (MSI)",
+    "c3-d": "使用旧版 MSI 安装程序安装的 Office 必须先在“设置 > 应用”中卸载。安装程序会告诉您是哪一个。",
+    "c4-t": "Office 已安装",
+    "c4-d": "在关闭正在运行的 Office 程序或删除当前版本之前，它会先询问。未经您确认，不会删除任何内容。",
+    "c5-t": "Click-to-Run 服务",
+    "c5-d": "如果该服务被禁用，它会被设为手动启动，以便 Office 能够安装和更新。",
+    "c6-t": "日志文件",
+    "c6-d": "每个步骤都会记录在临时文件夹的日志中。如果出错，文件会显示出错的位置。",
+    "t-tech": "工作原理",
+    "tc1-d": "安装程序会下载微软的 Office 部署工具（版本 18227），检查其是否由微软签名，并根据您的选择写入配置文件。然后该工具从微软下载 Office 并进行安装。",
+    "tc2-d": "这是西班牙语版 Office LTSC 2024（含 Word、Excel 和 PowerPoint）的配置文件。Teams、OneDrive 和 Groove 始终不包含在内。",
+    "t-faq": "常见问题",
+    "q1-t": "Office 会被激活吗？",
+    "q1-d": "不会。安装程序只安装 Office。请使用您自己的许可证密钥激活。",
+    "q2-t": "为什么要求管理员权限？",
+    "q2-d": "Office 安装需要管理员权限。Windows 会通过 UAC 对话框请求一次。",
+    "q3-t": "安全吗？",
+    "q3-d": "部署工具从微软下载，并在运行前检查其数字签名。如果签名不是微软的，安装程序会停止。",
+    "q4-t": "哪些版本不提供？",
+    "q4-d": "不提供 Office 2013：它需要已停用的 2013 版工具，并且已不再受支持。",
+    "q5-t": "可以不回答问题直接安装吗？",
+    "q5-d": "可以，使用控制台版。在命令中指定版本、语言和应用，例如 -Version 2024 -Language en-US -Apps Word,Excel。添加 -Force 可删除已安装的 Office。README 中有完整命令和所有选项。",
+    "t-contact": "联系方式",
+    "d-contact": "发现错误或有想法？请写信给我。",
+    "t-by": "制作者"
+  },
+  "hi": {
+    "t-sub": "Office 2024, 2021, 2019 या 2016 सीधे Microsoft के सर्वरों से इंस्टॉल करता है। PowerShell में एक कमांड चिपकाएँ, फिर संस्करण, भाषा और ऐप चुनें।",
+    "tab-gui": "विंडो / GUI",
+    "tab-cli": "कंसोल / CLI",
+    "copy": "कॉपी करें",
+    "copied": "कॉपी हो गया",
+    "t-note": "इसे एडमिनिस्ट्रेटर के रूप में PowerShell में चिपकाएँ और Enter दबाएँ।",
+    "t-req": "Windows 10 या 11 के साथ PowerShell 5.1, जो Windows में पहले से शामिल है। Office इंस्टॉल होता है, एक्टिवेट नहीं।",
+    "t-vrs": "संस्करण",
+    "v-h1": "संस्करण",
+    "v-h2": "Microsoft सहायता",
+    "v-24": "अक्टूबर 2029 तक समर्थित",
+    "v-21": "अक्टूबर 2026 में समाप्त",
+    "v-19": "अक्टूबर 2025 में समाप्त",
+    "v-16": "अक्टूबर 2025 में समाप्त",
+    "v-note": "जब तक पुराना संस्करण न चाहिए, 2024 चुनें: यही एक ऐसा संस्करण है जिसे Microsoft अब भी समर्थन देता है।",
+    "t-inst": "इंस्टॉल कैसे करें",
+    "i1-t": "PowerShell को एडमिनिस्ट्रेटर के रूप में खोलें",
+    "i1-d": "Start मेनू में PowerShell खोजें, उस पर राइट-क्लिक करें और Run as administrator चुनें।",
+    "i2-t": "स्क्रिप्ट्स की अनुमति दें (केवल पहली बार)",
+    "i2-d": "यदि इस PC पर पहले कभी PowerShell स्क्रिप्ट नहीं चली है, तो यह एक बार चलाएँ:",
+    "i3-t": "कमांड चिपकाएँ",
+    "i3-d": "पेज के ऊपर से GUI या CLI कमांड कॉपी करें, उसे PowerShell में चिपकाएँ और Enter दबाएँ।",
+    "t-pkg": "चुनने योग्य ऐप",
+    "t-addon": "Project और Visio अलग उत्पाद हैं और Office के साथ इंस्टॉल होते हैं। Teams और OneDrive कभी इंस्टॉल नहीं होते।",
+    "t-prev": "इंस्टॉलर विंडो",
+    "t-prev-note": "Office LTSC 2024 के साथ ग्राफ़िकल संस्करण। यह Windows की लाइट या डार्क थीम का पालन करता है।",
+    "t-chk": "इंस्टॉल से पहले क्या जाँचा जाता है",
+    "c1-t": "Windows और डिस्क स्पेस",
+    "c1-d": "Windows 10 या 11 और सिस्टम ड्राइव पर कम से कम 4 GB खाली जगह की जाँच करता है।",
+    "c2-t": "लंबित रीस्टार्ट",
+    "c2-d": "यदि Windows रीस्टार्ट का इंतज़ार कर रहा है, तो इंस्टॉलर रुक जाता है और पहले रीस्टार्ट करने को कहता है।",
+    "c3-t": "पुराना Office (MSI)",
+    "c3-d": "पुराने MSI इंस्टॉलर से इंस्टॉल किया गया Office पहले सेटिंग्स > ऐप्स से अनइंस्टॉल करना होगा। इंस्टॉलर बताता है कि कौन सा।",
+    "c4-t": "Office पहले से इंस्टॉल",
+    "c4-d": "खुले Office प्रोग्राम बंद करने या मौजूदा संस्करण हटाने से पहले यह पूछता है। आपकी पुष्टि के बिना कुछ नहीं हटता।",
+    "c5-t": "Click-to-Run सेवा",
+    "c5-d": "यदि सेवा बंद है, तो उसे मैन्युअल स्टार्ट पर सेट किया जाता है ताकि Office इंस्टॉल और अपडेट हो सके।",
+    "c6-t": "लॉग फ़ाइल",
+    "c6-d": "हर चरण आपके टेम्प फ़ोल्डर के एक लॉग में लिखा जाता है। कुछ विफल होने पर फ़ाइल बताती है कि कहाँ।",
+    "t-tech": "यह कैसे काम करता है",
+    "tc1-d": "इंस्टॉलर Microsoft का Office Deployment Tool (संस्करण 18227) डाउनलोड करता है, जाँचता है कि इस पर Microsoft के हस्ताक्षर हैं, और आपकी पसंद वाली कॉन्फ़िगरेशन फ़ाइल लिखता है। फिर यह टूल Microsoft से Office डाउनलोड करके इंस्टॉल करता है।",
+    "tc2-d": "यह स्पेनिश भाषा में Office LTSC 2024 की फ़ाइल है, जिसमें Word, Excel और PowerPoint हैं। Teams, OneDrive और Groove हमेशा बाहर रहते हैं।",
+    "t-faq": "अक्सर पूछे जाने वाले प्रश्न",
+    "q1-t": "क्या Office एक्टिवेट है?",
+    "q1-d": "नहीं। इंस्टॉलर केवल Office इंस्टॉल करता है। इसे अपनी लाइसेंस कुंजी से एक्टिवेट करें।",
+    "q2-t": "यह Administrator क्यों माँगता है?",
+    "q2-d": "Office सेटअप को एडमिनिस्ट्रेटर अधिकार चाहिए। Windows UAC विंडो से एक बार इसकी अनुमति माँगता है।",
+    "q3-t": "क्या यह सुरक्षित है?",
+    "q3-d": "Office Deployment Tool Microsoft से डाउनलोड होता है और चलने से पहले इसके डिजिटल हस्ताक्षर की जाँच होती है। यदि हस्ताक्षर Microsoft का नहीं है, तो इंस्टॉलर रुक जाता है।",
+    "q4-t": "कौन से संस्करण उपलब्ध नहीं हैं?",
+    "q4-d": "Office 2013 उपलब्ध नहीं है: इसके लिए बंद किया जा चुका 2013 टूल चाहिए, और यह अब समर्थित नहीं है।",
+    "q5-t": "क्या बिना सवालों के इंस्टॉल हो सकता है?",
+    "q5-d": "हाँ, कंसोल संस्करण से। कमांड में संस्करण, भाषा और ऐप दें, जैसे -Version 2024 -Language en-US -Apps Word,Excel। पहले से इंस्टॉल Office हटाने के लिए -Force जोड़ें। पूरी कमांड और सभी विकल्प README में हैं।",
+    "t-contact": "संपर्क",
+    "d-contact": "कोई गड़बड़ी मिली या कोई विचार है? मुझे लिखें।",
+    "t-by": "बनाया गया"
   }
 };
 
 const langKeys = Object.keys(d);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let currentLangIdx = 0, currentTab = "gui", typingTimer = null;
+// Start in the visitor's language when the page has it, otherwise in English.
+const preferred = (navigator.language || "en").slice(0, 2).toLowerCase();
+let currentLangIdx = Math.max(0, langKeys.indexOf(preferred)), currentTab = "gui", typingTimer = null;
 const t = () => d[langKeys[currentLangIdx]];
 
 function applyLanguage() {
   const lang = langKeys[currentLangIdx], tr = d[lang];
   for (const id in tr) { const el = document.getElementById(id); if (el) el.textContent = tr[id]; }
-  document.getElementById("lbl-lang").textContent = lang.toUpperCase();
-  document.getElementById("flag-icon").className = "mini-flag " + tr.flag;
+  document.getElementById("sel-lang").value = lang;
   document.getElementById("btn-copy").textContent = tr.copy;
   document.documentElement.lang = lang;
 }
 
-function toggleLanguage() {
-  currentLangIdx = (currentLangIdx + 1) % langKeys.length;
+function setLanguage(lang) {
+  currentLangIdx = langKeys.indexOf(lang);
   applyLanguage();
 }
 
