@@ -14,6 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Changed
 
 - All READMEs and the contributing guide are shorter. The README has a full project tree. Commands and option names are unchanged.
+- Project page: the language menu shows a flag for each language. The flags are SVG files in `assets/flags/` (flag-icons, MIT).
 
 ### Fixed
 

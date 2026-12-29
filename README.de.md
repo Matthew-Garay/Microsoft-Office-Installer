@@ -196,6 +196,14 @@ Microsoft-Office-Installer/
 │   │   ├── gui-dark.png
 │   │   ├── gui-light.png
 │   │   └── web.png
+│   ├── flags/
+│   │   ├── cn.svg
+│   │   ├── de.svg
+│   │   ├── fr.svg
+│   │   ├── in.svg
+│   │   ├── mx.svg
+│   │   ├── us.svg
+│   │   └── LICENSE-flag-icons.txt
 │   ├── favicon.png
 │   └── social-card.png
 │

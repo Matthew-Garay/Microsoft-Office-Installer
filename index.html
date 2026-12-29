@@ -49,9 +49,19 @@ img { display: block; max-width: 100%; height: auto; }
 .marca { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #fff; }
 .marca img { width: 22px; height: 22px; }
 .marca small { color: var(--ps-dim); font-weight: 400; font-size: 14px; }
-.lang-select { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); color: #fff; font: 600 12px var(--font); padding: 6px 10px; border-radius: 6px; cursor: pointer; }
-.lang-select:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
-.lang-select option { color: #1f2328; }
+/* Language menu: a flag and the name on the button, the list opens below it */
+.lang { position: relative; }
+.lang-btn { list-style: none; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); color: #fff; font: 600 12px var(--font); padding: 6px 12px 6px 8px; border-radius: 6px; cursor: pointer; user-select: none; }
+.lang-btn::-webkit-details-marker { display: none; }
+.lang-btn:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
+.lang-btn::after { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); margin-left: 4px; }
+.lang[open] .lang-btn::after { transform: translateY(2px) rotate(225deg); }
+.lang-list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; list-style: none; min-width: 200px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 6px; box-shadow: 0 16px 32px -12px rgba(1, 26, 63, .4); }
+.lang-list button { display: flex; align-items: center; gap: 10px; width: 100%; background: none; border: 0; border-radius: 6px; padding: 8px 10px; font: 500 14px var(--font); color: var(--text); cursor: pointer; text-align: left; }
+.lang-list button:hover, .lang-list button:focus-visible { background: var(--bg); }
+.top .lang-list :focus-visible { outline-color: var(--accent); }
+.lang-list button[aria-current="true"] { font-weight: 700; color: var(--accent); }
+.flag { width: 24px; height: 18px; flex: none; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); object-fit: cover; }
 .top :focus-visible, .foot :focus-visible { outline-color: #fff; }
 
 .content { flex: 1; width: 100%; max-width: 920px; margin: 0 auto; padding: 0 32px; }
@@ -193,14 +203,17 @@ h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; line-height: 1
     <img src="assets/logos/office.png" alt="">
     <span>Microsoft Office Installer <small>by Matthew Garay</small></span>
   </div>
-  <select class="lang-select" id="sel-lang" aria-label="Language" onchange="setLanguage(this.value)">
-    <option value="en">English</option>
-    <option value="zh">中文</option>
-    <option value="hi">हिन्दी</option>
-    <option value="es">Español</option>
-    <option value="fr">Français</option>
-    <option value="de">Deutsch</option>
-  </select>
+  <details class="lang" id="lang-menu">
+    <summary class="lang-btn"><img class="flag" id="flag-icon" src="assets/flags/us.svg" alt="" width="24" height="18"><span id="lbl-lang">English</span></summary>
+    <ul class="lang-list">
+      <li><button type="button" data-lang="en" onclick="setLanguage('en')"><img class="flag" src="assets/flags/us.svg" alt="" width="24" height="18">English</button></li>
+      <li><button type="button" data-lang="zh" onclick="setLanguage('zh')"><img class="flag" src="assets/flags/cn.svg" alt="" width="24" height="18">中文</button></li>
+      <li><button type="button" data-lang="hi" onclick="setLanguage('hi')"><img class="flag" src="assets/flags/in.svg" alt="" width="24" height="18">हिन्दी</button></li>
+      <li><button type="button" data-lang="es" onclick="setLanguage('es')"><img class="flag" src="assets/flags/mx.svg" alt="" width="24" height="18">Español</button></li>
+      <li><button type="button" data-lang="fr" onclick="setLanguage('fr')"><img class="flag" src="assets/flags/fr.svg" alt="" width="24" height="18">Français</button></li>
+      <li><button type="button" data-lang="de" onclick="setLanguage('de')"><img class="flag" src="assets/flags/de.svg" alt="" width="24" height="18">Deutsch</button></li>
+    </ul>
+  </details>
 </nav>
 <div class="top-in">
 
@@ -703,7 +716,10 @@ const t = () => d[langKeys[currentLangIdx]];
 function applyLanguage() {
   const lang = langKeys[currentLangIdx], tr = d[lang];
   for (const id in tr) { const el = document.getElementById(id); if (el) el.textContent = tr[id]; }
-  document.getElementById("sel-lang").value = lang;
+  const current = document.querySelector('.lang-list button[data-lang="' + lang + '"]');
+  document.getElementById("lbl-lang").textContent = current.textContent;
+  document.getElementById("flag-icon").src = current.querySelector("img").src;
+  document.querySelectorAll(".lang-list button").forEach(b => b.setAttribute("aria-current", String(b.dataset.lang === lang)));
   document.getElementById("btn-copy").textContent = tr.copy;
   document.documentElement.lang = lang;
 }
@@ -711,7 +727,17 @@ function applyLanguage() {
 function setLanguage(lang) {
   currentLangIdx = langKeys.indexOf(lang);
   applyLanguage();
+  document.getElementById("lang-menu").open = false;
 }
+
+// Close the language list on a click outside it, or with Escape.
+document.addEventListener("click", e => {
+  const menu = document.getElementById("lang-menu");
+  if (menu.open && !menu.contains(e.target)) menu.open = false;
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") document.getElementById("lang-menu").open = false;
+});
 
 // Paints the command with PowerShell colors; typing is the page's one animation.
 function paintCommand(text, n) {
