@@ -48,16 +48,14 @@
 </div>
 
 <br>
+
 ## How to install
 
 <table>
   <tr>
-    <td width="33%" valign="top"><a href="#option-1--one-command-recommended
-"><b>1 · One command</b></a><br><sub>For most people. Paste one line into PowerShell and choose everything in a window.</sub></td>
-    <td width="33%" valign="top"><a href="#option-2--run-a-local-copy
-"><b>2 · Local copy</b></a><br><sub>Read the script before you run it.</sub></td>
-    <td width="33%" valign="top"><a href="#option-3--no-questions-for-technicians
-"><b>3 · No questions</b></a><br><sub>For technicians: version, language and apps in the command, with no prompts.</sub></td>
+    <td width="33%" valign="top"><a href="#option-1--one-command-recommended"><b>1 · One command</b></a><br><sub>For most people. Paste one line into PowerShell and choose everything in a window.</sub></td>
+    <td width="33%" valign="top"><a href="#option-2--run-a-local-copy"><b>2 · Local copy</b></a><br><sub>Read the script before you run it.</sub></td>
+    <td width="33%" valign="top"><a href="#option-3--no-questions-for-technicians"><b>3 · No questions</b></a><br><sub>For technicians: version, language and apps in the command, with no prompts.</sub></td>
   </tr>
 </table>
 
