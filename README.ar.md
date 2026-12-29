@@ -4,11 +4,8 @@
 
 # Microsoft Office Installer
 
-**ثبّت Microsoft Office على Windows بأمر PowerShell واحد.**
-
-![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
-![PowerShell 5.1+](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)
-![ترخيص MIT](https://img.shields.io/badge/License-MIT-green)
+**ثبّت Office 2024 أو 2021 أو 2019 أو 2016 على Windows مباشرةً من خوادم Microsoft بأمر PowerShell واحد، في نافذة أو في الوحدة الطرفية.
+**
 
 <br>
 
@@ -172,29 +169,31 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
 
 ## الخيارات
 
-### `-Version` · إلزامي
+### ![إلزامي](https://img.shields.io/badge/%D8%A5%D9%84%D8%B2%D8%A7%D9%85%D9%8A-0078D4?style=flat-square) `-Version`
 
-- القيم: `2024` · `2021` · `2019` · `2016`
-- إصدار Office المراد تثبيته.
+**القيم** &nbsp; `2024` `2021` `2019` `2016`
 
-### `-Language` · إلزامي
+إصدار Office المراد تثبيته.
 
-- القيم: `en-US` · `es-ES` · `fr-FR` · `de-DE` · `pt-BR` · `it-IT` · `nl-NL` · `pl-PL` · `ru-RU` · `ja-JP`
-- لغة تثبيت Office.
+### ![إلزامي](https://img.shields.io/badge/%D8%A5%D9%84%D8%B2%D8%A7%D9%85%D9%8A-0078D4?style=flat-square) `-Language`
 
-### `-Apps` · إلزامي
+**القيم** &nbsp; `en-US` `es-ES` `fr-FR` `de-DE` `pt-BR` `it-IT` `nl-NL` `pl-PL` `ru-RU` `ja-JP`
 
-- `All`، أو أي مما يلي: `Word` · `Excel` · `PowerPoint` · `Outlook` · `Access` · `Publisher` · `OneNote` · `SkypeForBusiness` · `Project` · `Visio`
-- برنامج Publisher غير متوفر مع الإصدار 2024.
+لغة تثبيت Office.
 
-### `-Force` · اختياري
+### ![إلزامي](https://img.shields.io/badge/%D8%A5%D9%84%D8%B2%D8%A7%D9%85%D9%8A-0078D4?style=flat-square) `-Apps`
 
-- يغلق برامج Office المفتوحة ويزيل Office المثبّت.
-- بدونه يتوقف المثبّت ولا يغيّر شيئاً.
+**القيم** &nbsp; `All` `Word` `Excel` `PowerPoint` `Outlook` `Access` `Publisher` `OneNote` `SkypeForBusiness` `Project` `Visio`
 
-### `-Silent` · اختياري
+برنامج Publisher غير متوفر مع الإصدار 2024.
 
-- يخفي نافذة إعداد Office.
+### ![اختياري](https://img.shields.io/badge/%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%D9%8A-6E7681?style=flat-square) `-Force`
+
+يغلق برامج Office المفتوحة ويزيل Office المثبّت. بدونه يتوقف المثبّت ولا يغيّر شيئاً.
+
+### ![اختياري](https://img.shields.io/badge/%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%D9%8A-6E7681?style=flat-square) `-Silent`
+
+يخفي نافذة إعداد Office.
 
 > [!NOTE]
 > تُفحص الخيارات الثلاثة الإلزامية قبل أي تغيير. القيمة الخاطئة توقف المثبّت وتعرض القيم الصحيحة. مع النسخة المحلية استخدم `.\install-cli.ps1 -Version 2024 ...`.
@@ -251,34 +250,65 @@ Microsoft-Office-Installer/
 
 ## الأسئلة الشائعة
 
-**هل يفعّل Office؟**
+<details>
+<summary><b>هل يفعّل Office؟</b></summary>
+
 لا. فعّله لاحقاً بمفتاح المنتج أو الترخيص الخاص بك.
 
-**لماذا يحتاج إلى صلاحيات المسؤول؟**
+</details>
+
+<details>
+<summary><b>لماذا يحتاج إلى صلاحيات المسؤول؟</b></summary>
+
 لا يثبّت Windows برنامج Office لكل المستخدمين إلا عندما يعمل المثبّت بصلاحيات المسؤول.
 
-**Office مثبّت مسبقاً. ماذا يحدث؟**
+</details>
+
+<details>
+<summary><b>Office مثبّت مسبقاً. ماذا يحدث؟</b></summary>
+
 يسأل المثبّت أولاً. إذا وافقت، يغلق Office ويزيل النسخة الحالية. لا يُحذف شيء دون تأكيدك.
 
-**لماذا لا يوجد Publisher في 2024؟**
+</details>
+
+<details>
+<summary><b>لماذا لا يوجد Publisher في 2024؟</b></summary>
+
 سحبت Microsoft برنامج Publisher من Office LTSC 2024. ما زال متوفراً للإصدارات 2021 و2019 و2016.
 
-**ما الإصدارات التي ما زالت مدعومة؟**
+</details>
+
+<details>
+<summary><b>ما الإصدارات التي ما زالت مدعومة؟</b></summary>
+
 تذكر [صفحة انتهاء الدعم من Microsoft](https://learn.microsoft.com/en-us/microsoft-365-apps/end-of-support/resources) أن Office LTSC 2021 مدعوم حتى 13 أكتوبر 2026، وأن Office 2019 و2016 مدعومان حتى 14 أكتوبر 2025. أما Office LTSC 2024 فتاريخ انتهاء دعمه الرئيسي 10/10/2029 06:59:59 PT حسب [صفحة دورة حياته](https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2024).
 
 **تذكير:** راجع معلومات Office 2024 في هذا المستند قبل أكتوبر 2029.
 
-**أين تجزئة التحقق (hash)؟**
+</details>
+
+<details>
+<summary><b>أين تجزئة التحقق (hash)؟</b></summary>
+
 **معلّق.** لم يُنشر بعد قيمة SHA-256 للسكربتات. إلى ذلك الحين، اقرأ السكربت قبل تشغيله (الخيار 2).
 
-**حدث خطأ ما؟**
+</details>
+
+<details>
+<summary><b>حدث خطأ ما؟</b></summary>
+
 تُسجَّل كل خطوة في مجلد الملفات المؤقتة. راجع [دليل حل المشكلات](docs/troubleshooting.md).
+
+</details>
 
 ## التواصل
 
 <div align="center">
 
-**[صفحة المشروع](https://matthew-garay.github.io/Microsoft-Office-Installer/)** &nbsp;·&nbsp; [GitHub](https://github.com/Matthew-Garay) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/matthewgarayperez/) &nbsp;·&nbsp; [Gmail](mailto:1911.garay.perez@gmail.com)
+[![صفحة المشروع](https://img.shields.io/badge/%D8%B5%D9%81%D8%AD%D8%A9_%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-0078D4?style=for-the-badge&logo=githubpages&logoColor=white)](https://matthew-garay.github.io/Microsoft-Office-Installer/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Matthew-Garay)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/matthewgarayperez/)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:1911.garay.perez@gmail.com)
 
 <br>
 

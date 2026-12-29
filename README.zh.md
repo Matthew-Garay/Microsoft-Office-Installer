@@ -4,11 +4,8 @@
 
 # Microsoft Office 安装器
 
-**用一条 PowerShell 命令在 Windows 上安装 Microsoft Office。**
-
-![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
-![PowerShell 5.1+](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)
-![MIT 许可证](https://img.shields.io/badge/License-MIT-green)
+**通过一条 PowerShell 命令，直接从微软服务器在 Windows 上安装 Office 2024、2021、2019 或 2016，可在窗口或控制台中操作。
+**
 
 <br>
 
@@ -138,29 +135,31 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
 
 ## 参数
 
-### `-Version` · 必填
+### ![必填](https://img.shields.io/badge/%E5%BF%85%E5%A1%AB-0078D4?style=flat-square) `-Version`
 
-- 可选值：`2024` · `2021` · `2019` · `2016`
-- 要安装的 Office 版本。
+**可选值** &nbsp; `2024` `2021` `2019` `2016`
 
-### `-Language` · 必填
+要安装的 Office 版本。
 
-- 可选值：`en-US` · `es-ES` · `fr-FR` · `de-DE` · `pt-BR` · `it-IT` · `nl-NL` · `pl-PL` · `ru-RU` · `ja-JP`
-- Office 安装的语言。
+### ![必填](https://img.shields.io/badge/%E5%BF%85%E5%A1%AB-0078D4?style=flat-square) `-Language`
 
-### `-Apps` · 必填
+**可选值** &nbsp; `en-US` `es-ES` `fr-FR` `de-DE` `pt-BR` `it-IT` `nl-NL` `pl-PL` `ru-RU` `ja-JP`
 
-- `All`，或以下任意组合：`Word` · `Excel` · `PowerPoint` · `Outlook` · `Access` · `Publisher` · `OneNote` · `SkypeForBusiness` · `Project` · `Visio`
-- 2024 版不提供 Publisher。
+Office 安装的语言。
 
-### `-Force` · 可选
+### ![必填](https://img.shields.io/badge/%E5%BF%85%E5%A1%AB-0078D4?style=flat-square) `-Apps`
 
-- 关闭正在运行的 Office 程序，并卸载已安装的 Office。
-- 不加此参数时，安装程序会停止，不做任何更改。
+**可选值** &nbsp; `All` `Word` `Excel` `PowerPoint` `Outlook` `Access` `Publisher` `OneNote` `SkypeForBusiness` `Project` `Visio`
 
-### `-Silent` · 可选
+2024 版不提供 Publisher。
 
-- 隐藏 Office 安装窗口。
+### ![可选](https://img.shields.io/badge/%E5%8F%AF%E9%80%89-6E7681?style=flat-square) `-Force`
+
+关闭正在运行的 Office 程序，并卸载已安装的 Office。 不加此参数时，安装程序会停止，不做任何更改。
+
+### ![可选](https://img.shields.io/badge/%E5%8F%AF%E9%80%89-6E7681?style=flat-square) `-Silent`
+
+隐藏 Office 安装窗口。
 
 > [!NOTE]
 > 三个必填参数会在任何更改之前检查。取值错误时，安装程序会停止并列出有效值。使用本地副本时，请运行 `.\install-cli.ps1 -Version 2024 ...`。
@@ -213,34 +212,65 @@ Microsoft-Office-Installer/
 
 ## 常见问题
 
-**会激活 Office 吗？**
+<details>
+<summary><b>会激活 Office 吗？</b></summary>
+
 不会。之后请使用您自己的产品密钥或许可证激活。
 
-**为什么需要管理员权限？**
+</details>
+
+<details>
+<summary><b>为什么需要管理员权限？</b></summary>
+
 只有以管理员权限运行安装程序时，Windows 才会为所有用户安装 Office。
 
-**已经安装了 Office，会怎样？**
+</details>
+
+<details>
+<summary><b>已经安装了 Office，会怎样？</b></summary>
+
 安装程序会先询问。若您同意，它会关闭 Office 并卸载当前版本。未经您确认，不会删除任何内容。
 
-**为什么 2024 版没有 Publisher？**
+</details>
+
+<details>
+<summary><b>为什么 2024 版没有 Publisher？</b></summary>
+
 微软已将 Publisher 从 Office LTSC 2024 中移除。2021、2019 和 2016 版仍可使用。
 
-**哪些版本仍在支持期内？**
+</details>
+
+<details>
+<summary><b>哪些版本仍在支持期内？</b></summary>
+
 微软的[支持终止页面](https://learn.microsoft.com/en-us/microsoft-365-apps/end-of-support/resources)列出：Office LTSC 2021 支持至 2026 年 10 月 13 日；Office 2019 和 2016 支持至 2025 年 10 月 14 日。Office LTSC 2024 在其[生命周期页面](https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2024)上的主流支持结束时间为 10/10/2029 06:59:59 PT。
 
 **提醒：** 请在 2029 年 10 月之前复查本文档中关于 Office 2024 的信息。
 
-**校验哈希在哪里？**
+</details>
+
+<details>
+<summary><b>校验哈希在哪里？</b></summary>
+
 **待定。** 脚本的 SHA-256 尚未发布。在此之前，请先阅读脚本再运行（方式 2）。
 
-**出错了怎么办？**
+</details>
+
+<details>
+<summary><b>出错了怎么办？</b></summary>
+
 每个步骤都会记录在临时文件夹中。请参阅[故障排除指南](docs/troubleshooting.md)。
+
+</details>
 
 ## 联系方式
 
 <div align="center">
 
-**[项目页面](https://matthew-garay.github.io/Microsoft-Office-Installer/)** &nbsp;·&nbsp; [GitHub](https://github.com/Matthew-Garay) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/matthewgarayperez/) &nbsp;·&nbsp; [Gmail](mailto:1911.garay.perez@gmail.com)
+[![项目页面](https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E9%A1%B5%E9%9D%A2-0078D4?style=for-the-badge&logo=githubpages&logoColor=white)](https://matthew-garay.github.io/Microsoft-Office-Installer/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Matthew-Garay)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/matthewgarayperez/)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:1911.garay.perez@gmail.com)
 
 <br>
 

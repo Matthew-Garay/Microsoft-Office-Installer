@@ -4,11 +4,8 @@
 
 # Microsoft Office Installer
 
-**Instala Microsoft Office en Windows con un solo comando de PowerShell.**
-
-![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
-![PowerShell 5.1+](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)
-![Licencia MIT](https://img.shields.io/badge/License-MIT-green)
+**Instala Office 2024, 2021, 2019 o 2016 en Windows directamente desde los servidores de Microsoft con un solo comando de PowerShell, en ventana o en la consola.
+**
 
 <br>
 
@@ -138,29 +135,31 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
 
 ## Opciones
 
-### `-Version` · obligatoria
+### ![obligatoria](https://img.shields.io/badge/obligatoria-0078D4?style=flat-square) `-Version`
 
-- Valores: `2024` · `2021` · `2019` · `2016`
-- La versión de Office que se instala.
+**Valores** &nbsp; `2024` `2021` `2019` `2016`
 
-### `-Language` · obligatoria
+La versión de Office que se instala.
 
-- Valores: `en-US` · `es-ES` · `fr-FR` · `de-DE` · `pt-BR` · `it-IT` · `nl-NL` · `pl-PL` · `ru-RU` · `ja-JP`
-- El idioma de la instalación de Office.
+### ![obligatoria](https://img.shields.io/badge/obligatoria-0078D4?style=flat-square) `-Language`
 
-### `-Apps` · obligatoria
+**Valores** &nbsp; `en-US` `es-ES` `fr-FR` `de-DE` `pt-BR` `it-IT` `nl-NL` `pl-PL` `ru-RU` `ja-JP`
 
-- `All`, o cualquiera de: `Word` · `Excel` · `PowerPoint` · `Outlook` · `Access` · `Publisher` · `OneNote` · `SkypeForBusiness` · `Project` · `Visio`
-- Publisher no está disponible con 2024.
+El idioma de la instalación de Office.
 
-### `-Force` · opcional
+### ![obligatoria](https://img.shields.io/badge/obligatoria-0078D4?style=flat-square) `-Apps`
 
-- Cierra los programas de Office abiertos y quita el Office instalado.
-- Sin esta opción, el instalador se detiene y no cambia nada.
+**Valores** &nbsp; `All` `Word` `Excel` `PowerPoint` `Outlook` `Access` `Publisher` `OneNote` `SkypeForBusiness` `Project` `Visio`
 
-### `-Silent` · opcional
+Publisher no está disponible con 2024.
 
-- Oculta la ventana de instalación de Office.
+### ![opcional](https://img.shields.io/badge/opcional-6E7681?style=flat-square) `-Force`
+
+Cierra los programas de Office abiertos y quita el Office instalado. Sin esta opción, el instalador se detiene y no cambia nada.
+
+### ![opcional](https://img.shields.io/badge/opcional-6E7681?style=flat-square) `-Silent`
+
+Oculta la ventana de instalación de Office.
 
 > [!NOTE]
 > Las tres opciones obligatorias se revisan antes de cambiar nada. Un valor incorrecto detiene el instalador y muestra los valores válidos. Con una copia local, usa `.\install-cli.ps1 -Version 2024 ...`.
@@ -213,34 +212,65 @@ Archivos de la raíz: `CHANGELOG.md` · `CONTRIBUTING.md` · `CODE_OF_CONDUCT.md
 
 ## Preguntas frecuentes
 
-**¿Activa Office?**
+<details>
+<summary><b>¿Activa Office?</b></summary>
+
 No. Actívalo después con tu propia clave de producto o licencia.
 
-**¿Por qué necesita derechos de administrador?**
+</details>
+
+<details>
+<summary><b>¿Por qué necesita derechos de administrador?</b></summary>
+
 Windows instala Office para todos los usuarios solo cuando el instalador se ejecuta con derechos de administrador.
 
-**Office ya está instalado. ¿Qué pasa?**
+</details>
+
+<details>
+<summary><b>Office ya está instalado. ¿Qué pasa?</b></summary>
+
 El instalador pregunta antes. Si aceptas, cierra Office y elimina la versión actual. No se elimina nada sin tu confirmación.
 
-**¿Por qué falta Publisher en 2024?**
+</details>
+
+<details>
+<summary><b>¿Por qué falta Publisher en 2024?</b></summary>
+
 Microsoft retiró Publisher de Office LTSC 2024. Sigue disponible para 2021, 2019 y 2016.
 
-**¿Qué versiones siguen con soporte?**
+</details>
+
+<details>
+<summary><b>¿Qué versiones siguen con soporte?</b></summary>
+
 La [página de fin de soporte de Microsoft](https://learn.microsoft.com/en-us/microsoft-365-apps/end-of-support/resources) indica Office LTSC 2021 hasta el 13 de octubre de 2026, y Office 2019 y 2016 hasta el 14 de octubre de 2025. Office LTSC 2024 tiene como fecha de fin del soporte principal el 10/10/2029 06:59:59 PT, según su [página del ciclo de vida](https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2024).
 
 **Recordatorio:** revisa la información de Office 2024 de este documento antes de octubre de 2029.
 
-**¿Dónde está el hash de verificación?**
+</details>
+
+<details>
+<summary><b>¿Dónde está el hash de verificación?</b></summary>
+
 **PENDIENTE.** El SHA-256 de los scripts todavía no está publicado. Mientras tanto, lee el script antes de ejecutarlo (Opción 2).
 
-**Algo salió mal**
+</details>
+
+<details>
+<summary><b>Algo salió mal</b></summary>
+
 Cada paso se registra en la carpeta temporal. Consulta la [guía de solución de problemas](docs/troubleshooting.md).
+
+</details>
 
 ## Contacto
 
 <div align="center">
 
-**[Página del proyecto](https://matthew-garay.github.io/Microsoft-Office-Installer/)** &nbsp;·&nbsp; [GitHub](https://github.com/Matthew-Garay) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/matthewgarayperez/) &nbsp;·&nbsp; [Gmail](mailto:1911.garay.perez@gmail.com)
+[![Página del proyecto](https://img.shields.io/badge/P%C3%A1gina_del_proyecto-0078D4?style=for-the-badge&logo=githubpages&logoColor=white)](https://matthew-garay.github.io/Microsoft-Office-Installer/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Matthew-Garay)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/matthewgarayperez/)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:1911.garay.perez@gmail.com)
 
 <br>
 

@@ -4,11 +4,8 @@
 
 # Microsoft Office Installer
 
-**एक PowerShell कमांड से Windows पर Microsoft Office इंस्टॉल करें।**
-
-![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
-![PowerShell 5.1+](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)
-![MIT लाइसेंस](https://img.shields.io/badge/License-MIT-green)
+**एक PowerShell कमांड से सीधे Microsoft के सर्वरों से Windows पर Office 2024, 2021, 2019 या 2016 इंस्टॉल करें, विंडो में या कंसोल में।
+**
 
 <br>
 
@@ -138,29 +135,31 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
 
 ## विकल्प
 
-### `-Version` · अनिवार्य
+### ![अनिवार्य](https://img.shields.io/badge/%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF-0078D4?style=flat-square) `-Version`
 
-- मान: `2024` · `2021` · `2019` · `2016`
-- इंस्टॉल होने वाला Office संस्करण।
+**मान** &nbsp; `2024` `2021` `2019` `2016`
 
-### `-Language` · अनिवार्य
+इंस्टॉल होने वाला Office संस्करण।
 
-- मान: `en-US` · `es-ES` · `fr-FR` · `de-DE` · `pt-BR` · `it-IT` · `nl-NL` · `pl-PL` · `ru-RU` · `ja-JP`
-- Office इंस्टॉलेशन की भाषा।
+### ![अनिवार्य](https://img.shields.io/badge/%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF-0078D4?style=flat-square) `-Language`
 
-### `-Apps` · अनिवार्य
+**मान** &nbsp; `en-US` `es-ES` `fr-FR` `de-DE` `pt-BR` `it-IT` `nl-NL` `pl-PL` `ru-RU` `ja-JP`
 
-- `All`, या इनमें से कोई: `Word` · `Excel` · `PowerPoint` · `Outlook` · `Access` · `Publisher` · `OneNote` · `SkypeForBusiness` · `Project` · `Visio`
-- 2024 के साथ Publisher उपलब्ध नहीं है।
+Office इंस्टॉलेशन की भाषा।
 
-### `-Force` · वैकल्पिक
+### ![अनिवार्य](https://img.shields.io/badge/%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF-0078D4?style=flat-square) `-Apps`
 
-- खुले Office प्रोग्राम बंद करता है और इंस्टॉल किया हुआ Office हटाता है।
-- इसके बिना इंस्टॉलर रुकता है और कुछ नहीं बदलता।
+**मान** &nbsp; `All` `Word` `Excel` `PowerPoint` `Outlook` `Access` `Publisher` `OneNote` `SkypeForBusiness` `Project` `Visio`
 
-### `-Silent` · वैकल्पिक
+2024 के साथ Publisher उपलब्ध नहीं है।
 
-- Office सेटअप विंडो छिपाता है।
+### ![वैकल्पिक](https://img.shields.io/badge/%E0%A4%B5%E0%A5%88%E0%A4%95%E0%A4%B2%E0%A5%8D%E0%A4%AA%E0%A4%BF%E0%A4%95-6E7681?style=flat-square) `-Force`
+
+खुले Office प्रोग्राम बंद करता है और इंस्टॉल किया हुआ Office हटाता है। इसके बिना इंस्टॉलर रुकता है और कुछ नहीं बदलता।
+
+### ![वैकल्पिक](https://img.shields.io/badge/%E0%A4%B5%E0%A5%88%E0%A4%95%E0%A4%B2%E0%A5%8D%E0%A4%AA%E0%A4%BF%E0%A4%95-6E7681?style=flat-square) `-Silent`
+
+Office सेटअप विंडो छिपाता है।
 
 > [!NOTE]
 > तीनों अनिवार्य विकल्पों की कुछ बदलने से पहले जाँच होती है। गलत मान पर इंस्टॉलर रुक जाता है और मान्य मानों की सूची दिखाता है। स्थानीय प्रति के साथ `.\install-cli.ps1 -Version 2024 ...` इस्तेमाल करें।
@@ -213,34 +212,65 @@ Microsoft-Office-Installer/
 
 ## अक्सर पूछे जाने वाले प्रश्न
 
-**क्या यह Office को एक्टिवेट करता है?**
+<details>
+<summary><b>क्या यह Office को एक्टिवेट करता है?</b></summary>
+
 नहीं। बाद में अपनी प्रोडक्ट की या लाइसेंस से एक्टिवेट करें।
 
-**एडमिनिस्ट्रेटर अधिकार क्यों चाहिए?**
+</details>
+
+<details>
+<summary><b>एडमिनिस्ट्रेटर अधिकार क्यों चाहिए?</b></summary>
+
 Windows सभी उपयोगकर्ताओं के लिए Office तभी इंस्टॉल करता है जब इंस्टॉलर एडमिनिस्ट्रेटर अधिकारों के साथ चले।
 
-**Office पहले से इंस्टॉल है, तो क्या होगा?**
+</details>
+
+<details>
+<summary><b>Office पहले से इंस्टॉल है, तो क्या होगा?</b></summary>
+
 इंस्टॉलर पहले पूछता है। सहमति देने पर वह Office बंद करके मौजूदा संस्करण हटा देता है। आपकी पुष्टि के बिना कुछ नहीं हटता।
 
-**Office 2024 में Publisher क्यों नहीं है?**
+</details>
+
+<details>
+<summary><b>Office 2024 में Publisher क्यों नहीं है?</b></summary>
+
 Microsoft ने Office LTSC 2024 से Publisher हटा दिया है। यह 2021, 2019 और 2016 में अब भी उपलब्ध है।
 
-**कौन से संस्करण अभी भी समर्थित हैं?**
+</details>
+
+<details>
+<summary><b>कौन से संस्करण अभी भी समर्थित हैं?</b></summary>
+
 Microsoft के [सपोर्ट समाप्ति पेज](https://learn.microsoft.com/en-us/microsoft-365-apps/end-of-support/resources) के अनुसार Office LTSC 2021 का समर्थन 13 अक्टूबर 2026 तक है, और Office 2019 व 2016 का 14 अक्टूबर 2025 तक। Office LTSC 2024 की मुख्य समर्थन समाप्ति तिथि उसके [लाइफ़साइकल पेज](https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2024) पर 10/10/2029 06:59:59 PT दी गई है।
 
 **याद दिलाना:** अक्टूबर 2029 से पहले इस दस्तावेज़ की Office 2024 से जुड़ी जानकारी की समीक्षा करें।
 
-**सत्यापन हैश कहाँ है?**
+</details>
+
+<details>
+<summary><b>सत्यापन हैश कहाँ है?</b></summary>
+
 **लंबित।** स्क्रिप्ट्स का SHA-256 अभी प्रकाशित नहीं हुआ है। तब तक चलाने से पहले स्क्रिप्ट पढ़ें (विकल्प 2)।
 
-**कुछ गड़बड़ हो गया?**
+</details>
+
+<details>
+<summary><b>कुछ गड़बड़ हो गया?</b></summary>
+
 हर चरण आपके टेम्प फ़ोल्डर में लॉग होता है। देखें [समस्या-निवारण गाइड](docs/troubleshooting.md)।
+
+</details>
 
 ## संपर्क
 
 <div align="center">
 
-**[प्रोजेक्ट पेज](https://matthew-garay.github.io/Microsoft-Office-Installer/)** &nbsp;·&nbsp; [GitHub](https://github.com/Matthew-Garay) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/matthewgarayperez/) &nbsp;·&nbsp; [Gmail](mailto:1911.garay.perez@gmail.com)
+[![प्रोजेक्ट पेज](https://img.shields.io/badge/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%8B%E0%A4%9C%E0%A5%87%E0%A4%95%E0%A5%8D%E0%A4%9F_%E0%A4%AA%E0%A5%87%E0%A4%9C-0078D4?style=for-the-badge&logo=githubpages&logoColor=white)](https://matthew-garay.github.io/Microsoft-Office-Installer/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Matthew-Garay)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/matthewgarayperez/)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:1911.garay.perez@gmail.com)
 
 <br>
 
